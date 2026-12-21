@@ -1,0 +1,240 @@
+{{define "head"}}<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Meta.Title}}</title>
+  <meta name="description" content="{{.Meta.Description}}">
+  <link rel="canonical" href="{{.Meta.Canonical}}">
+  <meta name="robots" content="{{.Meta.Robots}}">
+  <meta name="theme-color" content="#FFCD11">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/roboto-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{asset "css/site.css"}}">
+  <meta property="og:site_name" content="{{.Site.StoreName}}">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:type" content="{{.Meta.OGType}}">
+  <meta property="og:title" content="{{.Meta.Title}}">
+  <meta property="og:description" content="{{.Meta.Description}}">
+  <meta property="og:url" content="{{.Meta.Canonical}}">
+  <meta property="og:image" content="{{.Meta.OGImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{.Meta.Title}}">
+  <meta name="twitter:description" content="{{.Meta.Description}}">
+  <meta name="twitter:image" content="{{.Meta.OGImage}}">
+  {{if .Meta.HasPrice}}<meta property="product:price:amount" content="{{.Meta.PriceAmount}}">
+  <meta property="product:price:currency" content="IDR">
+  <meta property="product:availability" content="{{.Meta.Availability}}">{{end}}
+  {{if .Meta.JSONLD}}<script type="application/ld+json">{{.Meta.JSONLD}}</script>{{end}}
+  {{if eq .Page "catalog"}}<meta name="htmx-config" content='{"includeIndicatorStyles":false,"historyEnabled":false}'>
+  <script defer src="{{asset "js/htmx.min.js"}}"></script>{{end}}
+  <script defer src="{{asset "js/site.js"}}"></script>
+</head>
+<body data-page="{{.Page}}">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+{{end}}
+
+{{define "logo"}}
+<a class="logo" href="/" aria-label="{{.StoreName}} — Beranda">
+  <svg class="logo__mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="#000"/><path d="M14 5.5 23.5 22.5H4.5Z" fill="#FFCD11"/></svg>
+  <span class="logo__word">{{.StoreName}}</span>
+</a>
+{{end}}
+
+{{define "header"}}
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">{{icon "pin" 14}}<span>Indonesia · Bahasa Indonesia</span></div>
+      <nav class="utility-bar__links" aria-label="Tautan cepat">
+        <a href="/produk?stock=ready">Ready Stock</a>
+        <a href="/#cara-pesan">Cara Pesan</a>
+        <a href="/#faq">FAQ</a>
+        <a href="{{.Site.WAURL}}" target="_blank" rel="noopener noreferrer">{{icon "whatsapp" 15}}<span>Hubungi Kami</span></a>
+      </nav>
+    </div>
+  </div>
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <button class="icon-btn header__menu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-drawer" data-drawer-open>{{icon "menu" 26}}</button>
+      <div class="header__logo">{{template "logo" .Site}}</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <ul class="main-nav__list">
+          <li>
+            <details class="nav-dd">
+              <summary class="nav-link{{if eq .Page "product"}} is-active{{end}}">Kategori {{icon "chevron-down" 16}}</summary>
+              <div class="nav-dd__panel">
+                <a class="nav-dd__all" href="/produk">
+                  <span><strong>Semua Produk</strong><small>Lihat seluruh katalog</small></span>
+                  {{icon "arrow-right" 18}}
+                </a>
+                <div class="nav-dd__grid">
+                  {{range .Site.Categories}}
+                  <a class="nav-dd__item" href="{{.URL}}">
+                    <span class="nav-dd__icon">{{icon .NavIcon 20}}</span>
+                    <span><strong>{{.Name}}</strong><small>{{.ProductCount}} produk</small></span>
+                  </a>
+                  {{end}}
+                </div>
+              </div>
+            </details>
+          </li>
+          <li><a class="nav-link{{if eq .Page "catalog"}}{{with .Listing}}{{if and (not .CategoryMode) (not .ActiveCategory) (not .OnlyReady)}} is-active{{end}}{{end}}{{end}}" href="/produk">Semua Produk</a></li>
+          <li><a class="nav-link" href="/#produk-unggulan">Produk Unggulan</a></li>
+          <li><a class="nav-link{{if eq .Page "catalog"}}{{with .Listing}}{{if .OnlyReady}} is-active{{end}}{{end}}{{end}}" href="/produk?stock=ready">Ready Stock</a></li>
+          <li><a class="nav-link" href="/#cara-pesan">Cara Pesan</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" role="search" action="/produk" method="get">
+        <label class="sr-only" for="header-q">Cari produk atau SKU</label>
+        <input id="header-q" type="search" name="q" placeholder="Cari produk atau SKU" autocomplete="off" maxlength="80">
+        <button type="submit" aria-label="Cari">{{icon "search" 20}}</button>
+      </form>
+      <a class="header-help" href="{{.Site.WAURL}}" target="_blank" rel="noopener noreferrer">{{icon "headset" 20}}<span>Butuh bantuan?</span></a>
+      <a class="icon-btn header__wa" href="{{.Site.WAURL}}" target="_blank" rel="noopener noreferrer" aria-label="Hubungi kami via WhatsApp">{{icon "whatsapp" 22}}</a>
+    </div>
+  </header>
+  <div class="drawer-backdrop" data-drawer-close hidden></div>
+  <aside class="drawer" id="mobile-drawer" aria-label="Menu seluler" hidden>
+    <div class="drawer__head">
+      {{template "logo" .Site}}
+      <button class="icon-btn" type="button" aria-label="Tutup menu" data-drawer-close>{{icon "close" 24}}</button>
+    </div>
+    <form class="drawer__search" role="search" action="/produk" method="get">
+      <label class="sr-only" for="drawer-q">Cari produk atau SKU</label>
+      <input id="drawer-q" type="search" name="q" placeholder="Cari produk atau SKU" autocomplete="off" maxlength="80">
+      <button type="submit" aria-label="Cari">{{icon "search" 20}}</button>
+    </form>
+    <nav class="drawer__nav" aria-label="Navigasi seluler">
+      <a href="/produk"><strong>Semua Produk</strong>{{icon "chevron-right" 18}}</a>
+      <a href="/#produk-unggulan"><strong>Produk Unggulan</strong>{{icon "chevron-right" 18}}</a>
+      <a href="/produk?stock=ready"><strong>Ready Stock</strong>{{icon "chevron-right" 18}}</a>
+      <a href="/#cara-pesan"><strong>Cara Pesan</strong>{{icon "chevron-right" 18}}</a>
+      <p class="drawer__label">Kategori</p>
+      {{range .Site.Categories}}
+      <a href="{{.URL}}">{{.Name}} <span>{{.ProductCount}}</span></a>
+      {{end}}
+      <p class="drawer__label">Bantuan</p>
+      <a href="/#faq"><strong>FAQ</strong>{{icon "chevron-right" 18}}</a>
+    </nav>
+    <div class="drawer__foot">
+      <a class="btn btn--primary btn--block" href="{{.Site.WAURL}}" target="_blank" rel="noopener noreferrer">{{icon "whatsapp" 18}}<span>Chat via WhatsApp</span></a>
+      <p>{{.Site.WAHours}}</p>
+    </div>
+  </aside>
+{{end}}
+
+{{define "breadcrumb"}}
+  <nav class="crumbs" aria-label="Breadcrumb"><div class="container crumbs__inner">
+    {{range $i, $c := .}}{{if $i}}<span class="crumbs__sep" aria-hidden="true">{{icon "chevron-right" 14}}</span>{{end}}{{if $c.URL}}<a href="{{$c.URL}}">{{$c.Label}}</a>{{else}}<span aria-current="page">{{$c.Label}}</span>{{end}}{{end}}
+  </div></nav>
+{{end}}
+
+{{define "footer"}}
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          {{template "logo" .Site}}
+          <p>Katalog online resmi {{.Site.LegalName}}. Cek produk, stok, dan harga terbaru, lalu pesan via WhatsApp atau selesaikan pembelian di {{.Site.MarketplaceName}}.</p>
+          <ul class="footer__contact">
+            <li>{{icon "pin" 16}}<span>{{.Site.City}}, Indonesia</span></li>
+            <li>{{icon "headset" 16}}<span>{{.Site.WAHours}}</span></li>
+            {{if .Site.Email}}<li>{{icon "mail" 16}}<a href="mailto:{{.Site.Email}}">{{.Site.Email}}</a></li>{{end}}
+          </ul>
+        </div>
+        <nav class="footer__cols" aria-label="Tautan footer">
+          <div class="footer__col">
+            <h3>Kategori</h3>
+            <ul>
+              {{range .Site.Categories}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}
+              <li><a href="/produk">Semua Produk</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Katalog</h3>
+            <ul>
+              <li><a href="/#produk-unggulan">Produk Unggulan</a></li>
+              <li><a href="/produk?stock=ready">Ready Stock</a></li>
+              <li><a href="/produk?sort=price-asc">Harga Terendah</a></li>
+              <li><a href="/#kategori">Jelajahi Kategori</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Bantuan</h3>
+            <ul>
+              <li><a href="/#cara-pesan">Cara Pesan</a></li>
+              <li><a href="/#faq">FAQ</a></li>
+              <li><a href="{{.Site.WAURL}}" target="_blank" rel="noopener noreferrer">Chat via WhatsApp</a></li>
+              {{if .Site.MarketplaceURL}}<li><a href="{{.Site.MarketplaceURL}}" target="_blank" rel="noopener noreferrer">Toko {{.Site.MarketplaceName}}</a></li>{{end}}
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Ikuti Kami</h3>
+            <ul>
+              {{if .Site.InstagramURL}}<li><a href="{{.Site.InstagramURL}}" target="_blank" rel="noopener noreferrer">Instagram</a></li>{{end}}
+              {{if .Site.TikTokURL}}<li><a href="{{.Site.TikTokURL}}" target="_blank" rel="noopener noreferrer">TikTok</a></li>{{end}}
+              {{if .Site.MarketplaceURL}}<li><a href="{{.Site.MarketplaceURL}}" target="_blank" rel="noopener noreferrer">{{.Site.MarketplaceName}}</a></li>{{end}}
+              {{if .Site.Email}}<li><a href="mailto:{{.Site.Email}}">Email</a></li>{{end}}
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__meta">
+        <span class="footer__loc">{{icon "pin" 16}} Indonesia · {{.Site.City}}</span>
+        <div class="footer__social">
+          {{if .Site.InstagramURL}}<a href="{{.Site.InstagramURL}}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{{icon "instagram" 18}}</a>{{end}}
+          {{if .Site.TikTokURL}}<a href="{{.Site.TikTokURL}}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">{{icon "tiktok" 18}}</a>{{end}}
+          <a href="{{.Site.WAURL}}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">{{icon "whatsapp" 18}}</a>
+          {{if .Site.MarketplaceURL}}<a href="{{.Site.MarketplaceURL}}" target="_blank" rel="noopener noreferrer" aria-label="{{.Site.MarketplaceName}}">{{icon "bag" 18}}</a>{{end}}
+        </div>
+      </div>
+      <div class="footer__pay">
+        <h4>Mitra &amp; Metode Pembayaran</h4>
+        <p>{{.Site.MarketplaceName}} · WhatsApp · Transfer Bank · QRIS · COD (sesuai promo marketplace)</p>
+      </div>
+      <div class="footer__legal">
+        <span>© {{.Site.Year}} {{.Site.LegalName}}. Semua hak dilindungi.</span>
+        <span class="footer__legal-links">
+          <a href="/#faq">FAQ</a>
+          <a href="/#cara-pesan">Cara Pesan</a>
+          <a href="/sitemap.xml">Peta Situs</a>
+        </span>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <div class="container">Harga, stok, dan promo dapat berubah sewaktu-waktu. Konfirmasi ketersediaan melalui WhatsApp atau marketplace resmi kami.</div>
+    </div>
+  </footer>
+</body>
+</html>
+{{end}}
+
+{{define "product_card"}}
+<article class="p-card{{if .IsOut}} p-card--out{{end}}" data-product="{{.Slug}}">
+  <a class="p-card__media" href="{{.URL}}" tabindex="-1" aria-hidden="true">
+    <img src="{{.ImageURL}}" alt="" width="400" height="300" loading="lazy" decoding="async"{{if .ImageSrcset}} srcset="{{.ImageSrcset}}" sizes="(max-width: 640px) 120px, (max-width: 820px) 45vw, 360px"{{end}}>
+  </a>
+  <div class="p-card__body">
+    <div class="p-card__badges">
+      <span class="badge {{.StockClass}}"><span class="badge__dot" aria-hidden="true"></span>{{.StockLabel}}</span>
+      {{if gt .DiscountPct 0}}<span class="badge badge--sale">Hemat {{.DiscountPct}}%</span>{{end}}
+    </div>
+    <p class="p-card__meta"><span>{{.CategoryName}}</span><span>{{.SKU}}</span></p>
+    <h3 class="p-card__title"><a href="{{.URL}}">{{.Name}}</a></h3>
+    <p class="p-card__excerpt">{{.Summary}}</p>
+    <div class="p-card__price">
+      <span class="price__now">{{.PriceNowText}}</span>
+      {{if gt .CompareAt 0}}<s class="price__was">{{.CompareAtText}}</s>{{end}}
+    </div>
+    <div class="p-card__actions">
+      <a class="btn btn--sm {{if .IsOut}}btn--outline{{else}}btn--primary{{end}} p-card__cta" href="{{.WAURL}}" target="_blank" rel="noopener noreferrer">{{icon "whatsapp" 16}}<span>{{if .IsOut}}Tanya Stok{{else}}Pesan{{end}}</span></a>
+      {{if .HasShopee}}
+      <a class="btn btn--sm btn--dark" href="{{.ShopeeURL}}" target="_blank" rel="noopener noreferrer" aria-label="Beli {{.Name}} di {{.Marketplace}}">{{icon "bag" 16}}<span>{{.Marketplace}}</span></a>
+      {{else}}
+      <a class="btn btn--sm btn--outline" href="{{.URL}}"><span>Detail</span>{{icon "chevron-right" 14}}</a>
+      {{end}}
+    </div>
+  </div>
+</article>
+{{end}}

@@ -1,0 +1,31 @@
+# Build outputs
+/bin/
+/dist/
+/catalog
+*.exe
+
+# Local runtime data (SQLite database, WAL files, uploaded media)
+/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Dependencies
+node_modules/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+*.env.local
+
+# Test / coverage output
+coverage.out
+*.coverprofile
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

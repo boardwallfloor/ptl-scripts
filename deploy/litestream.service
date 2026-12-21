@@ -1,0 +1,24 @@
+# /etc/systemd/system/litestream.service
+[Unit]
+Description=Litestream — continuous SQLite backup to Cloudflare R2
+After=network-online.target
+Wants=network-online.target
+Requires=catalog.service
+After=catalog.service
+
+[Service]
+Type=simple
+User=litestream
+Group=litestream
+EnvironmentFile=/etc/litestream.env
+ExecStart=/usr/local/bin/litestream replicate -config /etc/litestream.yml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/catalog
+
+[Install]
+WantedBy=multi-user.target

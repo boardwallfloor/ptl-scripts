@@ -1,0 +1,124 @@
+{{define "admin_analytics_page"}}
+{{template "admin_head" .}}
+{{template "admin_side" .}}
+<main class="admin-main">
+  <div class="admin-main__inner">
+    <div class="admin-top">
+      <div>
+        <h1>Analitik</h1>
+        <span class="title-dash" aria-hidden="true"></span>
+        <p class="admin-top__sub">Kunjungan halaman produk, klik WhatsApp, dan klik Shopee — {{.RangeLabel}}{{if .Since}} (sejak {{.Since}} WIB){{end}}.</p>
+      </div>
+      <div class="admin-top__actions">
+        <div class="range-tabs" role="group" aria-label="Rentang waktu">
+          {{range .Tabs}}<a href="{{.URL}}" class="{{if .Active}}is-active{{end}}"{{if .Active}} aria-current="true"{{end}}>{{.Label}}</a>{{end}}
+        </div>
+        <a class="btn btn--ghost btn--sm" href="{{.ExportURL}}">{{icon "download" 15}}<span>Ekspor CSV</span></a>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-card__label">Kunjungan Produk</span>
+        <span class="stat-card__value">{{.Totals.Views}}</span>
+        <span class="stat-card__note">{{.Totals.Products}} produk mendapat kunjungan</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Klik WhatsApp</span>
+        <span class="stat-card__value">{{.Totals.WAClicks}}</span>
+        <span class="stat-card__note">Minat pesan langsung</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Klik Shopee</span>
+        <span class="stat-card__value">{{.Totals.ShopeeClick}}</span>
+        <span class="stat-card__note">Diarahkan ke marketplace</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Total Klik</span>
+        <span class="stat-card__value">{{.TotalClicks}}</span>
+        <span class="stat-card__note">WA + Shopee</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">CTR Klik</span>
+        <span class="stat-card__value">{{.CTRText}}</span>
+        <span class="stat-card__note">Total klik ÷ kunjungan</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Performa per Produk</h2>
+        <p>Diurutkan dari total klik terbanyak</p>
+      </div>
+      {{if .HasData}}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Produk</th><th class="num">Dilihat</th><th class="num">Klik WA</th><th class="num">Klik Shopee</th><th class="num">Total Klik</th><th class="num">CTR</th><th></th></tr>
+          </thead>
+          <tbody>
+            {{range .Rows}}
+            <tr>
+              <td>
+                <strong>{{.Name}}</strong>
+                {{if .Deleted}}<span class="cell-sub">Produk sudah dihapus</span>{{else}}<span class="cell-sub">/p/{{.Slug}}{{if not .IsPublished}} · draf{{end}}</span>{{end}}
+              </td>
+              <td class="num">{{.Views}}</td>
+              <td class="num">{{.WAClicks}}</td>
+              <td class="num">{{.ShopeeClick}}</td>
+              <td class="num"><strong>{{.TotalClicks}}</strong></td>
+              <td class="num">{{.CTR}}</td>
+              <td class="num">{{if .URL}}<a class="btn btn--ghost btn--xs" href="{{.URL}}" target="_blank" rel="noopener">Lihat</a>{{end}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{else}}
+      <div class="panel__body">
+        <div class="empty-state">
+          <span class="empty-state__icon">{{icon "chart" 28}}</span>
+          <h2>Belum ada data pada rentang ini</h2>
+          <p>Data kunjungan dan klik akan muncul di sini setelah pengunjung membuka halaman produk dan menekan tombol WhatsApp atau Shopee. Coba pilih rentang "Semua Waktu".</p>
+        </div>
+      </div>
+      {{end}}
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Asal Klik</h2>
+          <p>Sumber atribusi klik WhatsApp &amp; Shopee</p>
+        </div>
+        {{if .Sources}}
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Sumber</th><th class="num">Klik WA</th><th class="num">Klik Shopee</th><th class="num">Total</th></tr></thead>
+            <tbody>
+              {{range .Sources}}
+              <tr><td><strong>{{.Label}}</strong> <span class="cell-sub">({{.Source}})</span></td><td class="num">{{.WAClicks}}</td><td class="num">{{.ShopeeClick}}</td><td class="num"><strong>{{.Total}}</strong></td></tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+        {{else}}
+        <div class="panel__body"><p class="cell-sub">Belum ada klik pada rentang ini. Sumber <code>qr</code> menandai klik yang berasal dari scan QR code (<code>?src=qr</code>).</p></div>
+        {{end}}
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Catatan</h2>
+        </div>
+        <div class="panel__body">
+          <p class="analytics-note">{{icon "shield" 16}}<span>Analitik ini <strong>tanpa cookie dan tanpa pihak ketiga</strong>. Kunjungan dihitung sekali per pengunjung per produk per hari (hash harian, bukan data pribadi). Klik WhatsApp/Shopee dicatat lewat pengalihan di server sebelum pembeli diarahkan ke tujuan, sehingga tetap terhitung meski iklan diblokir.</span></p>
+          <p class="analytics-note mt-12">{{icon "info" 16}}<span>{{.PRDTriggerNote}}</span></p>
+          <p class="cell-sub mt-12">Rentang "Semua Waktu" memakai rekap harian permanen; event mentah dihapus otomatis sesuai pengaturan retensi (Pengaturan → Analitik &amp; Privasi).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{{template "admin_shell_end" .}}
+{{end}}

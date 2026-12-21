@@ -1,0 +1,22 @@
+# /etc/caddy/Caddyfile — reverse proxy for the catalog app (Go app sets CSP & security headers)
+# Replace katalog.example.id with the production domain (or set the DOMAIN env for Caddy).
+{$DOMAIN:katalog.example.id} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+
+	log {
+		output file /var/log/caddy/catalog.log {
+			roll_size 10mb
+			roll_keep 5
+			roll_keep_for 168h
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

@@ -1,0 +1,160 @@
+{{define "product_page"}}
+{{template "head" .}}
+{{template "header" .}}
+{{if .Product.IsPreview}}<div class="preview-bar"><strong>Pratinjau draf</strong> — produk ini belum tayang untuk umum. <a href="/admin/produk/{{.Product.ID}}">Kembali ke editor</a></div>{{end}}
+{{template "breadcrumb" .Crumbs}}
+<main id="main" class="pdp"{{if .Product.IsPreview}} data-preview="1"{{end}}>
+  <div class="container">
+    <div class="pdp-top">
+      <section class="pdp-gallery" aria-label="Galeri foto produk">
+        <div class="pdp-stage" id="pdp-stage">
+          {{with index .Product.Gallery 0}}
+          <img id="pdp-main-img" src="{{.Src}}" alt="{{.Alt}}"{{if .Width}} width="{{.Width}}" height="{{.Height}}"{{else}} width="800" height="600"{{end}} fetchpriority="high" decoding="async">
+          {{end}}
+          <span class="pdp-stage__tag">Foto produk</span>
+        </div>
+        {{if gt (len .Product.Gallery) 1}}
+        <div class="pdp-thumbs" role="group" aria-label="Pilih foto produk">
+          {{range $i, $g := .Product.Gallery}}
+          <button class="pdp-thumb{{if eq $i 0}} is-active{{end}}" type="button" data-src="{{$g.Src}}" data-alt="{{$g.Alt}}" aria-label="Tampilkan foto {{add $i 1}}" aria-pressed="{{if eq $i 0}}true{{else}}false{{end}}">
+            <img src="{{$g.Thumb}}" alt="" width="400" height="300" loading="lazy" decoding="async">
+          </button>
+          {{end}}
+        </div>
+        <p class="pdp-swipe-hint">{{icon "scan" 15}} Geser foto untuk melihat tampilan lain</p>
+        {{end}}
+      </section>
+
+      <section class="pdp-info" aria-labelledby="pdp-title">
+        <p class="pdp-cat"><a href="{{.Product.CategoryURL}}">{{.Product.CategoryName}}</a></p>
+        <h1 class="pdp-title" id="pdp-title">{{.Product.Name}}</h1>
+        <p class="pdp-sku">SKU: <span id="pdp-sku">{{.Product.SelectedSKU}}</span></p>
+
+        <div class="pdp-badges">
+          <span class="badge {{.Product.StockClass}}" id="pdp-badge"><span class="badge__dot" aria-hidden="true"></span><span id="pdp-badge-text">{{.Product.StockLabel}}</span></span>
+          <span class="badge badge--sale" id="pdp-sale-badge"{{if not .Product.HasPromo}} hidden{{end}}>Hemat <span id="pdp-sale-pct">{{.Product.DiscountPct}}</span>%</span>
+        </div>
+
+        <div class="pdp-price" aria-live="polite">
+          <span class="pdp-price__now" id="price-now">{{.Product.PriceNowText}}</span>
+          <s class="pdp-price__was" id="price-was"{{if not .Product.HasPromo}} hidden{{end}}>{{.Product.CompareAtText}}</s>
+          <span class="pdp-price__save" id="price-save"{{if not .Product.HasPromo}} hidden{{end}}>{{.Product.SaveText}}</span>
+        </div>
+
+        <p class="pdp-summary">{{.Product.Summary}}</p>
+
+        {{if .Product.HasVariants}}
+        <div class="pdp-variants">
+          <p class="pdp-label">Pilih Varian: <strong id="variant-selected">{{.Product.SelectedLabel}}</strong></p>
+          <div class="variant-list" role="group" aria-label="Pilihan varian">
+            {{range $i, $v := .Product.Variants}}
+            <button class="variant{{if $v.Selected}} is-selected{{end}}{{if eq $v.Stock "out"}} is-out{{end}}" type="button" data-variant="{{$i}}" aria-pressed="{{if $v.Selected}}true{{else}}false{{end}}">
+              <span>{{$v.Label}}</span>{{if eq $v.Stock "out"}}<small>Habis</small>{{else if eq $v.Stock "preorder"}}<small>Pre-Order</small>{{end}}
+            </button>
+            {{end}}
+          </div>
+        </div>
+        {{end}}
+
+        <div class="pdp-cta">
+          <a class="btn btn--primary btn--lg btn--block" id="cta-wa" href="{{.Product.WAHref}}" target="_blank" rel="noopener noreferrer">{{icon "whatsapp" 18}}<span id="cta-wa-label">{{.Product.WAButtonLabel}}</span></a>
+          {{if .Product.HasShopee}}
+          <a class="btn btn--dark btn--lg btn--block" id="cta-shopee" href="{{.Product.ShopeeHref}}" target="_blank" rel="noopener noreferrer">{{icon "bag" 18}}<span>Beli di {{.Product.MarketplaceName}}</span>{{icon "external" 14}}</a>
+          {{end}}
+          <p class="pdp-hint" id="pdp-hint">{{icon "shield" 15}}<span>{{.Product.Hint}}</span></p>
+        </div>
+
+        <div class="pdp-keyspecs">
+          <h2 class="pdp-keyspecs__title">Spesifikasi Utama</h2>
+          <dl>
+            {{range .Product.KeySpecs}}<div><dt>{{.Label}}</dt><dd{{if .ID}} id="{{.ID}}"{{end}}>{{.Value}}</dd></div>{{end}}
+          </dl>
+        </div>
+
+        <div class="pdp-share">
+          <span class="pdp-share__label">Bagikan produk ini</span>
+          <button class="btn btn--outline btn--sm" type="button" data-copy-url="{{.Product.CopyURL}}">{{icon "link" 15}}<span data-copy-label>Salin Tautan</span></button>
+          <a class="btn btn--outline btn--sm" href="{{.Product.ShareWAURL}}" target="_blank" rel="noopener noreferrer">{{icon "whatsapp" 15}}<span>Bagikan ke WhatsApp</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {{if .Product.Paragraphs}}
+  <section class="section pdp-overview" aria-labelledby="deskripsi-title">
+    <div class="container container--narrow">
+      <h2 class="section__title section__title--center" id="deskripsi-title">Deskripsi Produk</h2>
+      <span class="title-dash title-dash--center" aria-hidden="true"></span>
+      <div class="prose">
+        {{range .Product.Paragraphs}}<p>{{.}}</p>{{end}}
+      </div>
+    </div>
+  </section>
+  {{end}}
+
+  <section class="section section--gray" aria-labelledby="kenapa-produk-title">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div>
+          <h2 class="section__title" id="kenapa-produk-title">Kenapa Belanja di {{.Site.StoreName}}?</h2>
+          <span class="title-dash title-dash--center" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="benefit-grid">
+        {{range $i, $b := .Benefits}}
+        <article class="benefit-card">
+          <span class="benefit-card__num">0{{add $i 1}}</span>
+          <h3>{{$b.Title}}</h3>
+          <p>{{$b.Text}}</p>
+        </article>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="spesifikasi" aria-labelledby="spek-title">
+    <div class="container container--narrow">
+      <h2 class="section__title section__title--center" id="spek-title">Spesifikasi Produk</h2>
+      <span class="title-dash title-dash--center" aria-hidden="true"></span>
+      <div class="spec-card">
+        <table class="spec-table">
+          <caption class="sr-only">Spesifikasi lengkap {{.Product.Name}}</caption>
+          <tbody>
+            {{range .Product.Specs}}<tr><th scope="row">{{.Label}}</th><td>{{.Value}}</td></tr>{{end}}
+          </tbody>
+        </table>
+      </div>
+      <p class="spec-note">{{icon "shield" 15}}<span>Spesifikasi dan kelengkapan paket dapat berubah sewaktu-waktu. Konfirmasi detail terbaru melalui WhatsApp sebelum memesan.</span></p>
+    </div>
+  </section>
+
+  {{if .Related}}
+  <section class="section section--tight" aria-labelledby="terkait-title">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <div>
+          <h2 class="section__title" id="terkait-title">Produk Terkait</h2>
+          <span class="title-dash title-dash--center" aria-hidden="true"></span>
+          <p class="section__lead section__lead--center">Produk lain dari kategori {{.Product.CategoryName}}.</p>
+        </div>
+      </div>
+      <div class="product-grid product-grid--4 related">
+        {{range .Related}}{{template "product_card" .}}{{end}}
+      </div>
+    </div>
+  </section>
+  {{end}}
+</main>
+
+<div class="sticky-buy" role="region" aria-label="Pesan cepat">
+  <div class="sticky-buy__price">
+    <span class="sticky-buy__label">Harga</span>
+    <strong id="sticky-price">{{.Product.PriceNowText}}</strong>
+  </div>
+  <a class="btn btn--primary sticky-buy__wa" id="sticky-wa" href="{{.Product.WAHref}}" target="_blank" rel="noopener noreferrer">{{icon "whatsapp" 18}}<span id="sticky-wa-label">{{if eq .Product.Stock "out"}}Tanya Stok{{else}}Pesan via WA{{end}}</span></a>
+  {{if .Product.HasShopee}}<a class="btn btn--dark sticky-buy__shopee" id="sticky-shopee" href="{{.Product.ShopeeHref}}" target="_blank" rel="noopener noreferrer" aria-label="Beli di {{.Product.MarketplaceName}}">{{icon "bag" 18}}<span>{{.Product.MarketplaceName}}</span></a>{{end}}
+</div>
+
+<script id="pdp-data" type="application/json">{{.Product.PDPJSON}}</script>
+{{template "footer" .}}
+{{end}}

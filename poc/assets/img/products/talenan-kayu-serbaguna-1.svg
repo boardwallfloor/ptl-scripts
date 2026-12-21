@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder foto produk: Talenan Kayu Serbaguna">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f8f9"/><stop offset="1" stop-color="#e7eaee"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#000" stroke-opacity=".045"/></pattern></defs>
+  
+      <rect width="800" height="600" fill="url(#bg)"/>
+      <rect width="800" height="600" fill="url(#grid)"/>
+      <path d="M800 0V96L704 0Z" fill="#FFCD11"/>
+      <ellipse cx="400" cy="474" rx="178" ry="17" fill="#000" opacity=".07"/>
+      <g transform="translate(400 262) scale(2.00)">
+        <rect x="-30" y="-94" width="60" height="26" rx="8" fill="#111"/>
+        <rect x="-22" y="-68" width="44" height="12" fill="#c9ced4" stroke="#111" stroke-width="4"/>
+        <rect x="-44" y="-58" width="88" height="150" rx="20" fill="#fff"/>
+        <rect x="-44" y="2" width="88" height="40" fill="#FFCD11"/>
+        <circle cx="0" cy="22" r="9" fill="#111"/>
+        <rect x="-44" y="-58" width="88" height="150" rx="20" fill="none" stroke="#111" stroke-width="5"/>
+        <line x1="-27" y1="-30" x2="-27" y2="-2" stroke="#111" stroke-opacity=".16" stroke-width="6" stroke-linecap="round"/></g>
+  <text x="40" y="562" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6a6a6a">Foto 1 / 4 · Talenan Kayu Serbaguna</text>
+  <text x="760" y="562" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#8b8b8b">PLACEHOLDER</text>
+</svg>

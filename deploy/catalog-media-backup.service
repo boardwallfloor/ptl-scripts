@@ -1,0 +1,11 @@
+# /etc/systemd/system/catalog-media-backup.service
+[Unit]
+Description=Weekly media sync to Cloudflare R2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/catalog/backup.env
+ExecStart=/usr/local/bin/catalog-media-backup

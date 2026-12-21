@@ -1,0 +1,11 @@
+{
+  "name": "katalog-poc-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

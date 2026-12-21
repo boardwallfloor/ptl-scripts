@@ -1,0 +1,99 @@
+{{define "admin_categories_page"}}
+{{template "admin_head" .}}
+{{template "admin_side" .}}
+<main class="admin-main">
+  <div class="admin-main__inner">
+    <div class="admin-top">
+      <div>
+        <h1>Kategori</h1>
+        <span class="title-dash" aria-hidden="true"></span>
+        <p class="admin-top__sub">Kelola kategori katalog, urutan tampil di beranda dan navigasi, serta deskripsi singkatnya.</p>
+      </div>
+    </div>
+
+    {{template "admin_alerts" .}}
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Daftar Kategori</h2>
+        <p>{{len .Categories}} kategori</p>
+      </div>
+      <div class="panel__body panel__body--flush">
+        {{range .Categories}}
+        <div class="cat-row">
+          <div class="cat-row__order">
+            <span>{{.SortOrder}}</span>
+            <form method="post" action="/admin/kategori/{{.ID}}/urut">
+              <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}"><input type="hidden" name="dir" value="up">
+              <button class="icon-action" type="submit" title="Naikkan urutan" aria-label="Naikkan urutan kategori {{.Name}}">{{icon "arrow-up" 14}}</button>
+            </form>
+            <form method="post" action="/admin/kategori/{{.ID}}/urut">
+              <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}"><input type="hidden" name="dir" value="down">
+              <button class="icon-action" type="submit" title="Turunkan urutan" aria-label="Turunkan urutan kategori {{.Name}}">{{icon "arrow-down" 14}}</button>
+            </form>
+          </div>
+          <form class="cat-update" method="post" action="/admin/kategori/{{.ID}}">
+            <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}">
+            <div class="field"><label for="c-name-{{.ID}}">Nama</label><input id="c-name-{{.ID}}" type="text" name="name" value="{{.Name}}" required maxlength="60"></div>
+            <div class="field"><label for="c-slug-{{.ID}}">Slug</label><input id="c-slug-{{.ID}}" type="text" name="slug" value="{{.Slug}}" maxlength="60"></div>
+            <div class="field"><label for="c-icon-{{.ID}}">Ikon</label>
+              <select id="c-icon-{{.ID}}" name="icon">
+                {{$ic := .Icon}}{{range $.IconOptions}}<option value="{{.Value}}"{{if eq .Value $ic}} selected{{end}}>{{.Label}}</option>{{end}}
+              </select>
+            </div>
+            <div class="field"><label for="c-blurb-{{.ID}}">Deskripsi singkat</label><input id="c-blurb-{{.ID}}" type="text" name="blurb" value="{{.Blurb}}" maxlength="240"></div>
+            <button class="btn btn--dark btn--sm" type="submit">Simpan</button>
+          </form>
+          <div class="cat-row__delete">
+            <form method="post" action="/admin/kategori/{{.ID}}/hapus" data-confirm="Hapus kategori &quot;{{.Name}}&quot;?">
+              <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}">
+              <button class="icon-action icon-action--danger" type="submit" title="{{if .ProductCount}}Kategori masih dipakai {{.ProductCount}} produk{{else}}Hapus kategori{{end}}" aria-label="Hapus kategori {{.Name}}"{{if .ProductCount}} disabled{{end}}>{{icon "trash" 15}}</button>
+            </form>
+            <span class="cell-sub">{{.ProductCount}} produk</span>
+          </div>
+        </div>
+        {{else}}
+        <div class="panel__body"><p class="cell-sub">Belum ada kategori. Tambahkan kategori pertama di bawah ini.</p></div>
+        {{end}}
+      </div>
+      <div class="panel__foot">Kategori yang masih memiliki produk tidak dapat dihapus — pindahkan produknya ke kategori lain terlebih dahulu. Mengubah slug kategori mengubah URL <code>/c/&lt;slug&gt;</code>.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Tambah Kategori Baru</h2>
+        <p>Slug dibuat otomatis dari nama bila dikosongkan</p>
+      </div>
+      <form method="post" action="/admin/kategori/baru">
+        <input type="hidden" name="_csrf" value="{{.Admin.CSRF}}">
+        <div class="panel__body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="new-c-name">Nama kategori *</label>
+              <input id="new-c-name" type="text" name="name" required maxlength="60" placeholder="Contoh: Perlengkapan Dapur">
+            </div>
+            <div class="field">
+              <label for="new-c-slug">Slug (opsional)</label>
+              <input id="new-c-slug" type="text" name="slug" maxlength="60" placeholder="otomatis-dari-nama">
+            </div>
+            <div class="field">
+              <label for="new-c-icon">Ikon kategori</label>
+              <select id="new-c-icon" name="icon">
+                {{range .IconOptions}}<option value="{{.Value}}">{{.Label}}</option>{{end}}
+              </select>
+            </div>
+            <div class="field">
+              <label for="new-c-blurb">Deskripsi singkat</label>
+              <input id="new-c-blurb" type="text" name="blurb" maxlength="240" placeholder="Tampil sebagai pengantar di halaman kategori.">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">{{icon "plus" 16}}<span>Tambah Kategori</span></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+{{template "admin_shell_end" .}}
+{{end}}

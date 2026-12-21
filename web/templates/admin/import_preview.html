@@ -1,0 +1,72 @@
+{{define "admin_import_preview_page"}}
+{{template "admin_head" .}}
+{{template "admin_side" .}}
+<main class="admin-main">
+  <div class="admin-main__inner">
+    <div class="admin-top">
+      <div>
+        <h1>Pratinjau Impor</h1>
+        <span class="title-dash" aria-hidden="true"></span>
+        <p class="admin-top__sub">Berkas: <strong>{{.Filename}}</strong> · {{.Total}} baris dibaca. Belum ada perubahan yang disimpan.</p>
+      </div>
+      <div class="admin-top__actions">
+        <a class="btn btn--ghost btn--sm" href="/admin/impor-ekspor">← Unggah Ulang</a>
+      </div>
+    </div>
+
+    <div class="imp-grid">
+      <div class="imp-stat"><span>Akan diperbarui</span><strong>{{.NUpdate}}</strong></div>
+      <div class="imp-stat"><span>Tanpa perubahan</span><strong>{{.NUnchanged}}</strong></div>
+      <div class="imp-stat"><span>Dilewati</span><strong>{{.NSkip}}</strong></div>
+      <div class="imp-stat"><span>Gagal validasi</span><strong>{{.NError}}</strong></div>
+    </div>
+
+    {{if gt .NUpdate 0}}
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Terapkan Perubahan</h2>
+        <p>{{.NUpdate}} baris siap diterapkan</p>
+      </div>
+      <div class="panel__body">
+        <form method="post" action="/admin/impor/terapkan" data-single-submit>
+          <input type="hidden" name="_csrf" value="{{.Admin.CSRF}}">
+          <textarea name="payload" hidden readonly class="visually-empty" aria-hidden="true">{{.Payload}}</textarea>
+          <div class="form-actions form-actions--flush">
+            <button class="btn btn--primary" type="submit">{{icon "check" 16}}<span>Terapkan {{.NUpdate}} Perubahan</span></button>
+            <a class="btn btn--ghost" href="/admin/impor-ekspor">Batal</a>
+            {{if gt .NError 0}}<span class="cell-sub">Baris yang gagal validasi ({{.NError}}) tidak akan diterapkan.</span>{{end}}
+          </div>
+        </form>
+      </div>
+    </div>
+    {{else}}
+    <div class="alert alert--ok" role="status">Tidak ada baris yang perlu diperbarui. Periksa kembali berkas Anda atau unduh ekspor terbaru sebagai acuan.</div>
+    {{end}}
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Rincian Per Baris</h2>
+        <p>Baris mengikuti nomor baris di berkas (termasuk header)</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th class="num">Baris</th><th>SKU</th><th>Induk</th><th>Jenis</th><th>Status</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            {{range .Results}}
+            <tr>
+              <td class="num">{{.Row}}</td>
+              <td><code>{{.SKU}}</code></td>
+              <td>{{if .ParentSKU}}<code>{{.ParentSKU}}</code>{{else}}—{{end}}</td>
+              <td>{{.Kind}}</td>
+              <td><span class="imp-badge {{.BadgeClass}}">{{.Label}}</span></td>
+              <td>{{.Message}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+{{template "admin_shell_end" .}}
+{{end}}

@@ -1,0 +1,11 @@
+# /etc/systemd/system/catalog-maintenance.timer
+[Unit]
+Description=Weekly katalog maintenance
+
+[Timer]
+OnCalendar=Sun *-*-* 03:30:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

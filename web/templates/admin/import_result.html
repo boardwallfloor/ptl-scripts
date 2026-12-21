@@ -1,0 +1,53 @@
+{{define "admin_import_result_page"}}
+{{template "admin_head" .}}
+{{template "admin_side" .}}
+<main class="admin-main">
+  <div class="admin-main__inner">
+    <div class="admin-top">
+      <div>
+        <h1>Hasil Impor</h1>
+        <span class="title-dash" aria-hidden="true"></span>
+        <p class="admin-top__sub">{{.Applied}} dari {{.Total}} baris berhasil diperbarui.</p>
+      </div>
+      <div class="admin-top__actions">
+        <a class="btn btn--ghost btn--sm" href="/admin/impor-ekspor">← Impor Lain</a>
+        <a class="btn btn--primary btn--sm" href="/admin/produk">{{icon "package" 15}}<span>Lihat Produk</span></a>
+      </div>
+    </div>
+
+    {{if .Notice}}<div class="alert alert--ok" role="status">{{.Notice}}</div>{{end}}
+    {{if gt .NError 0}}<div class="alert alert--err" role="alert">{{.NError}} baris gagal dan tidak diterapkan. Perbaiki berkas lalu unggah ulang baris tersebut.</div>{{end}}
+
+    <div class="imp-grid">
+      <div class="imp-stat"><span>Diperbarui</span><strong>{{.Applied}}</strong></div>
+      <div class="imp-stat"><span>Tanpa perubahan</span><strong>{{.NUnchanged}}</strong></div>
+      <div class="imp-stat"><span>Dilewati</span><strong>{{.NSkip}}</strong></div>
+      <div class="imp-stat"><span>Gagal</span><strong>{{.NError}}</strong></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2>Rincian Per Baris</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th class="num">Baris</th><th>SKU</th><th>Induk</th><th>Jenis</th><th>Status</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            {{range .Results}}
+            <tr>
+              <td class="num">{{.Row}}</td>
+              <td><code>{{.SKU}}</code></td>
+              <td>{{if .ParentSKU}}<code>{{.ParentSKU}}</code>{{else}}—{{end}}</td>
+              <td>{{.Kind}}</td>
+              <td><span class="imp-badge {{.BadgeClass}}">{{.Label}}</span></td>
+              <td>{{.Message}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+{{template "admin_shell_end" .}}
+{{end}}

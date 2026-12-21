@@ -1,0 +1,316 @@
+{{define "admin_product_form_page"}}
+{{template "admin_head" .}}
+{{template "admin_side" .}}
+<main class="admin-main">
+  <div class="admin-main__inner">
+    <div class="admin-top">
+      <div>
+        <h1>{{.Admin.Title}}</h1>
+        <span class="title-dash" aria-hidden="true"></span>
+        <p class="admin-top__sub">{{if .Form.IsNew}}Isi informasi produk, lalu simpan. Foto dapat diunggah setelah produk dibuat.{{else}}Perbarui informasi, varian, dan foto produk.{{end}}</p>
+      </div>
+      <div class="admin-top__actions">
+        <a class="btn btn--ghost btn--sm" href="/admin/produk">← Daftar Produk</a>
+        {{if not .Form.IsNew}}
+          {{if .Form.ViewURL}}<a class="btn btn--outline btn--sm" href="{{.Form.PreviewURL}}" target="_blank" rel="noopener">{{icon "eye" 15}}<span>Pratinjau</span></a>{{end}}
+        {{end}}
+        <button class="btn btn--primary btn--sm" type="submit" form="product-form">{{icon "check" 15}}<span>Simpan</span></button>
+      </div>
+    </div>
+
+    {{template "admin_alerts" .}}
+    {{if .Form.Errors}}
+    <div class="alert alert--err" role="alert">
+      <strong>Periksa kembali isian berikut:</strong>
+      <ul>{{range .Form.Errors}}<li>{{.}}</li>{{end}}</ul>
+    </div>
+    {{end}}
+
+    <div class="editor-layout">
+      <div>
+        <form id="product-form" method="post" action="{{.Form.FormAction}}" data-single-submit>
+          <input type="hidden" name="_csrf" value="{{.Admin.CSRF}}">
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Informasi Produk</h2>
+              <p>{{if .Form.ID}}ID #{{.Form.ID}}{{else}}Produk baru{{end}}</p>
+            </div>
+            <div class="panel__body">
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="f-name">Nama produk *</label>
+                  <input id="f-name" type="text" name="name" value="{{.Form.Name}}" required maxlength="160" placeholder="Contoh: Botol Minum Termos 500 ml">
+                </div>
+                <div class="field">
+                  <label for="f-slug">Slug URL</label>
+                  <input id="f-slug" type="text" name="slug" value="{{.Form.Slug}}" maxlength="80" placeholder="otomatis dari nama">
+                  <small>Alamat produk: <code>/p/&lt;slug&gt;</code>. Biarkan kosong untuk dibuat otomatis. Mengubah slug produk yang sudah tayang akan mengalihkan tautan lama (301).</small>
+                </div>
+                <div class="field">
+                  <label for="f-sku">SKU produk *</label>
+                  <input id="f-sku" type="text" name="sku" value="{{.Form.SKU}}" required maxlength="60" placeholder="Contoh: TKO-DP-001">
+                  <small>Unik, tanpa spasi. Dipakai untuk impor/ekspor dan pencarian.</small>
+                </div>
+                <div class="field">
+                  <label for="f-category">Kategori *</label>
+                  <select id="f-category" name="category_id" required>
+                    {{range .Form.Categories}}<option value="{{.ID}}"{{if eq .ID $.Form.CategoryID}} selected{{end}}>{{.Name}}</option>{{end}}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-shopee">URL Shopee / marketplace (opsional)</label>
+                  <input id="f-shopee" type="url" name="shopee_url" value="{{.Form.ShopeeURL}}" maxlength="500" placeholder="https://shopee.co.id/produk-anda">
+                  <small>Tombol <strong>Beli di Shopee</strong> disembunyikan otomatis bila kolom ini kosong.</small>
+                </div>
+                <div class="field">
+                  <label for="f-price">Harga normal (Rp) *</label>
+                  <div class="input-group"><span>Rp</span><input id="f-price" type="text" name="price" value="{{.Form.Price}}" required inputmode="numeric" placeholder="129000"></div>
+                </div>
+                <div class="field">
+                  <label for="f-promo">Harga promo (Rp, opsional)</label>
+                  <div class="input-group"><span>Rp</span><input id="f-promo" type="text" name="promo" value="{{.Form.Promo}}" inputmode="numeric" placeholder="Kosongkan bila tidak ada promo"></div>
+                  <small>Harus lebih kecil dari harga normal. Tampil sebagai harga coret + label hemat.</small>
+                </div>
+                <div class="field">
+                  <label for="f-stock">Status stok</label>
+                  <select id="f-stock" name="stock"{{if .Form.HasVariants}} disabled{{end}}>
+                    {{$st := .Form.Stock}}{{range .StockOptions}}<option value="{{.Value}}"{{if eq .Value $st}} selected{{end}}>{{.Label}}</option>{{end}}
+                  </select>
+                  {{if .Form.HasVariants}}
+                  <input type="hidden" name="stock" value="{{.Form.Stock}}">
+                  <small>Produk memiliki varian: status stok dihitung otomatis dari varian (Ready jika ada varian Ready, selain itu Pre-Order/Habis).</small>
+                  {{else}}
+                  <small>Untuk produk tanpa varian. Produk dengan varian mengikuti status tiap varian.</small>
+                  {{end}}
+                </div>
+                <div class="field field--full">
+                  <label for="f-summary">Ringkasan singkat</label>
+                  <textarea id="f-summary" name="summary" maxlength="300" rows="2" placeholder="Satu-dua kalimat yang tampil di kartu produk dan pratinjau berbagi.">{{.Form.Summary}}</textarea>
+                  <small>Tampil di kartu produk, deskripsi meta, dan JSON-LD. Maksimal 300 karakter.</small>
+                </div>
+                <div class="field field--full">
+                  <label for="f-description">Deskripsi produk</label>
+                  <textarea id="f-description" name="description" rows="7" placeholder="Jelaskan keunggulan, bahan, cara pakai, dan informasi penting lainnya.">{{.Form.Description}}</textarea>
+                  <small>Pisahkan paragraf dengan baris kosong. Teks ditampilkan aman (tanpa HTML).</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Varian</h2>
+              <p>Opsional — kosongkan bila produk hanya punya satu pilihan</p>
+            </div>
+            <div class="panel__body">
+              <p class="variant-empty-note">Setiap varian memiliki label, SKU, harga khusus (opsional), dan status stok sendiri. Harga khusus varian menggantikan harga produk (tanpa harga coret). Hapus semua baris untuk menjadikan produk tanpa varian.</p>
+              <div class="variant-head" aria-hidden="true">
+                <span>Label</span><span>SKU varian</span><span>Harga khusus (Rp)</span><span>Stok</span><span></span>
+              </div>
+              <div class="variant-rows" id="variant-rows">
+                {{range .Form.Variants}}
+                <div class="variant-row">
+                  <input type="hidden" name="variant_id" value="{{if .ID}}{{.ID}}{{end}}">
+                  <div class="field"><label>Label</label><input type="text" name="variant_label" value="{{.Label}}" maxlength="60" placeholder="cth: Hitam / XL"></div>
+                  <div class="field"><label>SKU varian</label><input type="text" name="variant_sku" value="{{.SKU}}" maxlength="60" placeholder="TKO-DP-001-HTM"></div>
+                  <div class="field"><label>Harga khusus</label><input type="text" name="variant_price" value="{{.Price}}" inputmode="numeric" placeholder="Sama dengan produk"></div>
+                  <div class="field"><label>Stok</label>
+                    <select name="variant_stock">
+                      {{$vs := .Stock}}{{range $.StockOptions}}<option value="{{.Value}}"{{if eq .Value $vs}} selected{{end}}>{{.Label}}</option>{{end}}
+                    </select>
+                  </div>
+                  <button class="icon-action icon-action--danger variant-row__remove" type="button" aria-label="Hapus baris varian" title="Hapus varian">{{icon "trash" 15}}</button>
+                </div>
+                {{end}}
+              </div>
+              <button class="btn btn--ghost btn--sm mt-12" type="button" id="variant-add">{{icon "plus" 15}}<span>Tambah Varian</span></button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2>SEO &amp; Berbagi</h2>
+              <p>Kosongkan untuk memakai nilai otomatis</p>
+            </div>
+            <div class="panel__body">
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="f-seotitle">SEO judul</label>
+                  <input id="f-seotitle" type="text" name="seo_title" value="{{.Form.SEOTitle}}" maxlength="120" placeholder="Otomatis: {Nama Produk} — {Kategori} | {Nama Toko}">
+                </div>
+                <div class="field field--full">
+                  <label for="f-seodesc">SEO deskripsi</label>
+                  <textarea id="f-seodesc" name="seo_description" maxlength="300" rows="2" placeholder="Otomatis dari ringkasan produk (disarankan 120–160 karakter).">{{.Form.SEODescription}}</textarea>
+                </div>
+                <div class="field">
+                  <label class="check-line"><input type="checkbox" name="is_published" value="1"{{if .Form.IsPublished}} checked{{end}}><span>Tayangkan produk di katalog publik<small>Nonaktifkan untuk menyimpan sebagai draf.</small></span></label>
+                </div>
+                <div class="field">
+                  <label class="check-line"><input type="checkbox" name="is_featured" value="1"{{if .Form.IsFeatured}} checked{{end}}><span>Tampilkan di "Produk Unggulan" beranda<small>Beranda menampilkan hingga 6 produk unggulan.</small></span></label>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">{{icon "check" 16}}<span>{{if .Form.IsNew}}Simpan Produk{{else}}Simpan Perubahan{{end}}</span></button>
+                <a class="btn btn--ghost" href="/admin/produk">Batal</a>
+                <span class="form-actions__spacer"></span>
+                {{if not .Form.IsNew}}<span class="cell-sub">Terakhir diperbarui: {{.Form.UpdatedText}}</span>{{end}}
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <template id="variant-template">
+          <div class="variant-row">
+            <input type="hidden" name="variant_id" value="">
+            <div class="field"><label>Label</label><input type="text" name="variant_label" value="" maxlength="60" placeholder="cth: Hitam / XL"></div>
+            <div class="field"><label>SKU varian</label><input type="text" name="variant_sku" value="" maxlength="60" placeholder="TKO-DP-001-HTM"></div>
+            <div class="field"><label>Harga khusus</label><input type="text" name="variant_price" value="" inputmode="numeric" placeholder="Sama dengan produk"></div>
+            <div class="field"><label>Stok</label>
+              <select name="variant_stock">
+                <option value="ready" selected>Ready Stock</option>
+                <option value="preorder">Pre-Order</option>
+                <option value="out">Habis / Out of Stock</option>
+              </select>
+            </div>
+            <button class="icon-action icon-action--danger variant-row__remove" type="button" aria-label="Hapus baris varian" title="Hapus varian">{{icon "trash" 15}}</button>
+          </div>
+        </template>
+      </div>
+
+      <div class="editor-aside">
+        {{if .Form.IsNew}}
+        <div class="panel">
+          <div class="panel__head"><h2>Langkah Berikutnya</h2></div>
+          <div class="panel__body">
+            <p class="cell-sub">Setelah produk disimpan, Anda dapat:</p>
+            <ul class="cell-sub next-steps">
+              <li>Mengunggah hingga 12 foto (otomatis dikonversi ke WebP 1200 px + 400 px dan OG JPEG)</li>
+              <li>Mengunduh QR code produk untuk stiker/kartu ucapan</li>
+              <li>Menyalin caption promo siap tempel ke WhatsApp/Instagram</li>
+              <li>Melihat pratinjau draf sebelum ditayangkan</li>
+            </ul>
+            <div class="form-actions">
+              <button class="btn btn--primary btn--block" type="submit" form="product-form">{{icon "check" 16}}<span>Simpan Produk</span></button>
+            </div>
+          </div>
+        </div>
+        {{else}}
+        <div class="panel">
+          <div class="panel__head"><h2>Publikasi &amp; Tautan</h2></div>
+          <div class="panel__body">
+            <dl class="meta-list">
+              <div><dt>Status</dt><dd>{{if .Form.IsPublished}}<span class="badge badge--ready">Tayang</span>{{else}}<span class="badge badge--out">Draf</span>{{end}}</dd></div>
+              <div><dt>Stok</dt><dd><span class="badge {{.Form.StockClass}}">{{.Form.StockLabel}}</span></dd></div>
+              <div><dt>Diperbarui</dt><dd>{{.Form.UpdatedText}}</dd></div>
+              {{if .Form.PublishedText}}<div><dt>Tayang sejak</dt><dd>{{.Form.PublishedText}}</dd></div>{{end}}
+              <div><dt>URL publik</dt><dd><code>{{.Form.CopyURL}}</code></dd></div>
+            </dl>
+            <div class="form-actions">
+              <input type="hidden" id="copy-url" value="{{.Form.CopyURL}}">
+              <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#copy-url">{{icon "link" 15}}<span data-copy-label>Salin Tautan</span></button>
+              {{if .Form.IsPublished}}<a class="btn btn--outline btn--sm" href="{{.Form.ViewURL}}" target="_blank" rel="noopener">{{icon "external" 15}}<span>Lihat di Toko</span></a>{{end}}
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><h2>QR &amp; Caption Promo</h2></div>
+          <div class="panel__body">
+            <p class="cell-sub">QR mengarah ke <code>{{.Form.CopyURL}}?src=qr</code> — tempel di kartu ucapan atau kemasan.</p>
+            <div class="qr-row mt-10">
+              <a class="btn btn--dark btn--sm" href="{{.Form.QRPNG}}">{{icon "download" 15}}<span>QR PNG</span></a>
+              <a class="btn btn--ghost btn--sm" href="{{.Form.QRSVG}}">{{icon "download" 15}}<span>QR SVG</span></a>
+            </div>
+            <label class="field__label d-block mt-16" for="promo-caption">Caption siap tempel</label>
+            <textarea class="caption-box" id="promo-caption" readonly rows="8">{{.Form.Caption}}</textarea>
+            <button class="btn btn--primary btn--sm mt-8" type="button" data-copy-target="#promo-caption">{{icon "copy" 15}}<span data-copy-label>Salin Caption</span></button>
+          </div>
+        </div>
+
+        <div class="panel" id="foto">
+          <div class="panel__head">
+            <h2>Foto Produk</h2>
+            <p>{{len .Form.Images}} / 12 foto</p>
+          </div>
+          <div class="panel__body">
+            <form class="upload-box" method="post" action="/admin/produk/{{.Form.ID}}/gambar" enctype="multipart/form-data">
+              <input type="hidden" name="_csrf" value="{{.Admin.CSRF}}">
+              <label class="field__label" for="image-files">Unggah foto (JPEG, PNG, WebP — maks 10 MB per berkas)</label>
+              <input id="image-files" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple required>
+              <p class="cell-sub" id="upload-summary">Belum ada berkas dipilih. Maksimal 6 berkas per unggahan. Foto otomatis diperkecil ke WebP 1200 px &amp; 400 px, metadata EXIF dihapus, dan dibuatkan gambar OG 1200×630.</p>
+              <button class="btn btn--dark btn--sm" type="submit">{{icon "upload" 15}}<span>Unggah &amp; Optimalkan</span></button>
+            </form>
+
+            {{if .Form.Images}}
+            <div class="img-grid mt-16">
+              {{range .Form.Images}}
+              <div class="img-card{{if .IsPrimary}} is-primary{{end}}">
+                <div class="img-card__pic">
+                  <img src="{{.ThumbURL}}" alt="{{.Alt}}" width="400" height="300" loading="lazy">
+                  <span class="img-card__pos">Foto {{.Position}}</span>
+                  {{if .IsPrimary}}<span class="img-card__primary">Utama</span>{{end}}
+                </div>
+                <div class="img-card__body">
+                  <span class="img-card__meta">{{.Width}} × {{.Height}} px</span>
+                  <form method="post" action="/admin/produk/{{$.Form.ID}}/gambar/{{.ID}}/alt">
+                    <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}">
+                    <input type="text" name="alt" value="{{.Alt}}" maxlength="160" aria-label="Teks alternatif foto {{.Position}}" placeholder="Teks alternatif">
+                    <button class="btn btn--ghost btn--xs mt-5" type="submit">Simpan teks</button>
+                  </form>
+                  <div class="img-card__actions">
+                    {{if not .IsPrimary}}
+                    <form method="post" action="/admin/produk/{{$.Form.ID}}/gambar/{{.ID}}/utama">
+                      <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}">
+                      <button class="icon-action" type="submit" title="Jadikan foto utama" aria-label="Jadikan foto {{.Position}} utama">{{icon "star" 14}}</button>
+                    </form>
+                    {{end}}
+                    {{if gt .Position 1}}
+                    <form method="post" action="/admin/produk/{{$.Form.ID}}/gambar/{{.ID}}/urut">
+                      <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}"><input type="hidden" name="dir" value="up">
+                      <button class="icon-action" type="submit" title="Geser ke kiri" aria-label="Geser foto {{.Position}} ke kiri">{{icon "chevron-left" 14}}</button>
+                    </form>
+                    {{end}}
+                    {{if lt .Position .Count}}
+                    <form method="post" action="/admin/produk/{{$.Form.ID}}/gambar/{{.ID}}/urut">
+                      <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}"><input type="hidden" name="dir" value="down">
+                      <button class="icon-action" type="submit" title="Geser ke kanan" aria-label="Geser foto {{.Position}} ke kanan">{{icon "chevron-right" 14}}</button>
+                    </form>
+                    {{end}}
+                    <form method="post" action="/admin/produk/{{$.Form.ID}}/gambar/{{.ID}}/hapus" data-confirm="Hapus foto {{.Position}}?">
+                      <input type="hidden" name="_csrf" value="{{$.Admin.CSRF}}">
+                      <button class="icon-action icon-action--danger" type="submit" title="Hapus foto" aria-label="Hapus foto {{.Position}}">{{icon "trash" 14}}</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              {{end}}
+            </div>
+            {{else}}
+            <p class="cell-sub mt-14">Belum ada foto. Tanpa foto, katalog menampilkan gambar placeholder abu-abu.</p>
+            {{end}}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><h2>Aksi Lain</h2></div>
+          <div class="panel__body">
+            <div class="form-actions form-actions--flush">
+              <form method="post" action="/admin/produk/{{.Form.ID}}/duplikat">
+                <input type="hidden" name="_csrf" value="{{.Admin.CSRF}}">
+                <button class="btn btn--ghost btn--sm" type="submit">{{icon "copy" 15}}<span>Duplikat Produk</span></button>
+              </form>
+              <form method="post" action="{{.Form.DeleteURL}}" data-confirm="Hapus produk ini beserta semua varian dan fotonya? Tindakan ini tidak dapat dibatalkan.">
+                <input type="hidden" name="_csrf" value="{{.Admin.CSRF}}">
+                <button class="btn btn--danger btn--sm" type="submit">{{icon "trash" 15}}<span>Hapus Produk</span></button>
+              </form>
+            </div>
+          </div>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</main>
+{{template "admin_shell_end" .}}
+{{end}}

@@ -1,0 +1,60 @@
+{{define "admin_head"}}<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{.Admin.Title}} — Admin {{.Site.StoreName}}</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/roboto-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{asset "css/site.css"}}">
+  <link rel="stylesheet" href="{{asset "css/admin.css"}}">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false}'>
+  <script defer src="{{asset "js/htmx.min.js"}}"></script>
+  <script defer src="{{asset "js/admin.js"}}"></script>
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+{{end}}
+
+{{define "admin_side"}}
+  <aside class="admin-side">
+    <a class="admin-side__brand" href="/admin">
+      <svg class="logo__mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="#FFCD11"/><path d="M14 5.5 23.5 22.5H4.5Z" fill="#000"/></svg>
+      <span><span class="logo__word">{{.Site.StoreName}}</span><small>Panel Admin</small></span>
+    </a>
+    <p class="admin-side__label">Katalog</p>
+    <nav class="admin-nav" aria-label="Navigasi admin">
+      <a href="/admin" class="{{if eq .Admin.Active "dashboard"}}is-active{{end}}">{{icon "grid" 18}} Dashboard</a>
+      <a href="/admin/produk" class="{{if eq .Admin.Active "produk"}}is-active{{end}}">{{icon "package" 18}} Produk</a>
+      <a href="/admin/kategori" class="{{if eq .Admin.Active "kategori"}}is-active{{end}}">{{icon "tag" 18}} Kategori</a>
+      <a href="/admin/analitik" class="{{if eq .Admin.Active "analitik"}}is-active{{end}}">{{icon "chart" 18}} Analitik</a>
+      <a href="/admin/impor-ekspor" class="{{if eq .Admin.Active "impor"}}is-active{{end}}">{{icon "refresh" 18}} Impor / Ekspor</a>
+      <a href="/admin/pengaturan" class="{{if eq .Admin.Active "pengaturan"}}is-active{{end}}">{{icon "settings" 18}} Pengaturan</a>
+    </nav>
+    <p class="admin-side__label">Toko</p>
+    <nav class="admin-nav" aria-label="Tautan toko">
+      <a href="/" target="_blank" rel="noopener">{{icon "external" 18}} Lihat Toko</a>
+      <a href="/produk" target="_blank" rel="noopener">{{icon "search" 18}} Katalog Publik</a>
+    </nav>
+    <div class="admin-side__foot">
+      <div class="admin-side__user">{{icon "shield" 16}}<span>{{.Admin.Email}}</span></div>
+      <form method="post" action="/admin/keluar">
+        <input type="hidden" name="_csrf" value="{{.Admin.CSRF}}">
+        <button class="btn btn--ghost btn--sm" type="submit">{{icon "logout" 16}}<span>Keluar</span></button>
+      </form>
+    </div>
+  </aside>
+{{end}}
+
+{{define "admin_alerts"}}
+  {{if .Notice}}<div class="alert alert--ok" role="status">{{.Notice}}</div>{{end}}
+  {{if .Error}}<div class="alert alert--err" role="alert">{{.Error}}</div>{{end}}
+{{end}}
+
+{{define "admin_shell_end"}}
+</div>
+</body>
+</html>
+{{end}}

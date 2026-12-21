@@ -1,0 +1,32 @@
+# /etc/systemd/system/catalog.service
+[Unit]
+Description=Katalog online — single-binary Go product catalog
+Documentation=file:///opt/catalog/RUNBOOK.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=catalog
+Group=catalog
+EnvironmentFile=/etc/catalog/catalog.env
+ExecStart=/usr/local/bin/catalog serve
+Restart=always
+RestartSec=2
+
+# Memory guardrails for the 1 vCPU / 512 MB VPS (1 GB swap recommended as OOM backstop).
+MemoryMax=220M
+Environment=GOMEMLIMIT=160MiB
+Environment=GOGC=75
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/catalog
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
