@@ -14,7 +14,7 @@ An online product catalog for small shops: a storefront that sends buyers straig
 
 ## Storefront (buyer-facing)
 
-- **Home** — hero with editable copy, CTA labels, stat labels, image upload (16:9 WebP) and optional video upload (MP4/WebM, autoplay muted loop with image poster/fallback), split or full-image card layout, optional dark text backdrop, clickable hero media/Perbesar zoom lightbox (image zoom/pan or video controls), featured categories, featured/latest products, WhatsApp + marketplace band, benefits, 3-step how-to, FAQ, footer.
+- **Home** — hero with editable copy, CTA labels, stat labels, image upload (16:9 WebP) and optional video upload (MP4/WebM, autoplay muted loop with image poster/fallback), split or full-image card layout, optional dark text backdrop, clickable hero media zoom lightbox (image zoom/pan or video controls), featured categories, featured/latest products, WhatsApp + marketplace band, benefits, 3-step how-to, FAQ, footer.
 - **Catalog** (`/produk`) — search by product name, product SKU and variant SKU/label; category filter; "ready stock only"; sort by newest/price; pagination; active-filter chips; empty state. Filtering works **without JavaScript** and is progressively enhanced with HTMX partial swaps.
 - **Category pages** — same filters, sort and pagination, with canonical URLs.
 - **Product detail** — image gallery with thumbnails and mobile swipe, price/promo/strike-through, stock badge, variant selector, **Pesan via WhatsApp** and **Beli di Shopee** buttons, spec table, related products, copy link, share to WhatsApp, sticky mobile buy bar, QR attribution, admin draft preview.
