@@ -92,6 +92,8 @@ Mobile (390 px): [home](screenshots/home-mobile.jpg) · [catalog](screenshots/ca
 | `APP_MAX_UPLOAD_MB` | `10` | Max size per uploaded image |
 | `APP_LOG_LEVEL` | `info` | `debug` for troubleshooting |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | — | Optional first-boot admin bootstrap when no admin exists |
+| `CF_ZONE_ID`, `CF_API_TOKEN` | — | Optional Cloudflare HTML cache purge (scoped Zone→Cache Purge token); auto-enables when both set |
+| `CF_PURGE_ENABLED` | auto (`true` if zone+token set) | Set `false` to disable app-side purge (emergency kill switch) |
 
 ### Storing credentials
 
