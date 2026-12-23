@@ -1,0 +1,377 @@
+{
+  "label": "R5-loopback-mixed",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "mix": [
+    {
+      "path": "/",
+      "weight": 30
+    },
+    {
+      "path": "/produk",
+      "weight": 25
+    },
+    {
+      "path": "/p/botol-ester",
+      "weight": 15
+    },
+    {
+      "path": "/healthz",
+      "weight": 10
+    },
+    {
+      "path": "/static/css/site.css",
+      "weight": 10
+    },
+    {
+      "path": "/media/0/c4c8ea1515c1d4a9-400.webp",
+      "weight": 10
+    }
+  ],
+  "timeoutMs": 10000,
+  "startedAt": "2026-12-23T18:08:15Z",
+  "warmup": {
+    "concurrency": 2,
+    "seconds": 3.02,
+    "requests": 289,
+    "ok": 289,
+    "errors": 0,
+    "errorRatePct": 0,
+    "rps": 95.8,
+    "throughputMiBs": 4.68,
+    "statuses": {
+      "200": 289
+    },
+    "errorSamples": {},
+    "perPath": {
+      "/": {
+        "requests": 91,
+        "errors": 0
+      },
+      "/healthz": {
+        "requests": 26,
+        "errors": 0
+      },
+      "/media/0/c4c8ea1515c1d4a9-400.webp": {
+        "requests": 22,
+        "errors": 0
+      },
+      "/p/botol-ester": {
+        "requests": 46,
+        "errors": 0
+      },
+      "/produk": {
+        "requests": 75,
+        "errors": 0
+      },
+      "/static/css/site.css": {
+        "requests": 29,
+        "errors": 0
+      }
+    },
+    "latencyMs": {
+      "avg": 20.8,
+      "p50": 17.4,
+      "p75": 22.3,
+      "p90": 31.3,
+      "p95": 38.1,
+      "p99": 190.1,
+      "max": 206.2
+    },
+    "ttfbMs": {
+      "avg": 17.5,
+      "p50": 14.8,
+      "p90": 27.5,
+      "p95": 33.2,
+      "p99": 150.5,
+      "max": 200.5
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 5,
+      "seconds": 8.03,
+      "requests": 932,
+      "ok": 932,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 116,
+      "throughputMiBs": 5.61,
+      "statuses": {
+        "200": 932
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 281,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 82,
+          "errors": 0
+        },
+        "/media/0/c4c8ea1515c1d4a9-400.webp": {
+          "requests": 92,
+          "errors": 0
+        },
+        "/p/botol-ester": {
+          "requests": 149,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 240,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 88,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 42.9,
+        "p50": 39.7,
+        "p75": 54.6,
+        "p90": 71.6,
+        "p95": 87.7,
+        "p99": 127.9,
+        "max": 174.8
+      },
+      "ttfbMs": {
+        "avg": 39.5,
+        "p50": 36.4,
+        "p90": 65.6,
+        "p95": 80.1,
+        "p99": 121.6,
+        "max": 168.6
+      }
+    },
+    {
+      "concurrency": 10,
+      "seconds": 8.06,
+      "requests": 1103,
+      "ok": 1103,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 136.8,
+      "throughputMiBs": 6.64,
+      "statuses": {
+        "200": 1103
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 356,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 98,
+          "errors": 0
+        },
+        "/media/0/c4c8ea1515c1d4a9-400.webp": {
+          "requests": 104,
+          "errors": 0
+        },
+        "/p/botol-ester": {
+          "requests": 152,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 273,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 120,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 72.8,
+        "p50": 74.4,
+        "p75": 91.9,
+        "p90": 109.1,
+        "p95": 124,
+        "p99": 175.9,
+        "max": 212.2
+      },
+      "ttfbMs": {
+        "avg": 68.8,
+        "p50": 71.6,
+        "p90": 102.6,
+        "p95": 111.7,
+        "p99": 164.6,
+        "max": 209.7
+      }
+    },
+    {
+      "concurrency": 25,
+      "seconds": 8.14,
+      "requests": 1077,
+      "ok": 1077,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 132.3,
+      "throughputMiBs": 6.48,
+      "statuses": {
+        "200": 1077
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 307,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 94,
+          "errors": 0
+        },
+        "/media/0/c4c8ea1515c1d4a9-400.webp": {
+          "requests": 103,
+          "errors": 0
+        },
+        "/p/botol-ester": {
+          "requests": 165,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 302,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 106,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 187.3,
+        "p50": 194.5,
+        "p75": 230,
+        "p90": 281.7,
+        "p95": 348.5,
+        "p99": 422,
+        "max": 573.6
+      },
+      "ttfbMs": {
+        "avg": 177.7,
+        "p50": 188.9,
+        "p90": 261,
+        "p95": 312.2,
+        "p99": 403.2,
+        "max": 492.8
+      }
+    },
+    {
+      "concurrency": 50,
+      "seconds": 8.31,
+      "requests": 1094,
+      "ok": 1094,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 131.7,
+      "throughputMiBs": 6.42,
+      "statuses": {
+        "200": 1094
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 342,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 91,
+          "errors": 0
+        },
+        "/media/0/c4c8ea1515c1d4a9-400.webp": {
+          "requests": 108,
+          "errors": 0
+        },
+        "/p/botol-ester": {
+          "requests": 160,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 285,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 108,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 376.3,
+        "p50": 398.8,
+        "p75": 463.2,
+        "p90": 590.4,
+        "p95": 683.5,
+        "p99": 861.9,
+        "max": 1153.2
+      },
+      "ttfbMs": {
+        "avg": 352.2,
+        "p50": 387.4,
+        "p90": 512.1,
+        "p95": 601,
+        "p99": 814.1,
+        "max": 1092.3
+      }
+    },
+    {
+      "concurrency": 100,
+      "seconds": 8.69,
+      "requests": 1123,
+      "ok": 1123,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 129.2,
+      "throughputMiBs": 6.22,
+      "statuses": {
+        "200": 1123
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 318,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 104,
+          "errors": 0
+        },
+        "/media/0/c4c8ea1515c1d4a9-400.webp": {
+          "requests": 118,
+          "errors": 0
+        },
+        "/p/botol-ester": {
+          "requests": 177,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 298,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 108,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 742.2,
+        "p50": 793.9,
+        "p75": 1011.2,
+        "p90": 1260.3,
+        "p95": 1482,
+        "p99": 1767.1,
+        "max": 2001.7
+      },
+      "ttfbMs": {
+        "avg": 729.6,
+        "p50": 791.8,
+        "p90": 1252.3,
+        "p95": 1478.9,
+        "p99": 1765.2,
+        "max": 1998.9
+      }
+    }
+  ],
+  "finishedAt": "2026-12-23T18:09:00Z"
+}
