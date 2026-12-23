@@ -1,0 +1,9 @@
+load test vs https://demo-catalog.boardwallfloor.cloud mix=/(30) /produk(25) /p/botol-minum-termos-500-ml(15) /healthz(10) /static/css/site.css(10) /media/11/3500be493faa9fb1-400.webp(10)
+warmup c=2   rps=    19.7 lat(ms) avg=100.5 p50=58.8 p90=189.8 p95=251.9 p99=1153.2 max=1153.2 ok=100.00% err=0 status={"200":60}
+c=1          rps=    23.1 lat(ms) avg=43.2 p50=38.8 p90=52.3 p95=76.5 p99=178.3 max=257.7 ok=100.00% err=0 status={"200":116}
+c=5          rps=    44.2 lat(ms) avg=112.3 p50=79.2 p90=196.9 p95=307.7 p99=736.3 max=1389.5 ok=100.00% err=0 status={"200":358}
+c=10         rps=    57.1 lat(ms) avg=172.4 p50=143.3 p90=312.2 p95=390.5 p99=1162.1 max=3450.1 ok=100.00% err=0 status={"200":468}
+c=25         rps=    46.9 lat(ms) avg=496.2 p50=333.3 p90=1115.1 p95=1393.4 p99=2967.8 max=3414.7 ok=100.00% err=0 status={"200":418}
+c=50         rps=    35.7 lat(ms) avg=1181.0 p50=624.8 p90=2578.0 p95=5054.0 p99=9490.3 max=10005.5 ok=99.16% err=3 status={"200":355,"ERR":3}
+c=100        rps=    49.1 lat(ms) avg=1790.7 p50=872.0 p90=5234.3 p95=9999.8 p99=10001.0 max=10003.4 ok=94.93% err=25 status={"200":468,"ERR":25}
+results written to /tmp/opencode/load-results.json

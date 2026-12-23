@@ -1,0 +1,8 @@
+load test vs https://demo-catalog.boardwallfloor.cloud connect-addr=127.0.0.1:443 mix=/(30) /produk(25) /p/botol-minum-termos-500-ml(15) /healthz(10) /static/css/site.css(10) /media/11/3500be493faa9fb1-400.webp(10)
+warmup c=2   rps=   143.0 lat(ms) avg=13.9 p50=12.3 p90=22.2 p95=27.1 p99=65.9 max=88.2 ok=100.00% err=0 status=map[200:431]
+c=5          rps=   149.5 lat(ms) avg=33.4 p50=32.6 p90=53.1 p95=59.1 p99=82.2 max=95.8 ok=100.00% err=0 status=map[200:751]
+c=10         rps=   159.3 lat(ms) avg=62.6 p50=61.9 p90=96.3 p95=107.0 p99=160.2 max=200.4 ok=100.00% err=0 status=map[200:1281]
+c=25         rps=   158.4 lat(ms) avg=157.6 p50=160.0 p90=240.9 p95=301.1 p99=400.2 max=452.3 ok=100.00% err=0 status=map[200:1275]
+c=50         rps=   156.2 lat(ms) avg=314.8 p50=326.7 p90=480.9 p95=670.7 p99=753.9 max=1051.5 ok=100.00% err=0 status=map[200:1288]
+c=100        rps=   141.0 lat(ms) avg=681.4 p50=654.7 p90=1342.6 p95=1695.3 p99=1713.7 max=2146.2 ok=100.00% err=0 status=map[200:1217]
+results written to /tmp/load-local.json

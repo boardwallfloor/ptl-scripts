@@ -1,0 +1,9 @@
+load test vs https://demo-catalog.boardwallfloor.cloud mix=/(30) /produk(25) /p/botol-minum-termos-500-ml(15) /healthz(10) /static/css/site.css(10) /media/11/3500be493faa9fb1-400.webp(10)
+warmup c=2   rps=   155.0 lat(ms) avg=12.9 p50=12.0 p90=19.2 p95=21.7 p99=31.0 max=96.2 ok=100.00% err=0 status=map[200:467]
+c=5          rps=   186.1 lat(ms) avg=26.8 p50=25.7 p90=41.6 p95=48.2 p99=60.4 max=77.3 ok=100.00% err=0 status=map[200:937]
+c=10         rps=   180.8 lat(ms) avg=55.1 p50=55.1 p90=80.9 p95=89.5 p99=127.1 max=235.0 ok=100.00% err=0 status=map[200:1457]
+c=25         rps=   165.8 lat(ms) avg=148.9 p50=151.7 p90=220.5 p95=251.4 p99=326.9 max=409.6 ok=100.00% err=0 status=map[200:1355]
+c=50         rps=   153.7 lat(ms) avg=319.2 p50=317.1 p90=537.8 p95=620.3 p99=779.4 max=1164.9 ok=100.00% err=0 status=map[200:1276]
+c=75         rps=   168.6 lat(ms) avg=433.0 p50=438.1 p90=644.1 p95=786.5 p99=963.9 max=1121.5 ok=100.00% err=0 status=map[200:1421]
+c=100        rps=   164.9 lat(ms) avg=595.1 p50=619.3 p90=1042.0 p95=1183.6 p99=1343.2 max=1690.2 ok=100.00% err=0 status=map[200:1410]
+results written to /tmp/faris-load.json

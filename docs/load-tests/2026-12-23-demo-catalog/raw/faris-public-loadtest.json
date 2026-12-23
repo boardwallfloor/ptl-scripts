@@ -1,0 +1,434 @@
+{
+  "label": "demo-catalog from faris 2026-12-23",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "mix": [
+    {
+      "path": "/",
+      "weight": 30
+    },
+    {
+      "path": "/produk",
+      "weight": 25
+    },
+    {
+      "path": "/p/botol-minum-termos-500-ml",
+      "weight": 15
+    },
+    {
+      "path": "/healthz",
+      "weight": 10
+    },
+    {
+      "path": "/static/css/site.css",
+      "weight": 10
+    },
+    {
+      "path": "/media/11/3500be493faa9fb1-400.webp",
+      "weight": 10
+    }
+  ],
+  "timeoutMs": 10000,
+  "startedAt": "2026-12-23T08:54:38Z",
+  "warmup": {
+    "concurrency": 2,
+    "seconds": 3.01,
+    "requests": 467,
+    "ok": 467,
+    "errors": 0,
+    "errorRatePct": 0,
+    "rps": 155,
+    "throughputMiBs": 6.99,
+    "statuses": {
+      "200": 467
+    },
+    "errorSamples": {},
+    "perPath": {
+      "/": {
+        "requests": 126,
+        "errors": 0
+      },
+      "/healthz": {
+        "requests": 34,
+        "errors": 0
+      },
+      "/media/11/3500be493faa9fb1-400.webp": {
+        "requests": 57,
+        "errors": 0
+      },
+      "/p/botol-minum-termos-500-ml": {
+        "requests": 73,
+        "errors": 0
+      },
+      "/produk": {
+        "requests": 125,
+        "errors": 0
+      },
+      "/static/css/site.css": {
+        "requests": 52,
+        "errors": 0
+      }
+    },
+    "latencyMs": {
+      "avg": 12.9,
+      "p50": 12,
+      "p75": 15.4,
+      "p90": 19.2,
+      "p95": 21.7,
+      "p99": 31,
+      "max": 96.2
+    },
+    "ttfbMs": {
+      "avg": 11.6,
+      "p50": 10.7,
+      "p90": 17.8,
+      "p95": 20.2,
+      "p99": 28.4,
+      "max": 92.2
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 5,
+      "seconds": 5.03,
+      "requests": 937,
+      "ok": 937,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 186.1,
+      "throughputMiBs": 8.26,
+      "statuses": {
+        "200": 937
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 265,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 93,
+          "errors": 0
+        },
+        "/media/11/3500be493faa9fb1-400.webp": {
+          "requests": 94,
+          "errors": 0
+        },
+        "/p/botol-minum-termos-500-ml": {
+          "requests": 143,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 235,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 107,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 26.8,
+        "p50": 25.7,
+        "p75": 33.8,
+        "p90": 41.6,
+        "p95": 48.2,
+        "p99": 60.4,
+        "max": 77.3
+      },
+      "ttfbMs": {
+        "avg": 25.3,
+        "p50": 24.3,
+        "p90": 39.8,
+        "p95": 45.8,
+        "p99": 56.2,
+        "max": 75.1
+      }
+    },
+    {
+      "concurrency": 10,
+      "seconds": 8.06,
+      "requests": 1457,
+      "ok": 1457,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 180.8,
+      "throughputMiBs": 8.13,
+      "statuses": {
+        "200": 1457
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 448,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 130,
+          "errors": 0
+        },
+        "/media/11/3500be493faa9fb1-400.webp": {
+          "requests": 134,
+          "errors": 0
+        },
+        "/p/botol-minum-termos-500-ml": {
+          "requests": 223,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 351,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 171,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 55.1,
+        "p50": 55.1,
+        "p75": 68.4,
+        "p90": 80.9,
+        "p95": 89.5,
+        "p99": 127.1,
+        "max": 235
+      },
+      "ttfbMs": {
+        "avg": 53.7,
+        "p50": 53.7,
+        "p90": 79.6,
+        "p95": 87.9,
+        "p99": 125.4,
+        "max": 230
+      }
+    },
+    {
+      "concurrency": 25,
+      "seconds": 8.17,
+      "requests": 1355,
+      "ok": 1355,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 165.8,
+      "throughputMiBs": 7.38,
+      "statuses": {
+        "200": 1355
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 403,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 142,
+          "errors": 0
+        },
+        "/media/11/3500be493faa9fb1-400.webp": {
+          "requests": 124,
+          "errors": 0
+        },
+        "/p/botol-minum-termos-500-ml": {
+          "requests": 200,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 352,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 134,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 148.9,
+        "p50": 151.7,
+        "p75": 187,
+        "p90": 220.5,
+        "p95": 251.4,
+        "p99": 326.9,
+        "max": 409.6
+      },
+      "ttfbMs": {
+        "avg": 143.1,
+        "p50": 147.2,
+        "p90": 213.4,
+        "p95": 239.9,
+        "p99": 322,
+        "max": 405
+      }
+    },
+    {
+      "concurrency": 50,
+      "seconds": 8.3,
+      "requests": 1276,
+      "ok": 1276,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 153.7,
+      "throughputMiBs": 6.96,
+      "statuses": {
+        "200": 1276
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 348,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 106,
+          "errors": 0
+        },
+        "/media/11/3500be493faa9fb1-400.webp": {
+          "requests": 127,
+          "errors": 0
+        },
+        "/p/botol-minum-termos-500-ml": {
+          "requests": 222,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 336,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 137,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 319.2,
+        "p50": 317.1,
+        "p75": 378.6,
+        "p90": 537.8,
+        "p95": 620.3,
+        "p99": 779.4,
+        "max": 1164.9
+      },
+      "ttfbMs": {
+        "avg": 294.5,
+        "p50": 296,
+        "p90": 443,
+        "p95": 591.9,
+        "p99": 778.2,
+        "max": 1035.1
+      }
+    },
+    {
+      "concurrency": 75,
+      "seconds": 8.43,
+      "requests": 1421,
+      "ok": 1421,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 168.6,
+      "throughputMiBs": 7.49,
+      "statuses": {
+        "200": 1421
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 421,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 145,
+          "errors": 0
+        },
+        "/media/11/3500be493faa9fb1-400.webp": {
+          "requests": 128,
+          "errors": 0
+        },
+        "/p/botol-minum-termos-500-ml": {
+          "requests": 228,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 351,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 148,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 433,
+        "p50": 438.1,
+        "p75": 512.9,
+        "p90": 644.1,
+        "p95": 786.5,
+        "p99": 963.9,
+        "max": 1121.5
+      },
+      "ttfbMs": {
+        "avg": 401.8,
+        "p50": 428.2,
+        "p90": 541.1,
+        "p95": 581,
+        "p99": 835.9,
+        "max": 1026.9
+      }
+    },
+    {
+      "concurrency": 100,
+      "seconds": 8.55,
+      "requests": 1410,
+      "ok": 1410,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 164.9,
+      "throughputMiBs": 7.19,
+      "statuses": {
+        "200": 1410
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/": {
+          "requests": 414,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 159,
+          "errors": 0
+        },
+        "/media/11/3500be493faa9fb1-400.webp": {
+          "requests": 131,
+          "errors": 0
+        },
+        "/p/botol-minum-termos-500-ml": {
+          "requests": 228,
+          "errors": 0
+        },
+        "/produk": {
+          "requests": 345,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 133,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 595.1,
+        "p50": 619.3,
+        "p75": 786.1,
+        "p90": 1042,
+        "p95": 1183.6,
+        "p99": 1343.2,
+        "max": 1690.2
+      },
+      "ttfbMs": {
+        "avg": 545.7,
+        "p50": 581.9,
+        "p90": 881.5,
+        "p95": 1071.6,
+        "p99": 1319.9,
+        "max": 1689
+      }
+    }
+  ],
+  "finishedAt": "2026-12-23T08:55:28Z"
+}

@@ -1,0 +1,7 @@
+Healthz-only VPS-local loopback test (captured session stdout; JSON was not persisted)
+Command: /tmp/loadtest --base-url https://demo-catalog.boardwallfloor.cloud --connect-addr 127.0.0.1:443 --mix "/healthz=100" --stages "10:5" --warmup 2 --timeout 10
+Date: 2026-12-23 (WIB)
+
+load test vs https://demo-catalog.boardwallfloor.cloud connect-addr=127.0.0.1:443 mix=/healthz(100)
+warmup c=2   rps=   707.6 lat(ms) avg=2.8 p50=2.3 p90=3.9 p95=4.7 p99=7.6 max=76.7 ok=100.00% err=0 status=map[200:1416]
+c=10         rps=   924.9 lat(ms) avg=10.8 p50=9.9 p90=15.2 p95=17.2 p99=21.5 max=126.6 ok=100.00% err=0 status=map[200:4635]
