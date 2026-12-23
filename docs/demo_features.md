@@ -32,7 +32,7 @@ An online product catalog for small shops: a storefront that sends buyers straig
 - **Categories** — create, rename, slug, icon, blurb, reorder, delete guard.
 - **Settings** — store identity, WhatsApp number and message templates, marketplace, hero (copy, button/stat labels, image upload/remove), socials, SEO defaults, analytics retention.
 - **Audit & activity logs** — backend/DB-only audit trail (`audit_logs`) and admin-area activity log (`activity_logs`); no UI surface. Tracks admin/CLI/system mutations with before/after where applicable, auth events, and all `/admin*` requests (status, duration, actor, IP/UA, session ref).
-- **Branding** ("Logo, Ikon & Warna") — upload logo (→ transparent 600×240 WebP) and favicon/app icon (→ 128×128 PNG); toggle name beside logo; colour presets or six fine-tuned colours. Served as a same-origin `/theme.css`, so the strict CSP stays intact; applied to storefront, admin, login and static export.
+- **Branding** ("Logo, Ikon, Warna & Font") — upload logo (→ transparent 600×240 WebP) and favicon/app icon (→ 128×128 PNG); toggle name beside logo; colour presets or six fine-tuned colours; font schemes (Katalog default, Noto Sans, Editorial Playfair Display, Modern Plus Jakarta Sans, Sistem) using self-hosted fonts. Colour/font/logo/icon/hero choices preview live in the settings page before save. Served as a same-origin `/theme.css`, so the strict CSP stays intact; applied to storefront, admin, login and static export.
 - **Import/export + background progress/history** — CSV and XLSX export of products **and** variant rows (round-trip safe); import with dry-run preview, validation errors, then background apply per row with live progress page (`/admin/impor/riwayat/{id}`) and shared Riwayat page (`/admin/impor/riwayat`) showing other session imports in progress plus import/export history (status, filename, admin, counters, duration, per-row detail); active jobs recover as interrupted on restart. Unknown product SKUs are **created** when required fields are valid (`name`, existing `category`, `price_idr` > 0; defaults `stock_status=ready`, `is_published=1`, `is_featured=0` — mark featured via `is_featured=1`/`ya` or aliases `produk_unggulan`/`produk unggulan`/`unggulan`/`featured`; `tayang` aliases `is_published`; auto unique slug), including photos; variant rows update existing variants only. Photo columns `cover_image` + `image_1`…`image_11` accept public `http(s)` image URLs (downloaded/converted to WebP 1200/400 + OG JPEG on apply, SSRF-protected) or existing `/media/...` URLs; any non-empty photo set replaces the product gallery in column order (max 12 photos/product, max 300 remote downloads/apply).
 - **QR & captions** — downloadable PNG/SVG QR per product and for the homepage, plus one-click promo caption and public link.
 
@@ -106,7 +106,7 @@ A requirement-by-requirement response to [`online_catalog_prd.md`](online_catalo
 | Category create, rename, reorder, delete | **Met** |
 | Multi-image upload, MIME/size validation (10 MB), auto-resize to WebP 1200/400, local disk storage | **Extended** — also generates an OG JPEG 1200×630, strips EXIF on re-encode, and supports primary/reorder/alt text/delete plus orphan cleanup |
 | Inline stock/draft toggles from the product table | **Extended** — inline stock, publish and featured toggles |
-| Store settings: name, logo, WhatsApp number/template, marketplace URL, hero copy, footer/social links | **Extended** — hero eyebrow/title/copy, CTA & stat labels, and hero image upload (16:9 WebP under `/media/brand/`, fallback `/static/img/hero.svg`); plus the full branding panel (logo/icon upload, colour presets and fine-tuning served as `/theme.css`) |
+| Store settings: name, logo, WhatsApp number/template, marketplace URL, hero copy, footer/social links | **Extended** — hero eyebrow/title/copy, CTA & stat labels, and hero image upload (16:9 WebP under `/media/brand/`, fallback `/static/img/hero.svg`); plus the full branding panel (logo/icon upload, colour presets and fine-tuning, font schemes served as `/theme.css`) |
 | Bulk import/export CSV/XLSX matched by SKU | **Extended** — create new products from product rows (validated name/category/price/stock defaults + unique slug), update variants, and photo URLs included (`cover_image`, `image_1`…`image_11`), round-trip safe, dry-run preview, background apply with live progress + shared import/export history; remote photos downloaded/validated on apply with SSRF protection |
 
 ### 3.5 Value-add differentiators
@@ -149,7 +149,7 @@ All PRD tables are implemented in SQLite (WAL): `settings`, `admin_users`, `sess
 
 ### Beyond the PRD
 
-- Admin-managed branding: logo/icon upload, colour presets and six fine-tunable colours, applied through a same-origin `/theme.css` (keeps strict CSP intact).
+- Admin-managed branding: logo/icon upload, colour presets and six fine-tunable colours, selectable self-hosted font schemes, applied through a same-origin `/theme.css` (keeps strict CSP intact).
 - Static HTML export (`export-static`) for Cloudflare Pages, covered by the separate [`static_export_prd.md`](static_export_prd.md).
 - Three visual identities (baseline, Tandoor Tiger, Aurēlia) sharing one backend.
 - Slug-history 301 redirects, draft preview links, and source attribution (`qr`, `wa`, `shopee`, `katalog`, `home`, `related`).
