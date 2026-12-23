@@ -1,0 +1,203 @@
+{
+  "label": "R7-cf-admin",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "mix": [
+    {
+      "path": "/admin/",
+      "weight": 50
+    },
+    {
+      "path": "/admin/produk",
+      "weight": 25
+    },
+    {
+      "path": "/admin/pengaturan",
+      "weight": 25
+    }
+  ],
+  "timeoutMs": 10000,
+  "startedAt": "2026-12-23T17:10:53Z",
+  "warmup": {
+    "concurrency": 2,
+    "seconds": 2.04,
+    "requests": 64,
+    "ok": 64,
+    "errors": 0,
+    "errorRatePct": 0,
+    "rps": 31.3,
+    "throughputMiBs": 1.92,
+    "statuses": {
+      "200": 64
+    },
+    "errorSamples": {},
+    "perPath": {
+      "/admin/": {
+        "requests": 27,
+        "errors": 0
+      },
+      "/admin/pengaturan": {
+        "requests": 18,
+        "errors": 0
+      },
+      "/admin/produk": {
+        "requests": 19,
+        "errors": 0
+      }
+    },
+    "latencyMs": {
+      "avg": 63.6,
+      "p50": 61,
+      "p75": 67.6,
+      "p90": 83.4,
+      "p95": 107.8,
+      "p99": 128,
+      "max": 128
+    },
+    "ttfbMs": {
+      "avg": 59.2,
+      "p50": 53.5,
+      "p90": 82.4,
+      "p95": 93.4,
+      "p99": 126.6,
+      "max": 126.6
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 3,
+      "seconds": 5.05,
+      "requests": 231,
+      "ok": 231,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 45.7,
+      "throughputMiBs": 2.55,
+      "statuses": {
+        "200": 231
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/admin/": {
+          "requests": 111,
+          "errors": 0
+        },
+        "/admin/pengaturan": {
+          "requests": 67,
+          "errors": 0
+        },
+        "/admin/produk": {
+          "requests": 53,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 65.4,
+        "p50": 52.9,
+        "p75": 58.3,
+        "p90": 66.1,
+        "p95": 72.6,
+        "p99": 790.5,
+        "max": 808.1
+      },
+      "ttfbMs": {
+        "avg": 63.4,
+        "p50": 51.2,
+        "p90": 64.3,
+        "p95": 71.1,
+        "p99": 777.2,
+        "max": 788.4
+      }
+    },
+    {
+      "concurrency": 5,
+      "seconds": 5.06,
+      "requests": 402,
+      "ok": 402,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 79.4,
+      "throughputMiBs": 4.36,
+      "statuses": {
+        "200": 402
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/admin/": {
+          "requests": 207,
+          "errors": 0
+        },
+        "/admin/pengaturan": {
+          "requests": 95,
+          "errors": 0
+        },
+        "/admin/produk": {
+          "requests": 100,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 62.7,
+        "p50": 57,
+        "p75": 66.8,
+        "p90": 81.9,
+        "p95": 97.5,
+        "p99": 166.8,
+        "max": 195.9
+      },
+      "ttfbMs": {
+        "avg": 60.5,
+        "p50": 55.3,
+        "p90": 77,
+        "p95": 92.3,
+        "p99": 149.5,
+        "max": 195.6
+      }
+    },
+    {
+      "concurrency": 10,
+      "seconds": 5.11,
+      "requests": 457,
+      "ok": 457,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 89.4,
+      "throughputMiBs": 4.64,
+      "statuses": {
+        "200": 457
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/admin/": {
+          "requests": 249,
+          "errors": 0
+        },
+        "/admin/pengaturan": {
+          "requests": 111,
+          "errors": 0
+        },
+        "/admin/produk": {
+          "requests": 97,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 110.8,
+        "p50": 90.8,
+        "p75": 110,
+        "p90": 144.1,
+        "p95": 225.4,
+        "p99": 512.9,
+        "max": 824.6
+      },
+      "ttfbMs": {
+        "avg": 108.2,
+        "p50": 88.4,
+        "p90": 140.2,
+        "p95": 216.5,
+        "p99": 512.6,
+        "max": 824.5
+      }
+    }
+  ],
+  "finishedAt": "2026-12-23T17:11:10Z"
+}

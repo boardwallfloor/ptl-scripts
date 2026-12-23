@@ -1,0 +1,224 @@
+{
+  "label": "R3-cf-static",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "mix": [
+    {
+      "path": "/static/css/site.css",
+      "weight": 50
+    },
+    {
+      "path": "/media/21/2fcc7ad236b4fa7f-400.webp",
+      "weight": 50
+    }
+  ],
+  "timeoutMs": 10000,
+  "startedAt": "2026-12-23T17:08:24Z",
+  "warmup": {
+    "concurrency": 2,
+    "seconds": 3.02,
+    "requests": 197,
+    "ok": 197,
+    "errors": 0,
+    "errorRatePct": 0,
+    "rps": 65.2,
+    "throughputMiBs": 3.32,
+    "statuses": {
+      "200": 197
+    },
+    "errorSamples": {},
+    "perPath": {
+      "/media/21/2fcc7ad236b4fa7f-400.webp": {
+        "requests": 95,
+        "errors": 0
+      },
+      "/static/css/site.css": {
+        "requests": 102,
+        "errors": 0
+      }
+    },
+    "latencyMs": {
+      "avg": 30.6,
+      "p50": 28,
+      "p75": 29.9,
+      "p90": 37.2,
+      "p95": 41.5,
+      "p99": 149.3,
+      "max": 166.4
+    },
+    "ttfbMs": {
+      "avg": 27.9,
+      "p50": 25.4,
+      "p90": 34.7,
+      "p95": 38.2,
+      "p99": 147.1,
+      "max": 150.4
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 10,
+      "seconds": 8.03,
+      "requests": 2011,
+      "ok": 2011,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 250.4,
+      "throughputMiBs": 12.48,
+      "statuses": {
+        "200": 2011
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/media/21/2fcc7ad236b4fa7f-400.webp": {
+          "requests": 1032,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 979,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 39.9,
+        "p50": 30.2,
+        "p75": 51.8,
+        "p90": 64.8,
+        "p95": 73.4,
+        "p99": 118.1,
+        "max": 320.7
+      },
+      "ttfbMs": {
+        "avg": 34.9,
+        "p50": 27.4,
+        "p90": 57.3,
+        "p95": 65,
+        "p99": 89.1,
+        "max": 320.5
+      }
+    },
+    {
+      "concurrency": 25,
+      "seconds": 8.02,
+      "requests": 265,
+      "ok": 265,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 33,
+      "throughputMiBs": 1.7,
+      "statuses": {
+        "200": 265
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/media/21/2fcc7ad236b4fa7f-400.webp": {
+          "requests": 125,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 140,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 755.7,
+        "p50": 27.3,
+        "p75": 82.5,
+        "p90": 188.1,
+        "p95": 7546.5,
+        "p99": 7546.9,
+        "max": 7547
+      },
+      "ttfbMs": {
+        "avg": 45.1,
+        "p50": 23.8,
+        "p90": 60.1,
+        "p95": 129.5,
+        "p99": 379.6,
+        "max": 1196.7
+      }
+    },
+    {
+      "concurrency": 50,
+      "seconds": 8.07,
+      "requests": 1967,
+      "ok": 1967,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 243.8,
+      "throughputMiBs": 12.28,
+      "statuses": {
+        "200": 1967
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/media/21/2fcc7ad236b4fa7f-400.webp": {
+          "requests": 981,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 986,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 204.3,
+        "p50": 237.4,
+        "p75": 264.8,
+        "p90": 289.4,
+        "p95": 310.4,
+        "p99": 317.6,
+        "max": 320.9
+      },
+      "ttfbMs": {
+        "avg": 57.7,
+        "p50": 44.6,
+        "p90": 91.5,
+        "p95": 113.1,
+        "p99": 249.4,
+        "max": 289.1
+      }
+    },
+    {
+      "concurrency": 100,
+      "seconds": 8.17,
+      "requests": 975,
+      "ok": 975,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 119.3,
+      "throughputMiBs": 6.07,
+      "statuses": {
+        "200": 975
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/media/21/2fcc7ad236b4fa7f-400.webp": {
+          "requests": 472,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 503,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 830.6,
+        "p50": 454.4,
+        "p75": 490,
+        "p90": 4799.9,
+        "p95": 4801.1,
+        "p99": 4802.5,
+        "max": 4804.1
+      },
+      "ttfbMs": {
+        "avg": 98,
+        "p50": 56.7,
+        "p90": 369.6,
+        "p95": 370.8,
+        "p99": 576.7,
+        "max": 897.9
+      }
+    }
+  ],
+  "finishedAt": "2026-12-23T17:08:59Z"
+}

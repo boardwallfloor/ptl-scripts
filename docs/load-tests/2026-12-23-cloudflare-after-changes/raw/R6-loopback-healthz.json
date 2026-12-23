@@ -1,0 +1,89 @@
+{
+  "label": "R6-loopback-healthz",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "mix": [
+    {
+      "path": "/healthz",
+      "weight": 1
+    }
+  ],
+  "timeoutMs": 10000,
+  "startedAt": "2026-12-23T17:10:24Z",
+  "warmup": {
+    "concurrency": 2,
+    "seconds": 2,
+    "requests": 1320,
+    "ok": 1320,
+    "errors": 0,
+    "errorRatePct": 0,
+    "rps": 660.3,
+    "throughputMiBs": 0.01,
+    "statuses": {
+      "200": 1320
+    },
+    "errorSamples": {},
+    "perPath": {
+      "/healthz": {
+        "requests": 1320,
+        "errors": 0
+      }
+    },
+    "latencyMs": {
+      "avg": 3,
+      "p50": 2.5,
+      "p75": 3.1,
+      "p90": 4.1,
+      "p95": 4.7,
+      "p99": 7.2,
+      "max": 155.3
+    },
+    "ttfbMs": {
+      "avg": 2.5,
+      "p50": 2.1,
+      "p90": 3.4,
+      "p95": 4.1,
+      "p99": 6.7,
+      "max": 155.2
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 10,
+      "seconds": 5.01,
+      "requests": 4219,
+      "ok": 4219,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 842.7,
+      "throughputMiBs": 0.01,
+      "statuses": {
+        "200": 4219
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/healthz": {
+          "requests": 4219,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 11.8,
+        "p50": 10.6,
+        "p75": 13.2,
+        "p90": 16.7,
+        "p95": 20.2,
+        "p99": 38.4,
+        "max": 80.5
+      },
+      "ttfbMs": {
+        "avg": 9.6,
+        "p50": 8.5,
+        "p90": 14.2,
+        "p95": 17.3,
+        "p99": 33.7,
+        "max": 63.5
+      }
+    }
+  ],
+  "finishedAt": "2026-12-23T17:10:31Z"
+}

@@ -101,6 +101,7 @@ Check `scripts/README.md` / `scripts/` **before writing a helper**. Reusable aut
 | VPS deploy/converge | `ansible/playbooks/site.yml` | `cd ansible && ansible-playbook playbooks/site.yml --check --diff` |
 | Post-deploy security verification | `scripts/security-check.sh` (auto-run in Ansible post_tasks) | `./scripts/security-check.sh` |
 | Controlled read-only HTTP load test | `scripts/load-test.mjs` (Node) · `scripts/loadtest.go` (Go, `--connect-addr` for VPS-local) | `node scripts/load-test.mjs --base-url URL --mix ... --stages ...` |
+| Load-test result summaries | `scripts/loadtest-summary.py` | `python3 scripts/loadtest-summary.py docs/load-tests/<date>/raw` |
 | Load-test VPS resource sampling | `scripts/vps-monitor.py` | `ssh root@HOST 'python3 - --duration 60' < scripts/vps-monitor.py > monitor.csv` |
 | HTML static preview | `html-static/start.sh`, `html-static/stop.sh` | `cd html-static && ./start.sh` |
 | Pages bundle build + contract tests | `cloudflare-pages/package.json` | `cd cloudflare-pages && npm run build && npm test` |
