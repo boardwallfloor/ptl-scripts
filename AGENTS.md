@@ -7,6 +7,13 @@ This file is the entry point for every agent session in this repo. Read it first
 
 **Maintenance rule:** when you finish non-trivial work, append a dated entry to `docs/history/YYYY-MM-DD.md` (create the file for today if it does not exist). When you learn a non-obvious constraint (query cost, CSP issue, deploy quirk, test trap), append it to `docs/LESSONS.md`. Keep both factual, concise, and free of secrets.
 
+## Execution conventions (user instruction, 2026-12-23)
+
+- **Anything expected to run longer than ~5 s runs in the background.** Use the shell `background: true` option for known long jobs (builds, full test suites, exports, servers), or `timeout: 5000` so the harness automatically moves a still-running command to the background. Never block the session waiting on it: keep working, and read the result when the completion notification arrives.
+- **Parallelize as much as possible.** Issue independent tool calls together in one block; inside `execute`, run independent async calls concurrently (`Promise.all` / `Promise.allSettled`). Batch reads/greps instead of serializing them.
+- Only serialize steps that genuinely depend on each other (e.g. build → deploy → verify). When in doubt, run the independent parts concurrently and join at the dependency point.
+- Typical applications here: run `go test ./...` for the services under scope concurrently, run independent E2E/smoke suites in parallel, start dev servers in the background, and fetch/read multiple files at once.
+
 ---
 
 ## Repository map
@@ -90,6 +97,7 @@ Check `scripts/README.md` / `scripts/` **before writing a helper**. Reusable aut
 | Post-deploy security verification | `scripts/security-check.sh` (auto-run in Ansible post_tasks) | `./scripts/security-check.sh` |
 | HTML static preview | `html-static/start.sh`, `html-static/stop.sh` | `cd html-static && ./start.sh` |
 | Pages bundle build + contract tests | `cloudflare-pages/package.json` | `cd cloudflare-pages && npm run build && npm test` |
+| Self-hosted observability (ntfy, Beszel, Uptime Kuma, external dead-man) | `observability/` | `python3 observability/render.py OUT`, `configure_beszel.py`, `configure_uptime_kuma.py`; see `observability/README.md` |
 
 ## Hard conventions
 
