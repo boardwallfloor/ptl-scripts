@@ -1,31 +1,10 @@
-# Build outputs
-/bin/
-/dist/
-/catalog
-*.exe
+# Generated static export (catalog export-static)
+/catalog-template-static/
+/hungry-tiger-static/
+/aesop-static/
 
-# Local runtime data (SQLite database, WAL files, uploaded media)
-/data/
-*.db
-*.db-wal
-*.db-shm
+# Local secret store artifact (never commit)
+/secrets/
 
-# Dependencies
-node_modules/
-
-# Local environment / secrets
-.env
-.env.*
-!.env.example
-*.env.local
-
-# Test / coverage output
-coverage.out
-*.coverprofile
-
-# OS / editor
-.DS_Store
-Thumbs.db
-*.swp
-.idea/
-.vscode/
+# Dependency installs / symlinks
+node_modules

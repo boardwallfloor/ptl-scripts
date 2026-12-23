@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /go/
-
-# Placeholder domain — replace with the production .id domain.
-Sitemap: https://www.tokocontoh.id/sitemap.xml
