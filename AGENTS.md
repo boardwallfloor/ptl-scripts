@@ -87,6 +87,7 @@ Check `scripts/README.md` / `scripts/` **before writing a helper**. Reusable aut
 | Server analytics prune + orphan media cleanup | `scripts/catalog-maintenance.sh` | runs via systemd timer on VPS |
 | Server media sync to B2/R2 | `scripts/catalog-media-backup.sh` | runs via systemd timer on VPS |
 | VPS deploy/converge | `ansible/playbooks/site.yml` | `cd ansible && ansible-playbook playbooks/site.yml --check --diff` |
+| Post-deploy security verification | `scripts/security-check.sh` (auto-run in Ansible post_tasks) | `./scripts/security-check.sh` |
 | HTML static preview | `html-static/start.sh`, `html-static/stop.sh` | `cd html-static && ./start.sh` |
 | Pages bundle build + contract tests | `cloudflare-pages/package.json` | `cd cloudflare-pages && npm run build && npm test` |
 
