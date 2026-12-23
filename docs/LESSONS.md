@@ -112,3 +112,7 @@ Durable, non-obvious things to remember. Add entries here when you discover some
 - **Optional due dates:** `due_date` nullable; no automatic due date (`payment_terms_days=0`); no due = never overdue; aging has `no_due` bucket; `send`/`clone` only compute issue+days if terms > 0.
 - **Backups:** `VACUUM INTO` needs a SQL-escaped literal path (not bound param) with modernc driver; backup is 0600; `restore-check` opens `?mode=ro`, runs `PRAGMA integrity_check` + table counts.
 - **Cron on faris:** ubuntu crontab runs `/opt/invcli/bin/invcli recurring run-due` (00:05) and `backup` (02:10), logging to `~/.local/share/invcli/cron.log`.
+
+## Frontend / UI
+
+- **Pointer capture retargets click:** when a lightbox calls `setPointerCapture` on its viewport during `pointerdown`, the subsequent `click` can target the viewport instead of the image, so an image click-to-zoom handler never fires (and a background-click-to-close handler closes the lightbox immediately). Track `pointerdown` target + movement and resolve tap/zoom/close on `pointerup`, or avoid pointer capture until a drag starts. Do not combine pointer capture with element-level `click` listeners expecting the original target.
