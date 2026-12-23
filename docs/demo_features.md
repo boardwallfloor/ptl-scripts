@@ -14,7 +14,7 @@ An online product catalog for small shops: a storefront that sends buyers straig
 
 ## Storefront (buyer-facing)
 
-- **Home** — hero with editable copy, featured categories, featured/latest products, WhatsApp + marketplace band, benefits, 3-step how-to, FAQ, footer.
+- **Home** — hero with editable copy, CTA labels, stat labels, and image upload (16:9 WebP), featured categories, featured/latest products, WhatsApp + marketplace band, benefits, 3-step how-to, FAQ, footer.
 - **Catalog** (`/produk`) — search by product name, product SKU and variant SKU/label; category filter; "ready stock only"; sort by newest/price; pagination; active-filter chips; empty state. Filtering works **without JavaScript** and is progressively enhanced with HTMX partial swaps.
 - **Category pages** — same filters, sort and pagination, with canonical URLs.
 - **Product detail** — image gallery with thumbnails and mobile swipe, price/promo/strike-through, stock badge, variant selector, **Pesan via WhatsApp** and **Beli di Shopee** buttons, spec table, related products, copy link, share to WhatsApp, sticky mobile buy bar, QR attribution, admin draft preview.
@@ -30,9 +30,9 @@ An online product catalog for small shops: a storefront that sends buyers straig
 - **Products & variants** — searchable table with inline HTMX toggles (stock, publish, featured), create/edit with validation, variant repeater (label, SKU, price override, stock), duplicate, delete, slug history.
 - **Images** — multi-upload (JPEG/PNG/WebP, ≤ 10 MB, up to 12 per product), content-validated, EXIF orientation applied and metadata stripped; generates **WebP 1200 px + WebP 400 px + OG JPEG 1200×630**; set primary, reorder, alt text, delete; orphan cleanup.
 - **Categories** — create, rename, slug, icon, blurb, reorder, delete guard.
-- **Settings** — store identity, WhatsApp number and message templates, marketplace, hero copy, socials, SEO defaults, analytics retention.
+- **Settings** — store identity, WhatsApp number and message templates, marketplace, hero (copy, button/stat labels, image upload/remove), socials, SEO defaults, analytics retention.
 - **Branding** ("Logo, Ikon & Warna") — upload logo (→ transparent 600×240 WebP) and favicon/app icon (→ 128×128 PNG); toggle name beside logo; colour presets or six fine-tuned colours. Served as a same-origin `/theme.css`, so the strict CSP stays intact; applied to storefront, admin, login and static export.
-- **Import/export** — CSV and XLSX export of products **and** variant rows (round-trip safe); import with dry-run preview, validation errors, then transactional apply. Photo columns `cover_image` + `image_1`…`image_11` accept public `http(s)` image URLs (downloaded/converted to WebP 1200/400 + OG JPEG on apply, SSRF-protected) or existing `/media/...` URLs; any non-empty photo set replaces the product gallery in column order (max 12 photos/product, max 300 remote downloads/apply).
+- **Import/export** — CSV and XLSX export of products **and** variant rows (round-trip safe); import with dry-run preview, validation errors, then transactional apply. Unknown product SKUs are **created** when required fields are valid (`name`, existing `category`, `price_idr` > 0; defaults `stock_status=ready`, `is_published=1`, auto unique slug), including photos; variant rows update existing variants only. Photo columns `cover_image` + `image_1`…`image_11` accept public `http(s)` image URLs (downloaded/converted to WebP 1200/400 + OG JPEG on apply, SSRF-protected) or existing `/media/...` URLs; any non-empty photo set replaces the product gallery in column order (max 12 photos/product, max 300 remote downloads/apply).
 - **QR & captions** — downloadable PNG/SVG QR per product and for the homepage, plus one-click promo caption and public link.
 
 ## Analytics & privacy
@@ -105,8 +105,8 @@ A requirement-by-requirement response to [`online_catalog_prd.md`](online_catalo
 | Category create, rename, reorder, delete | **Met** |
 | Multi-image upload, MIME/size validation (10 MB), auto-resize to WebP 1200/400, local disk storage | **Extended** — also generates an OG JPEG 1200×630, strips EXIF on re-encode, and supports primary/reorder/alt text/delete plus orphan cleanup |
 | Inline stock/draft toggles from the product table | **Extended** — inline stock, publish and featured toggles |
-| Store settings: name, logo, WhatsApp number/template, marketplace URL, hero copy, footer/social links | **Extended** — plus the full branding panel (logo/icon upload, colour presets and fine-tuning served as `/theme.css`) |
-| Bulk import/export CSV/XLSX matched by SKU | **Extended** — variants and photo URLs included (`cover_image`, `image_1`…`image_11`), round-trip safe, dry-run preview before transactional apply; remote photos downloaded/validated on apply with SSRF protection |
+| Store settings: name, logo, WhatsApp number/template, marketplace URL, hero copy, footer/social links | **Extended** — hero eyebrow/title/copy, CTA & stat labels, and hero image upload (16:9 WebP under `/media/brand/`, fallback `/static/img/hero.svg`); plus the full branding panel (logo/icon upload, colour presets and fine-tuning served as `/theme.css`) |
+| Bulk import/export CSV/XLSX matched by SKU | **Extended** — create new products from product rows (validated name/category/price/stock defaults + unique slug), update variants, and photo URLs included (`cover_image`, `image_1`…`image_11`), round-trip safe, dry-run preview before transactional apply; remote photos downloaded/validated on apply with SSRF protection |
 
 ### 3.5 Value-add differentiators
 
