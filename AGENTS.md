@@ -96,6 +96,7 @@ Check `scripts/README.md` / `scripts/` **before writing a helper**. Reusable aut
 | Capability | Script / workspace | Invocation |
 | :--- | :--- | :--- |
 | Baseline full browser E2E | `scripts/e2e.sh` | `./scripts/e2e.sh` |
+| Phase-0 admin/catalog HTTP baseline + Go microbenchmarks | `scripts/admin-bench.mjs`, `catalog-template/internal/app/perf_test.go` | `node scripts/admin-bench.mjs --out out.json`; `cd catalog-template && go test ./internal/app -run '^$' -bench 'Benchmark(CatalogHandlers|AdminHandlers|SettingsAndTheme)$' -benchmem -benchtime=200ms` |
 | Secret store (get/set/export/path) | `scripts/credentials.sh` | `./scripts/credentials.sh help` |
 | Server analytics prune + orphan media cleanup | `scripts/catalog-maintenance.sh` | runs via systemd timer on VPS |
 | Server media sync to B2/R2 | `scripts/catalog-media-backup.sh` | runs via systemd timer on VPS |

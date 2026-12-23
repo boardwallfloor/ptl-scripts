@@ -1,0 +1,16 @@
+goos: linux
+goarch: amd64
+pkg: citytop/internal/app
+cpu: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     
+BenchmarkCatalogHandlers/home-12         	     240	    972474 ns/op	  421109 B/op	    4698 allocs/op
+BenchmarkCatalogHandlers/produk-12       	     213	   1068487 ns/op	  439489 B/op	    5286 allocs/op
+BenchmarkCatalogHandlers/pdp-12          	     260	    901082 ns/op	  314032 B/op	    4503 allocs/op
+BenchmarkAdminHandlers/dashboard-12      	     274	    898530 ns/op	  221275 B/op	    3125 allocs/op
+BenchmarkAdminHandlers/produk_list-12    	     220	   1118230 ns/op	  393720 B/op	    5690 allocs/op
+BenchmarkAdminHandlers/pengaturan-12     	     200	   1114200 ns/op	  578614 B/op	    7507 allocs/op
+BenchmarkAdminHandlers/analitik-12       	     595	    379613 ns/op	  113766 B/op	    1413 allocs/op
+BenchmarkSettingsAndTheme/settings_read-12         	    8190	     30564 ns/op	   11800 B/op	     400 allocs/op
+BenchmarkSettingsAndTheme/branding_from_settings-12         	   23611	      9619 ns/op	   13213 B/op	      89 allocs/op
+BenchmarkSettingsAndTheme/build_site-12                     	   18536	     12430 ns/op	   13630 B/op	     101 allocs/op
+PASS
+ok  	citytop/internal/app	3.420s
