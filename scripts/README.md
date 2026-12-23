@@ -14,7 +14,7 @@ Check this folder (and the table below) **before writing new automation**. Every
 
 | Script | What it does | Typical use | Runs where |
 | :--- | :--- | :--- | :--- |
-| [`e2e.sh`](e2e.sh) | Builds the baseline `catalog` binary (`-tags nodynamic`), seeds a fresh temp DB, starts a server on `:8091` with `APP_PAGE_SIZE=9`, runs the Playwright suite, cleans up. | `./scripts/e2e.sh` | Local (repo) |
+| [`e2e.sh`](e2e.sh) | Builds the baseline `catalog` binary (`-tags nodynamic`), seeds a fresh temp DB, starts a server on `:8091` (override with `PORT=`) with `APP_PAGE_SIZE=9`, runs the Playwright suite, cleans up, and always prints a final `==> E2E STATUS: PASS` / `FAIL (exit N)` line (including early failures). | `./scripts/e2e.sh` · `PORT=8095 ./scripts/e2e.sh` | Local (repo) |
 | [`credentials.sh`](credentials.sh) | Per-secret store under `~/.config/catalog/secrets/` (dir 700, files 600): `init`, `set`, `get`, `list`, `delete`, `import`, `export`, `path`. | `./scripts/credentials.sh set KEY` (hidden prompt) · `./scripts/credentials.sh export /tmp/catalog.env` | Local/controller |
 | [`catalog-maintenance.sh`](catalog-maintenance.sh) | Server-side weekly maintenance: loads `/etc/catalog/catalog.env`, runs `catalog prune` (old raw analytics events) and `catalog cleanup` (orphan media). | installed as `/usr/local/bin/catalog-maintenance` by `catalog-maintenance.timer` | VPS / systemd |
 | [`catalog-media-backup.sh`](catalog-media-backup.sh) | Server-side `rclone sync` of `/var/lib/catalog/media` to Cloudflare/B2 R2 bucket; tested with Backblaze B2. | installed as `/usr/local/bin/catalog-media-backup` by `catalog-media-backup.timer` | VPS / systemd |
