@@ -1,0 +1,9 @@
+products=19
+categories=4
+activity_logs=4512
+audit_logs=30
+sessions=46
+db_bytes=2232320
+wal_bytes=7576712
+# after logout: activity_logs=4514, audit_logs=31, sessions=45
+# earlier discarded malformed-cookie probe runs added redirect rows at /admin/masuk; final counts include them

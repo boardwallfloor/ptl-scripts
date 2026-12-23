@@ -1,0 +1,7 @@
+products=19
+categories=4
+activity_logs=4027
+audit_logs=30
+sessions=46
+db_bytes=1974272
+wal_bytes=7576712

@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: citytop/internal/app
+cpu: Intel(R) Xeon(R) CPU E5-2680 v3 @ 2.50GHz
+BenchmarkCatalogHandlers/home         	      28	   7425576 ns/op	  418977 B/op	    4694 allocs/op
+BenchmarkCatalogHandlers/produk       	      66	   4394259 ns/op	  437577 B/op	    5282 allocs/op
+BenchmarkCatalogHandlers/pdp          	      67	   3473754 ns/op	  306905 B/op	    4499 allocs/op
+BenchmarkAdminHandlers/dashboard      	      69	   3484918 ns/op	  220104 B/op	    3123 allocs/op
+BenchmarkAdminHandlers/produk_list    	      66	   4075580 ns/op	  391914 B/op	    5687 allocs/op
+BenchmarkAdminHandlers/pengaturan     	      67	   3694049 ns/op	  575477 B/op	    7501 allocs/op
+BenchmarkAdminHandlers/analitik       	     170	   1408638 ns/op	  113166 B/op	    1412 allocs/op
+BenchmarkSettingsAndTheme/settings_read         	    1887	    140606 ns/op	   11816 B/op	     400 allocs/op
+BenchmarkSettingsAndTheme/branding_from_settings         	    6846	     45229 ns/op	   13192 B/op	      89 allocs/op
+BenchmarkSettingsAndTheme/build_site                     	    6243	     51510 ns/op	   13608 B/op	     101 allocs/op
+PASS
