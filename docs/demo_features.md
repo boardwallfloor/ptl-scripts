@@ -32,7 +32,7 @@ An online product catalog for small shops: a storefront that sends buyers straig
 - **Categories** — create, rename, slug, icon, blurb, reorder, delete guard.
 - **Settings** — store identity, WhatsApp number and message templates, marketplace, hero copy, socials, SEO defaults, analytics retention.
 - **Branding** ("Logo, Ikon & Warna") — upload logo (→ transparent 600×240 WebP) and favicon/app icon (→ 128×128 PNG); toggle name beside logo; colour presets or six fine-tuned colours. Served as a same-origin `/theme.css`, so the strict CSP stays intact; applied to storefront, admin, login and static export.
-- **Import/export** — CSV and XLSX export of products **and** variant rows (round-trip safe); import with dry-run preview, validation errors, then transactional apply.
+- **Import/export** — CSV and XLSX export of products **and** variant rows (round-trip safe); import with dry-run preview, validation errors, then transactional apply. Photo columns `cover_image` + `image_1`…`image_11` accept public `http(s)` image URLs (downloaded/converted to WebP 1200/400 + OG JPEG on apply, SSRF-protected) or existing `/media/...` URLs; any non-empty photo set replaces the product gallery in column order (max 12 photos/product, max 300 remote downloads/apply).
 - **QR & captions** — downloadable PNG/SVG QR per product and for the homepage, plus one-click promo caption and public link.
 
 ## Analytics & privacy
@@ -106,7 +106,7 @@ A requirement-by-requirement response to [`online_catalog_prd.md`](online_catalo
 | Multi-image upload, MIME/size validation (10 MB), auto-resize to WebP 1200/400, local disk storage | **Extended** — also generates an OG JPEG 1200×630, strips EXIF on re-encode, and supports primary/reorder/alt text/delete plus orphan cleanup |
 | Inline stock/draft toggles from the product table | **Extended** — inline stock, publish and featured toggles |
 | Store settings: name, logo, WhatsApp number/template, marketplace URL, hero copy, footer/social links | **Extended** — plus the full branding panel (logo/icon upload, colour presets and fine-tuning served as `/theme.css`) |
-| Bulk import/export CSV/XLSX matched by SKU | **Extended** — variants included, round-trip safe, import has a dry-run preview before transactional apply |
+| Bulk import/export CSV/XLSX matched by SKU | **Extended** — variants and photo URLs included (`cover_image`, `image_1`…`image_11`), round-trip safe, dry-run preview before transactional apply; remote photos downloaded/validated on apply with SSRF protection |
 
 ### 3.5 Value-add differentiators
 
