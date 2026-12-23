@@ -27,7 +27,7 @@ An online product catalog for small shops: a storefront that sends buyers straig
 
 - **Authentication** — email + password (argon2id), hashed server-side sessions, `HttpOnly` cookies, CSRF tokens on every form, login rate limiting, logout.
 - **Dashboard** — published/draft/out-of-stock counts, 7-day views and WhatsApp/Shopee clicks, quick actions, recent products, out-of-stock list, top-clicked products, homepage QR.
-- **Products & variants** — searchable table with inline HTMX toggles (stock, publish, featured), create/edit with validation, variant repeater (label, SKU, price override, stock), duplicate, delete, slug history.
+- **Products & variants** — searchable table with inline HTMX toggles (stock, publish, featured), create/edit with validation, variant repeater (label, SKU, price override, stock), duplicate, delete, **safe bulk delete** (row checkboxes + select-all, confirmation dialog listing selected products, atomic server-side batch with explicit confirm flag, CSRF validation, max 200 products and audit log), slug history.
 - **Images** — multi-upload (JPEG/PNG/WebP, ≤ 10 MB, up to 12 per product), content-validated, EXIF orientation applied and metadata stripped; generates **WebP 1200 px + WebP 400 px + OG JPEG 1200×630**; set primary, reorder, alt text, delete; orphan cleanup.
 - **Categories** — create, rename, slug, icon, blurb, reorder, delete guard.
 - **Settings** — store identity, WhatsApp number and message templates, marketplace, hero (copy, button/stat labels, image upload/remove, split/full-image layout, dark text backdrop toggle), socials, SEO defaults, analytics retention.
