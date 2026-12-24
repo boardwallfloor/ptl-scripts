@@ -29,6 +29,8 @@ Open **http://localhost:8080** for the storefront and **http://localhost:8080/ad
 
 > Without seeding, the storefront starts with an empty catalog ("Katalog sedang disiapkan") and `/admin` lets you create categories and products from scratch. Set `ADMIN_EMAIL` + `ADMIN_PASSWORD` on first boot to bootstrap the first admin automatically.
 
+**Performance:** see [`performance-increase.md`](performance-increase.md) for the Phase 1 origin-cache analysis, before/after live VPS results, code locations, and embedded raw benchmark data (also consolidated as [`load-tests/2026-12-24-phase1-origin-cache/raw/all-runs.json`](load-tests/2026-12-24-phase1-origin-cache/raw/all-runs.json)).
+
 ## Screenshots
 
 | Storefront (desktop) | Admin panel |
