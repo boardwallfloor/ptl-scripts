@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: citytop/internal/media
+cpu: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     
+BenchmarkSaveProductImage/PNG_1600x1200-12         	       5	  99118237 ns/op	35978305 B/op	    1986 allocs/op
+BenchmarkSaveProductImage/JPEG_800x600-12          	       5	  47477951 ns/op	 5815651 B/op	     244 allocs/op
+BenchmarkSaveProductImage/JPEG_3000x2000-12        	       5	 190850336 ns/op	37012913 B/op	     316 allocs/op
+BenchmarkFixtureSave/test1.png-12                  	       5	  34248678 ns/op	20867923 B/op	     324 allocs/op
+BenchmarkFixtureSave/test2.jpg-12                  	       5	  31516079 ns/op	 8469491 B/op	     248 allocs/op
+BenchmarkEnsureOG-12                               	       5	  55487469 ns/op	17967497 B/op	 1524130 allocs/op
+PASS
+ok  	citytop/internal/media	4.245s

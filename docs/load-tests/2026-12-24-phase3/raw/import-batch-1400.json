@@ -1,0 +1,94 @@
+{
+  "startedAt": "2026-12-24T02:05:17.970Z",
+  "rows": 1400,
+  "imageUrl": "https://demo-catalog.boardwallfloor.cloud/media/2/0df6cda728847c64-1200.webp",
+  "pollMs": 500,
+  "checks": {
+    "previewHasAutoBatchNotice": true,
+    "jobDone": true,
+    "allRowsCreated": true,
+    "batchTotalMatchesPreview": true,
+    "batchCurrentReachedTotal": true,
+    "allProductsCreated": true,
+    "noEagerOGFiles": true,
+    "mainAndThumbExist": true,
+    "noEagerOGForPrimary": true,
+    "lazyOGGeneratedOnDemand": true,
+    "ogContentType": true,
+    "cachedOGSecondRequest": true,
+    "pass": true
+  },
+  "progress": {},
+  "webpBackend": "native",
+  "csvBytes": 182066,
+  "previewMs": 92.3,
+  "previewBatchCount": 5,
+  "jobID": 1,
+  "applyToDoneMs": 238006,
+  "samples": 475,
+  "batchProgressObserved": [
+    {
+      "batch": 1,
+      "firstSeenMs": 91.8,
+      "total": 5
+    },
+    {
+      "batch": 2,
+      "firstSeenMs": 49776.6,
+      "total": 5
+    },
+    {
+      "batch": 3,
+      "firstSeenMs": 95959.5,
+      "total": 5
+    },
+    {
+      "batch": 4,
+      "firstSeenMs": 169742.1,
+      "total": 5
+    },
+    {
+      "batch": 5,
+      "firstSeenMs": 204372.1,
+      "total": 5
+    }
+  ],
+  "db": {
+    "job": {
+      "id": 1,
+      "status": "done",
+      "total_rows": 1400,
+      "processed_rows": 1400,
+      "created_count": 1400,
+      "updated_count": 0,
+      "unchanged_count": 0,
+      "skip_count": 0,
+      "error_count": 0,
+      "batch_total": 5,
+      "batch_current": 5,
+      "notice": "Impor selesai: 1400 baris ditambahkan, 0 baris diperbarui. Diproses dalam 5 batch otomatis.",
+      "error_message": ""
+    },
+    "createdProducts": 1400,
+    "primaryImages": 1400,
+    "firstImageBase": "0/82ae8af8b4d42e8d",
+    "errorSamples": []
+  },
+  "finalPageBatch": null,
+  "mediaFilesAfterImport": 2964,
+  "ogFilesAfterImport": 0,
+  "lazyOG": {
+    "base": "0/82ae8af8b4d42e8d",
+    "mainExists": true,
+    "thumbExists": true,
+    "ogExistsBefore": false,
+    "ogExistsAfter": true,
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 36767,
+    "isJPEG": true,
+    "latencyMs": 27.4
+  },
+  "finishedAt": "2026-12-24T02:09:19.150Z",
+  "status": "PASS"
+}
