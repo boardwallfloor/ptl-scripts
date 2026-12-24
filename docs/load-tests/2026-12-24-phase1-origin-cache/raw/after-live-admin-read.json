@@ -1,0 +1,447 @@
+{
+  "label": "phase1-after-live-admin-read",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "mix": [
+    {
+      "path": "/admin/",
+      "weight": 10
+    },
+    {
+      "path": "/admin/produk",
+      "weight": 8
+    },
+    {
+      "path": "/admin/produk?q=tumbler",
+      "weight": 4
+    },
+    {
+      "path": "/admin/produk/baru",
+      "weight": 4
+    },
+    {
+      "path": "/admin/produk/2",
+      "weight": 4
+    },
+    {
+      "path": "/admin/kategori",
+      "weight": 4
+    },
+    {
+      "path": "/admin/pengaturan",
+      "weight": 4
+    },
+    {
+      "path": "/admin/impor-ekspor",
+      "weight": 3
+    },
+    {
+      "path": "/admin/impor/riwayat",
+      "weight": 3
+    },
+    {
+      "path": "/admin/impor/riwayat/live",
+      "weight": 3
+    },
+    {
+      "path": "/admin/analitik?range=7",
+      "weight": 4
+    },
+    {
+      "path": "/admin/analitik?range=30",
+      "weight": 2
+    },
+    {
+      "path": "/admin/analitik?range=all",
+      "weight": 1
+    },
+    {
+      "path": "/admin/analitik.csv",
+      "weight": 1
+    },
+    {
+      "path": "/admin/ekspor.csv",
+      "weight": 1
+    },
+    {
+      "path": "/admin/qr/home.svg",
+      "weight": 1
+    },
+    {
+      "path": "/admin/qr/home.png",
+      "weight": 1
+    }
+  ],
+  "timeoutMs": 10000,
+  "startedAt": "2026-12-24T00:07:23Z",
+  "warmup": {
+    "concurrency": 2,
+    "seconds": 2.04,
+    "requests": 41,
+    "ok": 41,
+    "errors": 0,
+    "errorRatePct": 0,
+    "rps": 20.1,
+    "throughputMiBs": 0.57,
+    "statuses": {
+      "200": 41
+    },
+    "errorSamples": {},
+    "perPath": {
+      "/admin/": {
+        "requests": 9,
+        "errors": 0
+      },
+      "/admin/analitik?range=30": {
+        "requests": 3,
+        "errors": 0
+      },
+      "/admin/analitik?range=7": {
+        "requests": 3,
+        "errors": 0
+      },
+      "/admin/ekspor.csv": {
+        "requests": 1,
+        "errors": 0
+      },
+      "/admin/impor-ekspor": {
+        "requests": 1,
+        "errors": 0
+      },
+      "/admin/impor/riwayat": {
+        "requests": 3,
+        "errors": 0
+      },
+      "/admin/impor/riwayat/live": {
+        "requests": 4,
+        "errors": 0
+      },
+      "/admin/kategori": {
+        "requests": 1,
+        "errors": 0
+      },
+      "/admin/pengaturan": {
+        "requests": 2,
+        "errors": 0
+      },
+      "/admin/produk": {
+        "requests": 3,
+        "errors": 0
+      },
+      "/admin/produk/2": {
+        "requests": 1,
+        "errors": 0
+      },
+      "/admin/produk/baru": {
+        "requests": 2,
+        "errors": 0
+      },
+      "/admin/produk?q=tumbler": {
+        "requests": 5,
+        "errors": 0
+      },
+      "/admin/qr/home.png": {
+        "requests": 2,
+        "errors": 0
+      },
+      "/admin/qr/home.svg": {
+        "requests": 1,
+        "errors": 0
+      }
+    },
+    "latencyMs": {
+      "avg": 98.9,
+      "p50": 92.7,
+      "p75": 103.3,
+      "p90": 122.1,
+      "p95": 139.7,
+      "p99": 191.6,
+      "max": 191.6
+    },
+    "ttfbMs": {
+      "avg": 76.8,
+      "p50": 68.3,
+      "p90": 99.1,
+      "p95": 113.4,
+      "p99": 183,
+      "max": 183
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 2,
+      "seconds": 3.12,
+      "requests": 40,
+      "ok": 40,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 12.8,
+      "throughputMiBs": 0.44,
+      "statuses": {
+        "200": 40
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/admin/": {
+          "requests": 10,
+          "errors": 0
+        },
+        "/admin/analitik?range=7": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/analitik?range=all": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/impor-ekspor": {
+          "requests": 1,
+          "errors": 0
+        },
+        "/admin/impor/riwayat": {
+          "requests": 1,
+          "errors": 0
+        },
+        "/admin/impor/riwayat/live": {
+          "requests": 4,
+          "errors": 0
+        },
+        "/admin/kategori": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/pengaturan": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/produk": {
+          "requests": 5,
+          "errors": 0
+        },
+        "/admin/produk/2": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/produk/baru": {
+          "requests": 4,
+          "errors": 0
+        },
+        "/admin/produk?q=tumbler": {
+          "requests": 3,
+          "errors": 0
+        },
+        "/admin/qr/home.png": {
+          "requests": 1,
+          "errors": 0
+        },
+        "/admin/qr/home.svg": {
+          "requests": 1,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 155.7,
+        "p50": 89.9,
+        "p75": 120.7,
+        "p90": 142.4,
+        "p95": 227.9,
+        "p99": 1198.1,
+        "max": 1198.1
+      },
+      "ttfbMs": {
+        "avg": 131.4,
+        "p50": 71.8,
+        "p90": 121.2,
+        "p95": 156.1,
+        "p99": 1177.8,
+        "max": 1177.8
+      }
+    },
+    {
+      "concurrency": 5,
+      "seconds": 4.1,
+      "requests": 81,
+      "ok": 81,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 19.7,
+      "throughputMiBs": 0.84,
+      "statuses": {
+        "200": 81
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/admin/": {
+          "requests": 18,
+          "errors": 0
+        },
+        "/admin/analitik?range=30": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/analitik?range=7": {
+          "requests": 4,
+          "errors": 0
+        },
+        "/admin/analitik?range=all": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/impor-ekspor": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/impor/riwayat": {
+          "requests": 6,
+          "errors": 0
+        },
+        "/admin/impor/riwayat/live": {
+          "requests": 3,
+          "errors": 0
+        },
+        "/admin/kategori": {
+          "requests": 4,
+          "errors": 0
+        },
+        "/admin/pengaturan": {
+          "requests": 8,
+          "errors": 0
+        },
+        "/admin/produk": {
+          "requests": 13,
+          "errors": 0
+        },
+        "/admin/produk/2": {
+          "requests": 11,
+          "errors": 0
+        },
+        "/admin/produk/baru": {
+          "requests": 3,
+          "errors": 0
+        },
+        "/admin/produk?q=tumbler": {
+          "requests": 3,
+          "errors": 0
+        },
+        "/admin/qr/home.png": {
+          "requests": 1,
+          "errors": 0
+        },
+        "/admin/qr/home.svg": {
+          "requests": 1,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 250.5,
+        "p50": 112.7,
+        "p75": 229.1,
+        "p90": 549.1,
+        "p95": 938.3,
+        "p99": 1827.4,
+        "max": 1827.4
+      },
+      "ttfbMs": {
+        "avg": 192.7,
+        "p50": 95.7,
+        "p90": 422,
+        "p95": 909.3,
+        "p99": 1791.1,
+        "max": 1791.1
+      }
+    },
+    {
+      "concurrency": 10,
+      "seconds": 4.23,
+      "requests": 104,
+      "ok": 104,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 24.6,
+      "throughputMiBs": 0.96,
+      "statuses": {
+        "200": 104
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/admin/": {
+          "requests": 17,
+          "errors": 0
+        },
+        "/admin/analitik?range=30": {
+          "requests": 9,
+          "errors": 0
+        },
+        "/admin/analitik?range=7": {
+          "requests": 6,
+          "errors": 0
+        },
+        "/admin/ekspor.csv": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/impor-ekspor": {
+          "requests": 7,
+          "errors": 0
+        },
+        "/admin/impor/riwayat": {
+          "requests": 7,
+          "errors": 0
+        },
+        "/admin/impor/riwayat/live": {
+          "requests": 4,
+          "errors": 0
+        },
+        "/admin/kategori": {
+          "requests": 6,
+          "errors": 0
+        },
+        "/admin/pengaturan": {
+          "requests": 4,
+          "errors": 0
+        },
+        "/admin/produk": {
+          "requests": 17,
+          "errors": 0
+        },
+        "/admin/produk/2": {
+          "requests": 11,
+          "errors": 0
+        },
+        "/admin/produk/baru": {
+          "requests": 3,
+          "errors": 0
+        },
+        "/admin/produk?q=tumbler": {
+          "requests": 6,
+          "errors": 0
+        },
+        "/admin/qr/home.png": {
+          "requests": 2,
+          "errors": 0
+        },
+        "/admin/qr/home.svg": {
+          "requests": 3,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 406.6,
+        "p50": 311.2,
+        "p75": 611.9,
+        "p90": 771.5,
+        "p95": 888.7,
+        "p99": 1230.9,
+        "max": 1231.2
+      },
+      "ttfbMs": {
+        "avg": 251.1,
+        "p50": 200.1,
+        "p90": 428.1,
+        "p95": 814.4,
+        "p99": 1085.6,
+        "max": 1230.7
+      }
+    }
+  ],
+  "finishedAt": "2026-12-24T00:07:36Z"
+}

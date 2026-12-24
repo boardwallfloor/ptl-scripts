@@ -1,0 +1,202 @@
+{
+  "label": "phase1-faris-origin-render",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "mix": [
+    {
+      "path": "/?cb=1",
+      "weight": 30
+    },
+    {
+      "path": "/produk?cb=1",
+      "weight": 25
+    },
+    {
+      "path": "/p/botol-ester?cb=1",
+      "weight": 15
+    },
+    {
+      "path": "/healthz",
+      "weight": 10
+    },
+    {
+      "path": "/static/css/site.css",
+      "weight": 10
+    },
+    {
+      "path": "/media/2/0df6cda728847c64-400.webp",
+      "weight": 10
+    }
+  ],
+  "timeoutMs": 10000,
+  "startedAt": "2026-12-24T00:06:47Z",
+  "warmup": {
+    "concurrency": 2,
+    "seconds": 3.71,
+    "requests": 10,
+    "ok": 10,
+    "errors": 0,
+    "errorRatePct": 0,
+    "rps": 2.7,
+    "throughputMiBs": 0.14,
+    "statuses": {
+      "200": 10
+    },
+    "errorSamples": {},
+    "perPath": {
+      "/?cb=1": {
+        "requests": 2,
+        "errors": 0
+      },
+      "/media/2/0df6cda728847c64-400.webp": {
+        "requests": 1,
+        "errors": 0
+      },
+      "/p/botol-ester?cb=1": {
+        "requests": 3,
+        "errors": 0
+      },
+      "/produk?cb=1": {
+        "requests": 2,
+        "errors": 0
+      },
+      "/static/css/site.css": {
+        "requests": 2,
+        "errors": 0
+      }
+    },
+    "latencyMs": {
+      "avg": 696.1,
+      "p50": 711.1,
+      "p75": 1039.2,
+      "p90": 1043.1,
+      "p95": 1047.3,
+      "p99": 1047.3,
+      "max": 1047.3
+    },
+    "ttfbMs": {
+      "avg": 326,
+      "p50": 336.2,
+      "p90": 589.5,
+      "p95": 711,
+      "p99": 711,
+      "max": 711
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 5,
+      "seconds": 5.05,
+      "requests": 538,
+      "ok": 538,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 106.5,
+      "throughputMiBs": 4.93,
+      "statuses": {
+        "200": 538
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/?cb=1": {
+          "requests": 167,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 57,
+          "errors": 0
+        },
+        "/media/2/0df6cda728847c64-400.webp": {
+          "requests": 43,
+          "errors": 0
+        },
+        "/p/botol-ester?cb=1": {
+          "requests": 82,
+          "errors": 0
+        },
+        "/produk?cb=1": {
+          "requests": 122,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 67,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 46.8,
+        "p50": 45.3,
+        "p75": 50.9,
+        "p90": 60.3,
+        "p95": 66.2,
+        "p99": 146.7,
+        "max": 417.3
+      },
+      "ttfbMs": {
+        "avg": 45.5,
+        "p50": 44,
+        "p90": 56.7,
+        "p95": 63.8,
+        "p99": 143,
+        "max": 415.7
+      }
+    },
+    {
+      "concurrency": 10,
+      "seconds": 5.06,
+      "requests": 876,
+      "ok": 876,
+      "errors": 0,
+      "errorRatePct": 0,
+      "rps": 173.1,
+      "throughputMiBs": 7.88,
+      "statuses": {
+        "200": 876
+      },
+      "errorSamples": {},
+      "perPath": {
+        "/?cb=1": {
+          "requests": 269,
+          "errors": 0
+        },
+        "/healthz": {
+          "requests": 84,
+          "errors": 0
+        },
+        "/media/2/0df6cda728847c64-400.webp": {
+          "requests": 88,
+          "errors": 0
+        },
+        "/p/botol-ester?cb=1": {
+          "requests": 138,
+          "errors": 0
+        },
+        "/produk?cb=1": {
+          "requests": 208,
+          "errors": 0
+        },
+        "/static/css/site.css": {
+          "requests": 89,
+          "errors": 0
+        }
+      },
+      "latencyMs": {
+        "avg": 57.4,
+        "p50": 58.8,
+        "p75": 71.7,
+        "p90": 83.4,
+        "p95": 90.8,
+        "p99": 107.1,
+        "max": 394
+      },
+      "ttfbMs": {
+        "avg": 56.1,
+        "p50": 57.7,
+        "p90": 82.4,
+        "p95": 88.8,
+        "p99": 103.4,
+        "max": 393.4
+      }
+    }
+  ],
+  "finishedAt": "2026-12-24T00:07:00Z"
+}
