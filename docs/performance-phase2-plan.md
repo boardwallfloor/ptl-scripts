@@ -1,7 +1,7 @@
 # Phase 2 performance plan — admin pipeline, SQLite concurrency, scale validation, edge 60 s, Lighthouse
 
 Date: 2026-12-24 (WIB)
-Status: planned → implementing
+Status: implemented → deployed (code commit `a5a3b3f`, live binary `a5a3b3f-phase2-20261224`); results: [`docs/load-tests/2026-12-24-phase2/README.md`](load-tests/2026-12-24-phase2/README.md), [`docs/load-tests/2026-12-24-phase2-edge60/README.md`](load-tests/2026-12-24-phase2-edge60/README.md), Lighthouse baseline/final under `docs/lighthouse/2026-12-24-{baseline,final}/`
 Scope: `catalog-template/` only (per repo convention); docs/raw results under `docs/load-tests/2026-12-24-phase2-*`.
 
 ## 1. Goals and acceptance criteria
