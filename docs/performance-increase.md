@@ -2,6 +2,8 @@
 
 Date: 2026-12-24 (WIB) · Implementation commit: `b0edb96` · Live deployed binary: `catalog b0edb96-origincache-20261224` · Results commit: `512f6e6`
 
+> **Follow-up later on 2026-12-24:** the scoped `CLOUDFLARE_CACHE_PURGE_TOKEN` was created via Cloudflare MCP, deployed (`CF_PURGE_ENABLED=true`), and the clean HTML edge TTL was raised from 10 s to **60 s** (Cloudflare ruleset version 8); automatic purge on admin content mutations was verified live. Results below remain the Phase 1 benchmark snapshot taken before that edge TTL change (see `docs/history/2026-12-24.md` and `docs/LESSONS.md`).
+
 This document explains:
 
 1. **Where** the optimization is in the codebase.

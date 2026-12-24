@@ -2,6 +2,8 @@
 
 Implemented the highest-ROI project from the Phase 0 analysis (plan: [`docs/phase1-origin-performance-plan.md`](../../phase1-origin-performance-plan.md)) and deployed it to the live VPS as `catalog b0edb96-origincache-20261224`.
 
+> **Follow-up 2026-12-24:** the scoped `CLOUDFLARE_CACHE_PURGE_TOKEN` is now deployed (`CF_PURGE_ENABLED=true`) and the clean HTML Cloudflare edge TTL was raised from 10 s to **60 s** (ruleset version 8), with automatic purge on admin content mutations verified live. The measurements below are the pre-token/pre-TTL baseline for this report.
+
 ## What changed
 
 1. **In-process public HTML page cache** (`catalog-template/internal/pagecache`):
