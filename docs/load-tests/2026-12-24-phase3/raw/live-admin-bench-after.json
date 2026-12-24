@@ -1,0 +1,1106 @@
+{
+  "description": "Phase 0 benchmark of all admin GET/POST actions against an external target.",
+  "info": {
+    "runId": "XI7Y3",
+    "node": "v22.22.2",
+    "args": {
+      "reads": 15,
+      "heavyReads": 5,
+      "writes": 8,
+      "importRows": 100,
+      "out": "docs/load-tests/2026-12-24-phase3/raw/live-admin-bench-after.json",
+      "keep": false,
+      "binary": "",
+      "tmpDir": "",
+      "externalBaseUrl": "https://demo-catalog.boardwallfloor.cloud",
+      "cleanup": true,
+      "qrSlug": "tumbler-kopi-380-ml"
+    },
+    "startedAt": "2026-12-24T02:14:46.971Z",
+    "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+    "binary": "external",
+    "gitHead": "1650b54",
+    "external": true,
+    "reusedBinary": false,
+    "loginCsrfPresent": true,
+    "importJob": {
+      "id": 77,
+      "rows": 100,
+      "polls": 1,
+      "totalMs": 209.6,
+      "done": true,
+      "localPhoto": "/media/25/bebb3ae385d6ceb5-1200.webp"
+    },
+    "cleanup": {
+      "imageSetupProducts": 3,
+      "importedProducts": 100,
+      "deletedProducts": 103
+    },
+    "finishedAt": "2026-12-24T02:15:30.900Z"
+  },
+  "scenarios": [
+    {
+      "name": "auth.login_page",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 553.5,
+      "minMs": 67.95,
+      "avgMs": 110.7,
+      "p50Ms": 88.18,
+      "p90Ms": 220.12,
+      "p95Ms": 220.12,
+      "p99Ms": 220.12,
+      "maxMs": 220.12,
+      "rps": 9,
+      "avgBytes": 1883
+    },
+    {
+      "name": "auth.login_bad_csrf",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "403": 1
+      },
+      "totalMs": 91.8,
+      "minMs": 91.81,
+      "avgMs": 91.81,
+      "p50Ms": 91.81,
+      "p90Ms": 91.81,
+      "p95Ms": 91.81,
+      "p99Ms": 91.81,
+      "maxMs": 91.81,
+      "rps": 10.9,
+      "avgBytes": 2005
+    },
+    {
+      "name": "auth.login_wrong_password",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "401": 1
+      },
+      "totalMs": 212.3,
+      "minMs": 212.33,
+      "avgMs": 212.33,
+      "p50Ms": 212.33,
+      "p90Ms": 212.33,
+      "p95Ms": 212.33,
+      "p99Ms": 212.33,
+      "maxMs": 212.33,
+      "rps": 4.7,
+      "avgBytes": 1988
+    },
+    {
+      "name": "auth.login",
+      "count": 4,
+      "errors": 0,
+      "statuses": {
+        "303": 4
+      },
+      "totalMs": 990.9,
+      "minMs": 124.6,
+      "avgMs": 247.73,
+      "p50Ms": 151.68,
+      "p90Ms": 465.82,
+      "p95Ms": 465.82,
+      "p99Ms": 465.82,
+      "maxMs": 465.82,
+      "rps": 4,
+      "avgBytes": 0
+    },
+    {
+      "name": "dashboard",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1306.9,
+      "minMs": 63.97,
+      "avgMs": 87.13,
+      "p50Ms": 78.61,
+      "p90Ms": 104.52,
+      "p95Ms": 164.61,
+      "p99Ms": 164.61,
+      "maxMs": 164.61,
+      "rps": 11.5,
+      "avgBytes": 21752
+    },
+    {
+      "name": "dashboard.tab.produk",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1501.6,
+      "minMs": 73.84,
+      "avgMs": 100.11,
+      "p50Ms": 81.44,
+      "p90Ms": 126.95,
+      "p95Ms": 270.96,
+      "p99Ms": 270.96,
+      "maxMs": 270.96,
+      "rps": 10,
+      "avgBytes": 115915
+    },
+    {
+      "name": "dashboard.tab.produk.search",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1057.1,
+      "minMs": 60.99,
+      "avgMs": 70.48,
+      "p50Ms": 68.95,
+      "p90Ms": 84.06,
+      "p95Ms": 92.13,
+      "p99Ms": 92.13,
+      "maxMs": 92.13,
+      "rps": 14.2,
+      "avgBytes": 9676
+    },
+    {
+      "name": "dashboard.tab.produk.new",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1101.9,
+      "minMs": 53.94,
+      "avgMs": 73.46,
+      "p50Ms": 73.15,
+      "p90Ms": 101.66,
+      "p95Ms": 105.65,
+      "p99Ms": 105.65,
+      "maxMs": 105.65,
+      "rps": 13.6,
+      "avgBytes": 18878
+    },
+    {
+      "name": "dashboard.tab.produk.edit",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1284.7,
+      "minMs": 56.42,
+      "avgMs": 85.64,
+      "p50Ms": 70.77,
+      "p90Ms": 142.15,
+      "p95Ms": 203.17,
+      "p99Ms": 203.17,
+      "maxMs": 203.17,
+      "rps": 11.7,
+      "avgBytes": 36945
+    },
+    {
+      "name": "dashboard.tab.kategori",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1411.4,
+      "minMs": 60.82,
+      "avgMs": 94.1,
+      "p50Ms": 84.72,
+      "p90Ms": 136.65,
+      "p95Ms": 201.36,
+      "p99Ms": 201.36,
+      "maxMs": 201.36,
+      "rps": 10.6,
+      "avgBytes": 41804
+    },
+    {
+      "name": "dashboard.tab.pengaturan",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 2067.8,
+      "minMs": 60.56,
+      "avgMs": 137.85,
+      "p50Ms": 84.41,
+      "p90Ms": 204.43,
+      "p95Ms": 633.19,
+      "p99Ms": 633.19,
+      "maxMs": 633.19,
+      "rps": 7.3,
+      "avgBytes": 74078
+    },
+    {
+      "name": "dashboard.tab.impor_ekspor",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 911.7,
+      "minMs": 51.3,
+      "avgMs": 60.78,
+      "p50Ms": 59.38,
+      "p90Ms": 71.65,
+      "p95Ms": 76.67,
+      "p99Ms": 76.67,
+      "maxMs": 76.67,
+      "rps": 16.5,
+      "avgBytes": 14576
+    },
+    {
+      "name": "dashboard.tab.impor_riwayat",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1054.6,
+      "minMs": 61.83,
+      "avgMs": 70.3,
+      "p50Ms": 69.57,
+      "p90Ms": 75.01,
+      "p95Ms": 93.34,
+      "p99Ms": 93.34,
+      "maxMs": 93.34,
+      "rps": 14.2,
+      "avgBytes": 46709
+    },
+    {
+      "name": "dashboard.tab.impor_riwayat_live",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 939.5,
+      "minMs": 54.07,
+      "avgMs": 62.63,
+      "p50Ms": 61.72,
+      "p90Ms": 71.16,
+      "p95Ms": 74.38,
+      "p99Ms": 74.38,
+      "maxMs": 74.38,
+      "rps": 16,
+      "avgBytes": 31974
+    },
+    {
+      "name": "dashboard.tab.analitik.7d",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1374.6,
+      "minMs": 61.88,
+      "avgMs": 91.64,
+      "p50Ms": 75.23,
+      "p90Ms": 108.38,
+      "p95Ms": 327.29,
+      "p99Ms": 327.29,
+      "maxMs": 327.29,
+      "rps": 10.9,
+      "avgBytes": 25832
+    },
+    {
+      "name": "dashboard.tab.analitik.30d",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1783.7,
+      "minMs": 58.66,
+      "avgMs": 118.91,
+      "p50Ms": 75.54,
+      "p90Ms": 345.33,
+      "p95Ms": 354.73,
+      "p99Ms": 354.73,
+      "maxMs": 354.73,
+      "rps": 8.4,
+      "avgBytes": 26365
+    },
+    {
+      "name": "dashboard.tab.analitik.all",
+      "count": 15,
+      "errors": 0,
+      "statuses": {
+        "200": 15
+      },
+      "totalMs": 1363.8,
+      "minMs": 55.83,
+      "avgMs": 90.92,
+      "p50Ms": 69.51,
+      "p90Ms": 120.45,
+      "p95Ms": 338.07,
+      "p99Ms": 338.07,
+      "maxMs": 338.07,
+      "rps": 11,
+      "avgBytes": 25684
+    },
+    {
+      "name": "export.csv",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 301.8,
+      "minMs": 56.55,
+      "avgMs": 60.35,
+      "p50Ms": 60.94,
+      "p90Ms": 62.94,
+      "p95Ms": 62.94,
+      "p99Ms": 62.94,
+      "maxMs": 62.94,
+      "rps": 16.6,
+      "avgBytes": 14301
+    },
+    {
+      "name": "export.xlsx",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 877,
+      "minMs": 77.4,
+      "avgMs": 175.4,
+      "p50Ms": 90.92,
+      "p90Ms": 519.65,
+      "p95Ms": 519.65,
+      "p99Ms": 519.65,
+      "maxMs": 519.65,
+      "rps": 5.7,
+      "avgBytes": 15220
+    },
+    {
+      "name": "analytics.csv",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 288.2,
+      "minMs": 53.56,
+      "avgMs": 57.64,
+      "p50Ms": 55.65,
+      "p90Ms": 67.99,
+      "p95Ms": 67.99,
+      "p99Ms": 67.99,
+      "maxMs": 67.99,
+      "rps": 17.4,
+      "avgBytes": 1381
+    },
+    {
+      "name": "qr.home.png",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 372.5,
+      "minMs": 63.77,
+      "avgMs": 74.49,
+      "p50Ms": 67.81,
+      "p90Ms": 87.98,
+      "p95Ms": 87.98,
+      "p99Ms": 87.98,
+      "maxMs": 87.98,
+      "rps": 13.4,
+      "avgBytes": 1000
+    },
+    {
+      "name": "qr.home.svg",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 315.6,
+      "minMs": 51.43,
+      "avgMs": 63.12,
+      "p50Ms": 63.62,
+      "p90Ms": 75.78,
+      "p95Ms": 75.78,
+      "p99Ms": 75.78,
+      "maxMs": 75.78,
+      "rps": 15.8,
+      "avgBytes": 7964
+    },
+    {
+      "name": "qr.product.png",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 395.9,
+      "minMs": 71.36,
+      "avgMs": 79.17,
+      "p50Ms": 73.77,
+      "p90Ms": 103.33,
+      "p95Ms": 103.33,
+      "p99Ms": 103.33,
+      "maxMs": 103.33,
+      "rps": 12.6,
+      "avgBytes": 1092
+    },
+    {
+      "name": "qr.product.svg",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 333.3,
+      "minMs": 56.72,
+      "avgMs": 66.66,
+      "p50Ms": 59.86,
+      "p90Ms": 85.86,
+      "p95Ms": 85.86,
+      "p99Ms": 85.86,
+      "maxMs": 85.86,
+      "rps": 15,
+      "avgBytes": 9626
+    },
+    {
+      "name": "product.create",
+      "count": 8,
+      "errors": 0,
+      "statuses": {
+        "303": 8
+      },
+      "totalMs": 801.6,
+      "minMs": 53.41,
+      "avgMs": 100.2,
+      "p50Ms": 61.68,
+      "p90Ms": 195.15,
+      "p95Ms": 195.15,
+      "p99Ms": 195.15,
+      "maxMs": 195.15,
+      "rps": 10,
+      "avgBytes": 0
+    },
+    {
+      "name": "product.update",
+      "count": 8,
+      "errors": 0,
+      "statuses": {
+        "303": 8
+      },
+      "totalMs": 640.3,
+      "minMs": 53.58,
+      "avgMs": 80.03,
+      "p50Ms": 55.51,
+      "p90Ms": 160.54,
+      "p95Ms": 160.54,
+      "p99Ms": 160.54,
+      "maxMs": 160.54,
+      "rps": 12.5,
+      "avgBytes": 0
+    },
+    {
+      "name": "product.toggle",
+      "count": 8,
+      "errors": 0,
+      "statuses": {
+        "303": 8
+      },
+      "totalMs": 444.5,
+      "minMs": 51.6,
+      "avgMs": 55.56,
+      "p50Ms": 54.64,
+      "p90Ms": 59.69,
+      "p95Ms": 59.69,
+      "p99Ms": 59.69,
+      "maxMs": 59.69,
+      "rps": 18,
+      "avgBytes": 0
+    },
+    {
+      "name": "product.duplicate",
+      "count": 8,
+      "errors": 0,
+      "statuses": {
+        "303": 8
+      },
+      "totalMs": 590.8,
+      "minMs": 52.42,
+      "avgMs": 73.85,
+      "p50Ms": 57.76,
+      "p90Ms": 166.26,
+      "p95Ms": 166.26,
+      "p99Ms": 166.26,
+      "maxMs": 166.26,
+      "rps": 13.5,
+      "avgBytes": 0
+    },
+    {
+      "name": "product.delete",
+      "count": 16,
+      "errors": 0,
+      "statuses": {
+        "303": 16
+      },
+      "totalMs": 1155.2,
+      "minMs": 49.18,
+      "avgMs": 72.2,
+      "p50Ms": 57.15,
+      "p90Ms": 158.44,
+      "p95Ms": 170.59,
+      "p99Ms": 170.59,
+      "maxMs": 170.59,
+      "rps": 13.9,
+      "avgBytes": 0
+    },
+    {
+      "name": "product.create_validation_fail",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "422": 1
+      },
+      "totalMs": 65.5,
+      "minMs": 65.45,
+      "avgMs": 65.45,
+      "p50Ms": 65.45,
+      "p90Ms": 65.45,
+      "p95Ms": 65.45,
+      "p99Ms": 65.45,
+      "maxMs": 65.45,
+      "rps": 15.3,
+      "avgBytes": 23928
+    },
+    {
+      "name": "product.bulk_delete",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 251,
+      "minMs": 56.01,
+      "avgMs": 83.68,
+      "p50Ms": 69.96,
+      "p90Ms": 125.06,
+      "p95Ms": 125.06,
+      "p99Ms": 125.06,
+      "maxMs": 125.06,
+      "rps": 12,
+      "avgBytes": 0
+    },
+    {
+      "name": "image.upload",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 2360.8,
+      "minMs": 733.49,
+      "avgMs": 786.94,
+      "p50Ms": 792.49,
+      "p90Ms": 834.85,
+      "p95Ms": 834.85,
+      "p99Ms": 834.85,
+      "maxMs": 834.85,
+      "rps": 1.3,
+      "avgBytes": 0
+    },
+    {
+      "name": "image.primary",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 159.8,
+      "minMs": 52.66,
+      "avgMs": 53.26,
+      "p50Ms": 52.68,
+      "p90Ms": 54.45,
+      "p95Ms": 54.45,
+      "p99Ms": 54.45,
+      "maxMs": 54.45,
+      "rps": 18.8,
+      "avgBytes": 0
+    },
+    {
+      "name": "image.move",
+      "count": 6,
+      "errors": 0,
+      "statuses": {
+        "303": 6
+      },
+      "totalMs": 372.6,
+      "minMs": 50.04,
+      "avgMs": 62.11,
+      "p50Ms": 57.9,
+      "p90Ms": 85.1,
+      "p95Ms": 85.1,
+      "p99Ms": 85.1,
+      "maxMs": 85.1,
+      "rps": 16.1,
+      "avgBytes": 0
+    },
+    {
+      "name": "image.alt",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 234.2,
+      "minMs": 52.64,
+      "avgMs": 78.07,
+      "p50Ms": 63.34,
+      "p90Ms": 118.22,
+      "p95Ms": 118.22,
+      "p99Ms": 118.22,
+      "maxMs": 118.22,
+      "rps": 12.8,
+      "avgBytes": 0
+    },
+    {
+      "name": "image.delete",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 187.9,
+      "minMs": 52.87,
+      "avgMs": 62.65,
+      "p50Ms": 58.69,
+      "p90Ms": 76.38,
+      "p95Ms": 76.38,
+      "p99Ms": 76.38,
+      "maxMs": 76.38,
+      "rps": 16,
+      "avgBytes": 0
+    },
+    {
+      "name": "category.create",
+      "count": 8,
+      "errors": 0,
+      "statuses": {
+        "303": 8
+      },
+      "totalMs": 450.1,
+      "minMs": 49.42,
+      "avgMs": 56.27,
+      "p50Ms": 53.45,
+      "p90Ms": 75.13,
+      "p95Ms": 75.13,
+      "p99Ms": 75.13,
+      "maxMs": 75.13,
+      "rps": 17.8,
+      "avgBytes": 0
+    },
+    {
+      "name": "category.update",
+      "count": 8,
+      "errors": 0,
+      "statuses": {
+        "303": 8
+      },
+      "totalMs": 435.8,
+      "minMs": 51.36,
+      "avgMs": 54.47,
+      "p50Ms": 52.39,
+      "p90Ms": 60.44,
+      "p95Ms": 60.44,
+      "p99Ms": 60.44,
+      "maxMs": 60.44,
+      "rps": 18.4,
+      "avgBytes": 0
+    },
+    {
+      "name": "category.move",
+      "count": 16,
+      "errors": 0,
+      "statuses": {
+        "303": 16
+      },
+      "totalMs": 916.9,
+      "minMs": 47.9,
+      "avgMs": 57.31,
+      "p50Ms": 53.88,
+      "p90Ms": 86.45,
+      "p95Ms": 86.71,
+      "p99Ms": 86.71,
+      "maxMs": 86.71,
+      "rps": 17.4,
+      "avgBytes": 0
+    },
+    {
+      "name": "category.delete",
+      "count": 10,
+      "errors": 0,
+      "statuses": {
+        "303": 10
+      },
+      "totalMs": 627.1,
+      "minMs": 48.98,
+      "avgMs": 62.71,
+      "p50Ms": 50.79,
+      "p90Ms": 69.38,
+      "p95Ms": 144.27,
+      "p99Ms": 144.27,
+      "maxMs": 144.27,
+      "rps": 15.9,
+      "avgBytes": 0
+    },
+    {
+      "name": "category.create_svg_upload",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "303": 1
+      },
+      "totalMs": 83.5,
+      "minMs": 83.51,
+      "avgMs": 83.51,
+      "p50Ms": 83.51,
+      "p90Ms": 83.51,
+      "p95Ms": 83.51,
+      "p99Ms": 83.51,
+      "maxMs": 83.51,
+      "rps": 12,
+      "avgBytes": 0
+    },
+    {
+      "name": "category.update_svg_to_unicode",
+      "count": 2,
+      "errors": 0,
+      "statuses": {
+        "303": 2
+      },
+      "totalMs": 101.7,
+      "minMs": 49.1,
+      "avgMs": 50.87,
+      "p50Ms": 49.1,
+      "p90Ms": 52.64,
+      "p95Ms": 52.64,
+      "p99Ms": 52.64,
+      "maxMs": 52.64,
+      "rps": 19.7,
+      "avgBytes": 0
+    },
+    {
+      "name": "category.create_svg_code",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "303": 1
+      },
+      "totalMs": 50.6,
+      "minMs": 50.61,
+      "avgMs": 50.61,
+      "p50Ms": 50.61,
+      "p90Ms": 50.61,
+      "p95Ms": 50.61,
+      "p99Ms": 50.61,
+      "maxMs": 50.61,
+      "rps": 19.8,
+      "avgBytes": 0
+    },
+    {
+      "name": "settings.save",
+      "count": 6,
+      "errors": 0,
+      "statuses": {
+        "303": 6
+      },
+      "totalMs": 778.4,
+      "minMs": 49.89,
+      "avgMs": 129.74,
+      "p50Ms": 58.03,
+      "p90Ms": 479.45,
+      "p95Ms": 479.45,
+      "p99Ms": 479.45,
+      "maxMs": 479.45,
+      "rps": 7.7,
+      "avgBytes": 0
+    },
+    {
+      "name": "settings.save_with_uploads",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 1491.7,
+      "minMs": 466.21,
+      "avgMs": 497.23,
+      "p50Ms": 474.49,
+      "p90Ms": 551,
+      "p95Ms": 551,
+      "p99Ms": 551,
+      "maxMs": 551,
+      "rps": 2,
+      "avgBytes": 0
+    },
+    {
+      "name": "settings.validation_fail",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "422": 1
+      },
+      "totalMs": 101.1,
+      "minMs": 101.1,
+      "avgMs": 101.1,
+      "p50Ms": 101.1,
+      "p90Ms": 101.1,
+      "p95Ms": 101.1,
+      "p99Ms": 101.1,
+      "maxMs": 101.1,
+      "rps": 9.9,
+      "avgBytes": 84723
+    },
+    {
+      "name": "settings.save_full",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 185.7,
+      "minMs": 59.19,
+      "avgMs": 61.9,
+      "p50Ms": 59.91,
+      "p90Ms": 66.59,
+      "p95Ms": 66.59,
+      "p99Ms": 66.59,
+      "maxMs": 66.59,
+      "rps": 16.2,
+      "avgBytes": 0
+    },
+    {
+      "name": "import.preview",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "200": 1
+      },
+      "totalMs": 135.8,
+      "minMs": 135.77,
+      "avgMs": 135.77,
+      "p50Ms": 135.77,
+      "p90Ms": 135.77,
+      "p95Ms": 135.77,
+      "p99Ms": 135.77,
+      "maxMs": 135.77,
+      "rps": 7.4,
+      "avgBytes": 112709
+    },
+    {
+      "name": "import.apply_request",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "303": 1
+      },
+      "totalMs": 124.2,
+      "minMs": 124.21,
+      "avgMs": 124.21,
+      "p50Ms": 124.21,
+      "p90Ms": 124.21,
+      "p95Ms": 124.21,
+      "p99Ms": 124.21,
+      "maxMs": 124.21,
+      "rps": 8.1,
+      "avgBytes": 0
+    },
+    {
+      "name": "import.job_poll",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "200": 1
+      },
+      "totalMs": 85,
+      "minMs": 84.99,
+      "avgMs": 84.99,
+      "p50Ms": 84.99,
+      "p90Ms": 84.99,
+      "p95Ms": 84.99,
+      "p99Ms": 84.99,
+      "maxMs": 84.99,
+      "rps": 11.8,
+      "avgBytes": 39440
+    },
+    {
+      "name": "import.apply_total",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "ok": 1
+      },
+      "totalMs": 209.6,
+      "minMs": 209.61,
+      "avgMs": 209.61,
+      "p50Ms": 209.61,
+      "p90Ms": 209.61,
+      "p95Ms": 209.61,
+      "p99Ms": 209.61,
+      "maxMs": 209.61,
+      "rps": 4.8,
+      "avgBytes": 0
+    },
+    {
+      "name": "import.job_page",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 331.8,
+      "minMs": 57.38,
+      "avgMs": 66.37,
+      "p50Ms": 62.51,
+      "p90Ms": 80.66,
+      "p95Ms": 80.66,
+      "p99Ms": 80.66,
+      "maxMs": 80.66,
+      "rps": 15.1,
+      "avgBytes": 46475
+    },
+    {
+      "name": "admin.dashboard.after_import",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 355.3,
+      "minMs": 56.99,
+      "avgMs": 71.05,
+      "p50Ms": 62.92,
+      "p90Ms": 107.91,
+      "p95Ms": 107.91,
+      "p99Ms": 107.91,
+      "maxMs": 107.91,
+      "rps": 14.1,
+      "avgBytes": 21638
+    },
+    {
+      "name": "export.csv.after_import",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "200": 3
+      },
+      "totalMs": 203.3,
+      "minMs": 58.35,
+      "avgMs": 67.78,
+      "p50Ms": 63.74,
+      "p90Ms": 81.25,
+      "p95Ms": 81.25,
+      "p99Ms": 81.25,
+      "maxMs": 81.25,
+      "rps": 14.8,
+      "avgBytes": 25794
+    },
+    {
+      "name": "export.xlsx.after_import",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "200": 3
+      },
+      "totalMs": 383.3,
+      "minMs": 117.49,
+      "avgMs": 127.78,
+      "p50Ms": 131.93,
+      "p90Ms": 133.91,
+      "p95Ms": 133.91,
+      "p99Ms": 133.91,
+      "maxMs": 133.91,
+      "rps": 7.8,
+      "avgBytes": 25117
+    },
+    {
+      "name": "dashboard.tab.impor_riwayat.after_import",
+      "count": 5,
+      "errors": 0,
+      "statuses": {
+        "200": 5
+      },
+      "totalMs": 315.2,
+      "minMs": 59.94,
+      "avgMs": 63.04,
+      "p50Ms": 62.52,
+      "p90Ms": 69.59,
+      "p95Ms": 69.59,
+      "p99Ms": 69.59,
+      "maxMs": 69.59,
+      "rps": 15.9,
+      "avgBytes": 56767
+    },
+    {
+      "name": "import.preview_invalid_rows",
+      "count": 2,
+      "errors": 0,
+      "statuses": {
+        "200": 2
+      },
+      "totalMs": 953,
+      "minMs": 62.93,
+      "avgMs": 476.52,
+      "p50Ms": 62.93,
+      "p90Ms": 890.1,
+      "p95Ms": 890.1,
+      "p99Ms": 890.1,
+      "maxMs": 890.1,
+      "rps": 2.1,
+      "avgBytes": 12036
+    },
+    {
+      "name": "auth.logout",
+      "count": 3,
+      "errors": 0,
+      "statuses": {
+        "303": 3
+      },
+      "totalMs": 400.5,
+      "minMs": 71.77,
+      "avgMs": 133.51,
+      "p50Ms": 102.86,
+      "p90Ms": 225.9,
+      "p95Ms": 225.9,
+      "p99Ms": 225.9,
+      "maxMs": 225.9,
+      "rps": 7.5,
+      "avgBytes": 0
+    },
+    {
+      "name": "auth.login_rate_limited",
+      "count": 1,
+      "errors": 0,
+      "statuses": {
+        "429": 1
+      },
+      "totalMs": 60,
+      "minMs": 60,
+      "avgMs": 60,
+      "p50Ms": 60,
+      "p90Ms": 60,
+      "p95Ms": 60,
+      "p99Ms": 60,
+      "maxMs": 60,
+      "rps": 16.7,
+      "avgBytes": 2090
+    }
+  ],
+  "issues": []
+}

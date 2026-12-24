@@ -1,0 +1,110 @@
+{
+  "startedAt": "2026-12-24T02:14:12.243Z",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "prefix": "P3SMOKE-my0xhh5f",
+  "rows": 2,
+  "checks": {
+    "previewAutoBatchNotice": true,
+    "previewNoManualSplit": true,
+    "previewBatchCountShown": true,
+    "importJobDone": true,
+    "importNoRowErrors": true,
+    "importCreatedAllRows": true,
+    "productsOk": true,
+    "pass": true
+  },
+  "products": [
+    {
+      "sku": "P3SMOKE-my0xhh5f-1",
+      "name": "P3 Smoke my0xhh5f 1",
+      "slug": "p3-smoke-my0xhh5f-1",
+      "pdpStatus": 200,
+      "checks": {
+        "pdpOk": true,
+        "twoImagesShown": true,
+        "bothMainWebpOk": true,
+        "primaryOGOk": true,
+        "primaryOGCachedSecond": true,
+        "nonPrimaryOG404": true,
+        "primaryBase": "0/ca16801f7d282641",
+        "secondaryBase": "0/ec3b905b6da2c9a6",
+        "nonPrimaryOGStill404": true,
+        "pass": true
+      },
+      "imageBases": [
+        "0/ca16801f7d282641",
+        "0/ec3b905b6da2c9a6",
+        "0/d1c9d86df6a1615c",
+        "0/4c2661d94dc4f190",
+        "0/b92e6e3b87d5b427",
+        "0/c4c8ea1515c1d4a9"
+      ],
+      "primaryOG": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 89855,
+        "isJPEG": true,
+        "latencyMs": 538.9
+      },
+      "nonPrimaryOG": {
+        "status": 404,
+        "bytes": 24
+      }
+    },
+    {
+      "sku": "P3SMOKE-my0xhh5f-2",
+      "name": "P3 Smoke my0xhh5f 2",
+      "slug": "p3-smoke-my0xhh5f-2",
+      "pdpStatus": 200,
+      "checks": {
+        "pdpOk": true,
+        "twoImagesShown": true,
+        "bothMainWebpOk": true,
+        "primaryOGOk": true,
+        "primaryOGCachedSecond": true,
+        "nonPrimaryOG404": true,
+        "primaryBase": "0/d1c9d86df6a1615c",
+        "secondaryBase": "0/3e03a3408f104800",
+        "nonPrimaryOGStill404": true,
+        "pass": true
+      },
+      "imageBases": [
+        "0/d1c9d86df6a1615c",
+        "0/3e03a3408f104800",
+        "0/ca16801f7d282641",
+        "0/4c2661d94dc4f190",
+        "0/b92e6e3b87d5b427",
+        "0/c4c8ea1515c1d4a9"
+      ],
+      "primaryOG": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 89855,
+        "isJPEG": true,
+        "latencyMs": 472.3
+      },
+      "nonPrimaryOG": {
+        "status": 404,
+        "bytes": 24
+      }
+    }
+  ],
+  "previewBatchCount": 1,
+  "jobID": 66,
+  "applyToDoneMs": 1740,
+  "batchProgressObserved": [
+    {
+      "batch": "1/1",
+      "firstSeenMs": 358
+    }
+  ],
+  "errorCount": 0,
+  "createdCount": 2,
+  "finishedAt": "2026-12-24T02:14:23.104Z",
+  "status": "PASS",
+  "cleanup": {
+    "foundProducts": 4,
+    "deletedProducts": 4,
+    "remainingProducts": 0
+  }
+}
