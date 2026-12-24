@@ -1,0 +1,70 @@
+{
+  "startedAt": "2026-12-24T00:45:55.984Z",
+  "runId": "20261224004555",
+  "args": {
+    "stages": [
+      5,
+      10,
+      25
+    ],
+    "duration": 5,
+    "warmup": 2,
+    "mix": "/admin/=40,/admin/produk=30,/admin/pengaturan=20,/admin/analitik=10",
+    "env": []
+  },
+  "info": {
+    "binary": "/tmp/opencode/catalog-phase2-baseline",
+    "env": []
+  },
+  "stages": [
+    {
+      "concurrency": 5,
+      "requests": 7574,
+      "errors": 0,
+      "rps": 1513.35,
+      "p50ms": 3.149,
+      "p95ms": 5.441,
+      "p99ms": 6.476,
+      "maxMs": 11.398,
+      "statuses": {
+        "200": 7574
+      }
+    },
+    {
+      "concurrency": 10,
+      "requests": 7652,
+      "errors": 0,
+      "rps": 1528.41,
+      "p50ms": 6.248,
+      "p95ms": 11.4,
+      "p99ms": 13.939,
+      "maxMs": 19.886,
+      "statuses": {
+        "200": 7652
+      }
+    },
+    {
+      "concurrency": 25,
+      "requests": 7644,
+      "errors": 0,
+      "rps": 1524.53,
+      "p50ms": 15.368,
+      "p95ms": 31.29,
+      "p99ms": 39.281,
+      "maxMs": 60.489,
+      "statuses": {
+        "200": 7644
+      }
+    }
+  ],
+  "errors": [],
+  "activityDelta": 24181,
+  "auditDelta": 1,
+  "adminRequests": 24181,
+  "adminRequestsMatched": true,
+  "dbBytes": 12619544,
+  "dbMainBytes": 8445952,
+  "serverWarnings": 0,
+  "status": "PASS",
+  "finishedAt": "2026-12-24T00:46:18.224Z"
+}

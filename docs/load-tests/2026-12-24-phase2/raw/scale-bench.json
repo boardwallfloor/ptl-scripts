@@ -1,0 +1,293 @@
+{
+  "description": "Catalog scale validation (synthetic published products with variants and image rows)",
+  "startedAt": "2026-12-24T00:55:14.829Z",
+  "binary": "/tmp/opencode/catalog-phase2-current",
+  "env": [],
+  "iterations": 5,
+  "runs": [
+    {
+      "targetAddedProducts": 500,
+      "workDir": "/tmp/catalog-scale-500-eJbCfZ",
+      "insertMs": 7.69,
+      "totalProducts": 520,
+      "totalVariants": 1028,
+      "totalImages": 1080,
+      "timings": {
+        "home": {
+          "p50ms": 3.069,
+          "minMs": 2.876,
+          "maxMs": 4.452,
+          "bytes": 51526
+        },
+        "produk": {
+          "p50ms": 3.007,
+          "minMs": 2.927,
+          "maxMs": 4.413,
+          "bytes": 48726
+        },
+        "category": {
+          "p50ms": 2.32,
+          "minMs": 1.679,
+          "maxMs": 2.434,
+          "bytes": 47504
+        },
+        "pdp": {
+          "p50ms": 2.258,
+          "minMs": 1.668,
+          "maxMs": 2.662,
+          "bytes": 43691
+        },
+        "admin_dashboard": {
+          "label": "admin_dashboard",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 19874,
+          "p50ms": 1.627,
+          "minMs": 1.513,
+          "maxMs": 2.375
+        },
+        "admin_products": {
+          "label": "admin_products",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 54851,
+          "p50ms": 1.926,
+          "minMs": 1.513,
+          "maxMs": 2.298
+        },
+        "admin_search": {
+          "label": "admin_search",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 55116,
+          "p50ms": 2.646,
+          "minMs": 2.181,
+          "maxMs": 3.101
+        },
+        "admin_analytics": {
+          "label": "admin_analytics",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 12160,
+          "p50ms": 0.837,
+          "minMs": 0.646,
+          "maxMs": 1.334
+        },
+        "export_csv": {
+          "label": "export_csv",
+          "iterations": 1,
+          "status": 200,
+          "bytes": 196658,
+          "p50ms": 6.703,
+          "minMs": 6.703,
+          "maxMs": 6.703
+        },
+        "export_xlsx": {
+          "label": "export_xlsx",
+          "iterations": 1,
+          "status": 200,
+          "bytes": 152701,
+          "p50ms": 93.323,
+          "minMs": 93.323,
+          "maxMs": 93.323
+        }
+      },
+      "rssKb": 57312,
+      "dbBytes": 590192,
+      "dbMainBytes": 532480,
+      "serverWarnings": 0,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "targetAddedProducts": 1000,
+      "workDir": "/tmp/catalog-scale-1000-xK95SO",
+      "insertMs": 13.96,
+      "totalProducts": 1020,
+      "totalVariants": 2028,
+      "totalImages": 2080,
+      "timings": {
+        "home": {
+          "p50ms": 3.139,
+          "minMs": 2.778,
+          "maxMs": 3.355,
+          "bytes": 51531
+        },
+        "produk": {
+          "p50ms": 3.854,
+          "minMs": 3.381,
+          "maxMs": 5.835,
+          "bytes": 48734
+        },
+        "category": {
+          "p50ms": 2.177,
+          "minMs": 2.022,
+          "maxMs": 2.721,
+          "bytes": 47505
+        },
+        "pdp": {
+          "p50ms": 1.81,
+          "minMs": 1.703,
+          "maxMs": 2.915,
+          "bytes": 43691
+        },
+        "admin_dashboard": {
+          "label": "admin_dashboard",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 19880,
+          "p50ms": 2.694,
+          "minMs": 1.946,
+          "maxMs": 3.141
+        },
+        "admin_products": {
+          "label": "admin_products",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 54953,
+          "p50ms": 1.924,
+          "minMs": 1.846,
+          "maxMs": 2.335
+        },
+        "admin_search": {
+          "label": "admin_search",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 55218,
+          "p50ms": 3.205,
+          "minMs": 2.781,
+          "maxMs": 3.92
+        },
+        "admin_analytics": {
+          "label": "admin_analytics",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 12160,
+          "p50ms": 0.983,
+          "minMs": 0.6,
+          "maxMs": 1.426
+        },
+        "export_csv": {
+          "label": "export_csv",
+          "iterations": 1,
+          "status": 200,
+          "bytes": 377783,
+          "p50ms": 10.156,
+          "minMs": 10.156,
+          "maxMs": 10.156
+        },
+        "export_xlsx": {
+          "label": "export_xlsx",
+          "iterations": 1,
+          "status": 200,
+          "bytes": 288360,
+          "p50ms": 182.822,
+          "minMs": 182.822,
+          "maxMs": 182.822
+        }
+      },
+      "rssKb": 82060,
+      "dbBytes": 901488,
+      "dbMainBytes": 843776,
+      "serverWarnings": 0,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "targetAddedProducts": 5000,
+      "workDir": "/tmp/catalog-scale-5000-cZqj5L",
+      "insertMs": 72.39,
+      "totalProducts": 5020,
+      "totalVariants": 10028,
+      "totalImages": 10080,
+      "timings": {
+        "home": {
+          "p50ms": 5.031,
+          "minMs": 4.883,
+          "maxMs": 5.929,
+          "bytes": 51543
+        },
+        "produk": {
+          "p50ms": 11.181,
+          "minMs": 10.527,
+          "maxMs": 12.641,
+          "bytes": 48746
+        },
+        "category": {
+          "p50ms": 6.859,
+          "minMs": 5.995,
+          "maxMs": 7.068,
+          "bytes": 47522
+        },
+        "pdp": {
+          "p50ms": 5.759,
+          "minMs": 4.597,
+          "maxMs": 6.418,
+          "bytes": 43699
+        },
+        "admin_dashboard": {
+          "label": "admin_dashboard",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 19880,
+          "p50ms": 6.852,
+          "minMs": 6.14,
+          "maxMs": 8.097
+        },
+        "admin_products": {
+          "label": "admin_products",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 54953,
+          "p50ms": 5.901,
+          "minMs": 4.557,
+          "maxMs": 6.833
+        },
+        "admin_search": {
+          "label": "admin_search",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 55218,
+          "p50ms": 10.267,
+          "minMs": 9.826,
+          "maxMs": 10.74
+        },
+        "admin_analytics": {
+          "label": "admin_analytics",
+          "iterations": 5,
+          "status": 200,
+          "bytes": 12160,
+          "p50ms": 0.99,
+          "minMs": 0.651,
+          "maxMs": 1.163
+        },
+        "export_csv": {
+          "label": "export_csv",
+          "iterations": 1,
+          "status": 200,
+          "bytes": 1826783,
+          "p50ms": 54.836,
+          "minMs": 54.836,
+          "maxMs": 54.836
+        },
+        "export_xlsx": {
+          "label": "export_xlsx",
+          "iterations": 1,
+          "status": 200,
+          "bytes": 1363477,
+          "p50ms": 912.217,
+          "minMs": 912.217,
+          "maxMs": 912.217
+        }
+      },
+      "rssKb": 286584,
+      "dbBytes": 3424744,
+      "dbMainBytes": 3346432,
+      "serverWarnings": 0,
+      "errors": [],
+      "status": "PASS"
+    }
+  ],
+  "finishedAt": "2026-12-24T00:55:27.041Z",
+  "status": "PASS"
+}

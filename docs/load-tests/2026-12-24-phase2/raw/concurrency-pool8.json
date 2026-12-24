@@ -1,0 +1,74 @@
+{
+  "startedAt": "2026-12-24T00:49:16.369Z",
+  "runId": "20261224004916",
+  "args": {
+    "stages": [
+      5,
+      10,
+      25
+    ],
+    "duration": 5,
+    "warmup": 2,
+    "mix": "/admin/=40,/admin/produk=30,/admin/pengaturan=20,/admin/analitik=10",
+    "env": [
+      "APP_DB_MAX_OPEN_CONNS=8"
+    ]
+  },
+  "info": {
+    "binary": "/tmp/opencode/catalog-phase2-async-pool",
+    "env": [
+      "APP_DB_MAX_OPEN_CONNS=8"
+    ]
+  },
+  "stages": [
+    {
+      "concurrency": 5,
+      "requests": 13701,
+      "errors": 0,
+      "rps": 2737.64,
+      "p50ms": 1.76,
+      "p95ms": 2.941,
+      "p99ms": 3.971,
+      "maxMs": 7.032,
+      "statuses": {
+        "200": 13701
+      }
+    },
+    {
+      "concurrency": 10,
+      "requests": 18075,
+      "errors": 0,
+      "rps": 3610.78,
+      "p50ms": 2.572,
+      "p95ms": 4.653,
+      "p99ms": 6.247,
+      "maxMs": 19.328,
+      "statuses": {
+        "200": 18075
+      }
+    },
+    {
+      "concurrency": 25,
+      "requests": 20437,
+      "errors": 0,
+      "rps": 4079.64,
+      "p50ms": 5.825,
+      "p95ms": 9.085,
+      "p99ms": 11.406,
+      "maxMs": 21.217,
+      "statuses": {
+        "200": 20437
+      }
+    }
+  ],
+  "errors": [],
+  "activityDelta": 53525,
+  "auditDelta": 1,
+  "adminRequests": 53525,
+  "adminRequestsMatched": true,
+  "dbBytes": 23501192,
+  "dbMainBytes": 18165760,
+  "serverWarnings": 0,
+  "status": "PASS",
+  "finishedAt": "2026-12-24T00:49:39.887Z"
+}

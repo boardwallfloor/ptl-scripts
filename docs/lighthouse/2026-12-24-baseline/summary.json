@@ -1,0 +1,560 @@
+{
+  "startedAt": "2026-12-24T00:55:36.879Z",
+  "baseUrl": "https://demo-catalog.boardwallfloor.cloud",
+  "lighthouseVersion": "12.6.1",
+  "chromePath": "/usr/bin/google-chrome",
+  "runs": [
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/",
+      "preset": "mobile",
+      "name": "home-mobile",
+      "file": "docs/lighthouse/2026-12-24-baseline/home-mobile.json",
+      "elapsedMs": 13784,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:55:40.902Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/",
+      "scores": {
+        "performance": 94,
+        "accessibility": 96,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 1848.56,
+          "display": "1.8 s",
+          "score": 0.88
+        },
+        "lcp": {
+          "value": 2962.12,
+          "display": "3.0 s",
+          "score": 0.79
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0,
+          "display": "0",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 1848.56,
+          "display": "1.8 s",
+          "score": 1
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 140 ms"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/produk",
+      "preset": "mobile",
+      "name": "produk-mobile",
+      "file": "docs/lighthouse/2026-12-24-baseline/produk-mobile.json",
+      "elapsedMs": 13344,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:55:54.620Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/produk",
+      "scores": {
+        "performance": 89,
+        "accessibility": 95,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 1550.1029999999998,
+          "display": "1.6 s",
+          "score": 0.95
+        },
+        "lcp": {
+          "value": 1990.206,
+          "display": "2.0 s",
+          "score": 0.97
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0.2001422022657329,
+          "display": "0.2",
+          "score": 0.62
+        },
+        "speedIndex": {
+          "value": 1550.1029999999998,
+          "display": "1.6 s",
+          "score": 1
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 170 ms"
+        },
+        {
+          "id": "unminified-css",
+          "title": "Minify CSS",
+          "display": "Est savings of 3 KiB"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/p/botol-ester",
+      "preset": "mobile",
+      "name": "p-botol-ester-mobile",
+      "file": "docs/lighthouse/2026-12-24-baseline/p-botol-ester-mobile.json",
+      "elapsedMs": 12391,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:56:07.420Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/p/botol-ester",
+      "scores": {
+        "performance": 98,
+        "accessibility": 97,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 1535.174,
+          "display": "1.5 s",
+          "score": 0.95
+        },
+        "lcp": {
+          "value": 2335.348,
+          "display": "2.3 s",
+          "score": 0.93
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0,
+          "display": "0",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 1535.174,
+          "display": "1.5 s",
+          "score": 1
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "display": "Est savings of 161 KiB"
+        },
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 160 ms"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/c/alat-dapur",
+      "preset": "mobile",
+      "name": "c-alat-dapur-mobile",
+      "file": "docs/lighthouse/2026-12-24-baseline/c-alat-dapur-mobile.json",
+      "elapsedMs": 12035,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:56:19.696Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/c/alat-dapur",
+      "scores": {
+        "performance": 86,
+        "accessibility": 95,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 1560,
+          "display": "1.6 s",
+          "score": 0.95
+        },
+        "lcp": {
+          "value": 2235,
+          "display": "2.2 s",
+          "score": 0.94
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0.2475278950140061,
+          "display": "0.248",
+          "score": 0.5
+        },
+        "speedIndex": {
+          "value": 1560,
+          "display": "1.6 s",
+          "score": 1
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 170 ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "display": "Est savings of 28 KiB"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/admin/masuk",
+      "preset": "mobile",
+      "name": "admin-masuk-mobile",
+      "file": "docs/lighthouse/2026-12-24-baseline/admin-masuk-mobile.json",
+      "elapsedMs": 11649,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:56:31.716Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/admin/masuk",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 93,
+        "seo": 58
+      },
+      "metrics": {
+        "fcp": {
+          "value": 1560,
+          "display": "1.6 s",
+          "score": 0.95
+        },
+        "lcp": {
+          "value": 1935,
+          "display": "1.9 s",
+          "score": 0.97
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0,
+          "display": "0",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 1560,
+          "display": "1.6 s",
+          "score": 1
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "unminified-css",
+          "title": "Minify CSS",
+          "display": "Est savings of 6 KiB"
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "display": "Est savings of 13 KiB"
+        },
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 150 ms"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/",
+      "preset": "desktop",
+      "name": "home-desktop",
+      "file": "docs/lighthouse/2026-12-24-baseline/home-desktop.json",
+      "elapsedMs": 12914,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:56:43.405Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/",
+      "scores": {
+        "performance": 90,
+        "accessibility": 96,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 1334.0479999999998,
+          "display": "1.3 s",
+          "score": 0.66
+        },
+        "lcp": {
+          "value": 1554.0479999999998,
+          "display": "1.6 s",
+          "score": 0.78
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0,
+          "display": "0",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 1334.0479999999998,
+          "display": "1.3 s",
+          "score": 0.89
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "display": "Est savings of 360 ms"
+        },
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 70 ms"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/produk",
+      "preset": "desktop",
+      "name": "produk-desktop",
+      "file": "docs/lighthouse/2026-12-24-baseline/produk-desktop.json",
+      "elapsedMs": 12520,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:56:56.353Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/produk",
+      "scores": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 445.251,
+          "display": "0.4 s",
+          "score": 1
+        },
+        "lcp": {
+          "value": 530.5020000000001,
+          "display": "0.5 s",
+          "score": 1
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0,
+          "display": "0",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 445.251,
+          "display": "0.4 s",
+          "score": 1
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 100 ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "display": "Est savings of 50 KiB"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/p/botol-ester",
+      "preset": "desktop",
+      "name": "p-botol-ester-desktop",
+      "file": "docs/lighthouse/2026-12-24-baseline/p-botol-ester-desktop.json",
+      "elapsedMs": 13622,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:57:08.794Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/p/botol-ester",
+      "scores": {
+        "performance": 96,
+        "accessibility": 97,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 893.874,
+          "display": "0.9 s",
+          "score": 0.91
+        },
+        "lcp": {
+          "value": 1260.8110000000001,
+          "display": "1.3 s",
+          "score": 0.88
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0.004277464548706897,
+          "display": "0.004",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 1022.9389802464761,
+          "display": "1.0 s",
+          "score": 0.97
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "render-blocking-resources",
+          "title": "Eliminate render-blocking resources",
+          "display": "Est savings of 360 ms"
+        },
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 210 ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "display": "Est savings of 173 KiB"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/c/alat-dapur",
+      "preset": "desktop",
+      "name": "c-alat-dapur-desktop",
+      "file": "docs/lighthouse/2026-12-24-baseline/c-alat-dapur-desktop.json",
+      "elapsedMs": 12001,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:57:22.467Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/c/alat-dapur",
+      "scores": {
+        "performance": 100,
+        "accessibility": 96,
+        "bestPractices": 93,
+        "seo": 69
+      },
+      "metrics": {
+        "fcp": {
+          "value": 460,
+          "display": "0.5 s",
+          "score": 1
+        },
+        "lcp": {
+          "value": 540,
+          "display": "0.5 s",
+          "score": 1
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0,
+          "display": "0",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 460,
+          "display": "0.5 s",
+          "score": 1
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "server-response-time",
+          "title": "Initial server response time was short",
+          "display": "Root document took 100 ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "title": "Properly size images",
+          "display": "Est savings of 30 KiB"
+        }
+      ]
+    },
+    {
+      "url": "https://demo-catalog.boardwallfloor.cloud/admin/masuk",
+      "preset": "desktop",
+      "name": "admin-masuk-desktop",
+      "file": "docs/lighthouse/2026-12-24-baseline/admin-masuk-desktop.json",
+      "elapsedMs": 12687,
+      "status": 0,
+      "fetchTime": "2026-12-24T00:57:34.432Z",
+      "finalUrl": "https://demo-catalog.boardwallfloor.cloud/admin/masuk",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 93,
+        "seo": 58
+      },
+      "metrics": {
+        "fcp": {
+          "value": 460,
+          "display": "0.5 s",
+          "score": 1
+        },
+        "lcp": {
+          "value": 500,
+          "display": "0.5 s",
+          "score": 1
+        },
+        "tbt": {
+          "value": 0,
+          "display": "0 ms",
+          "score": 1
+        },
+        "cls": {
+          "value": 0,
+          "display": "0",
+          "score": 1
+        },
+        "speedIndex": {
+          "value": 1060.4302164133737,
+          "display": "1.1 s",
+          "score": 0.96
+        }
+      },
+      "topOpportunities": [
+        {
+          "id": "server-response-time",
+          "title": "Reduce initial server response time",
+          "display": "Root document took 1,180 ms"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-24T00:57:43.876Z",
+  "ok": true
+}

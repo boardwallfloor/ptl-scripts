@@ -1,0 +1,21 @@
+goos: linux
+goarch: amd64
+pkg: citytop/internal/media
+cpu: AMD Ryzen 5 7640HS w/ Radeon 760M Graphics     
+BenchmarkSaveProductImage/PNG_1600x1200-12         	       5	 204867570 ns/op	78968516 B/op	  770441 allocs/op
+BenchmarkSaveProductImage/JPEG_800x600-12          	       5	 125459682 ns/op	38366100 B/op	  768735 allocs/op
+BenchmarkSaveProductImage/JPEG_3000x2000-12        	       5	 284849958 ns/op	76657025 B/op	  768757 allocs/op
+BenchmarkSaveBrandUploads/Logo_1400x300_PNG-12     	       5	  20140561 ns/op	 8859465 B/op	     935 allocs/op
+BenchmarkSaveBrandUploads/Hero_1600x1200_JPEG-12   	       5	 227076507 ns/op	79882526 B/op	     353 allocs/op
+BenchmarkSaveBrandUploads/Icon_600x400_PNG-12      	       5	   7746011 ns/op	 4606030 B/op	     277 allocs/op
+BenchmarkMediaStages/decode_png_1600x1200-12       	       5	  35858403 ns/op	22250443 B/op	    1734 allocs/op
+BenchmarkMediaStages/fit_main_1200-12              	       5	   9631822 ns/op	10723291 B/op	      65 allocs/op
+BenchmarkMediaStages/fit_thumb_400_from_source-12  	       5	   6552836 ns/op	 2896896 B/op	      64 allocs/op
+BenchmarkMediaStages/fill_og_1200x630_from_source-12         	       5	   7437353 ns/op	13006544 B/op	      82 allocs/op
+BenchmarkMediaStages/encode_webp_main_q80-12                 	       5	 115603810 ns/op	29724406 B/op	     237 allocs/op
+BenchmarkMediaStages/encode_webp_thumb_q80-12                	       5	  10121533 ns/op	 3731168 B/op	     237 allocs/op
+BenchmarkMediaStages/encode_jpeg_og_q82-12                   	       5	  29726368 ns/op	 4121091 B/op	  768016 allocs/op
+BenchmarkFixtureSave/test1.png-12                            	       5	  93003704 ns/op	49253164 B/op	  768755 allocs/op
+BenchmarkFixtureSave/test2.jpg-12                            	       5	  94371087 ns/op	36856844 B/op	  768680 allocs/op
+PASS
+ok  	citytop/internal/media	8.959s

@@ -97,6 +97,9 @@ Check `scripts/README.md` / `scripts/` **before writing a helper**. Reusable aut
 | :--- | :--- | :--- |
 | Baseline full browser E2E | `scripts/e2e.sh` | `./scripts/e2e.sh` |
 | Phase-0 admin/catalog HTTP baseline + Go microbenchmarks + settings restore | `scripts/admin-bench.mjs`, `scripts/admin-settings-restore.mjs`, `catalog-template/internal/app/perf_test.go` | `node scripts/admin-bench.mjs --out out.json`; live: `node scripts/admin-bench.mjs --external-base-url URL --cleanup`; `cd catalog-template && go test ./internal/app -run '^$' -bench 'Benchmark(CatalogHandlers|AdminHandlers|SettingsAndTheme)$' -benchmem -benchtime=200ms` |
+| Phase-2 admin concurrency / SQLite / activity A/B | `scripts/concurrency-bench.mjs` | `node scripts/concurrency-bench.mjs --binary /path/catalog --stages 5,10,25 --duration 5 --db-max-open-conns 4 --out results.json` |
+| Phase-2 catalog scale validation (500/1k/5k) | `scripts/scale-bench.mjs` | `node scripts/scale-bench.mjs --sizes 500,1000,5000 --out results.json` |
+| Chrome Lighthouse page audits | `scripts/lighthouse-audit.mjs` | `node scripts/lighthouse-audit.mjs --base-url URL --out-dir docs/lighthouse/<run> --presets mobile,desktop` |
 | Secret store (get/set/export/path) | `scripts/credentials.sh` | `./scripts/credentials.sh help` |
 | Server analytics prune + orphan media cleanup | `scripts/catalog-maintenance.sh` | runs via systemd timer on VPS |
 | Server media sync to B2/R2 | `scripts/catalog-media-backup.sh` | runs via systemd timer on VPS |

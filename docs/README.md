@@ -93,6 +93,7 @@ Mobile (390 px): [home](screenshots/home-mobile.jpg) · [catalog](screenshots/ca
 | `APP_TRUSTED_PROXY` | `false` | `true` only when reachable solely through Cloudflare/Caddy (trusts `CF-Connecting-IP`/`X-Forwarded-For`) |
 | `APP_PAGE_SIZE` | `24` | Catalog products per page |
 | `APP_MAX_UPLOAD_MB` | `10` | Max size per uploaded image |
+| `APP_DB_MAX_OPEN_CONNS` | `4` | SQLite WAL pool size (1 = single serialised connection; concurrency A/B picked 4) |
 | `APP_LOG_LEVEL` | `info` | `debug` for troubleshooting |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | — | Optional first-boot admin bootstrap when no admin exists |
 | `CF_ZONE_ID`, `CF_API_TOKEN` | — | Optional Cloudflare HTML cache purge (scoped Zone→Cache Purge token); auto-enables when both set |
