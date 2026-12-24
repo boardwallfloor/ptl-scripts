@@ -45,6 +45,12 @@ Durable, non-obvious things to remember. Add entries here when you discover some
 - `html-static/` is separate from the Go apps (`hungry-tiger/`/`aesop/`): plain static HTML with inline CSS/JS, self-hosted fonts, zero third-party requests. It has its own relaxed CSP (allows inline) and its own 104-check Playwright suite.
 - Preview server is idempotent and lock-protected (`start.sh` uses `flock` + `/healthz`); scheduled automation and system `at` both fire the same script, so double-launch is safe. Runtime files (`.server.pid`, `.server.log`, `.launch.lock`, `.server-started`) are ignored by `html-static/.gitignore`.
 
+## Admin permissions (RBAC)
+
+- Explicit per-admin grants live in `admin_permissions(admin_id, permission)` plus `admin_users.is_superadmin` (migration `0005_admin_permissions.sql`). Keep the canonical key list in `internal/permissions/permissions.go`; every admin route in `internal/app/app.go` must use `RequirePerm`/`RequireAnyPerm` (default-deny) and every `store.SettingKeys` entry must have a `settingsKeyTabs` mapping in `internal/admin/settings_permissions.go` (unit test enforces both when keys are added). `SessionByTokenHash` reloads superadmin + permission rows on every request so DB/CLI changes apply to live sessions immediately.
+- The settings form is a single multipart form containing all tabs. Permission checks compare posted values against the current stored values semantically (bool normalization, hex normalization, home-content JSON) before validating or writing any upload; denied tabs with unchanged values are allowed through and their keys reset to the exact stored values (`resetDeniedSettings`) so representation-only changes (e.g. default About title serialized) never persist. Changing a denied tab field/upload/remove flag returns 403 before any upload is written or DB row saved.
+- Migration backfill preserves existing access: oldest admin becomes superadmin, other pre-existing admins receive every current permission; new admins (CLI/seed/bootstrap) get superadmin only when explicitly requested (seed-demo/bootstrap create superadmin). CLI refuses `-demote` on the last superadmin (and validates this before applying other changes in the same command). No UI for account/permission management.
+
 ## Testing & verification
 
 - `scripts/e2e.sh` builds with `-tags nodynamic`, seeds a temp DB on port `8091`, sets `APP_PAGE_SIZE=9` to exercise pagination, and expects `catalog-template/e2e/node_modules` + a Chrome/Chromium binary (`CHROME_PATH`, default `/usr/bin/google-chrome`).

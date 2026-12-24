@@ -119,7 +119,12 @@ scripts/credentials.sh path LITESTREAM_SECRET_ACCESS_KEY    # file path, for oth
 
 ```
 catalog [serve]                                     start the HTTP server
-catalog admin create -email E -password P           create an admin user
+catalog admin create -email E -password P [-superadmin] [-permissions a,b | -all]
+                                                    create an admin (regular admins need explicit permissions)
+catalog admin permissions -email E [-set a,b | -grant a,b | -revoke a,b]
+catalog admin permissions -email E [-promote | -demote]
+                                                    change permissions / superadmin (applies live; last superadmin protected)
+catalog admin list                                  list admins, roles and explicit permissions
 catalog admin reset-password -email E -password P   reset a forgotten password
 catalog seed-demo [-email E -password P] [-no-images]  load the 20-product demo catalog (refuses non-empty DB)
 catalog cleanup                                     delete orphaned media files (not referenced in DB)
@@ -224,7 +229,7 @@ Both include the admin-managed logo/icon/colour branding system described above,
 
 - **Phase 1 only:** no cart/checkout, no customer accounts, no payment/shipping API. WhatsApp uses free `wa.me` deep links; marketplace checkout happens on Shopee.
 - **Placeholder content:** the demo dataset (brand "TOKO", numbers, products, prices, generated placeholder images) is fictional. Real data is entered via `/admin` or CSV/XLSX import.
-- **Admin password changes** are done with `catalog admin reset-password` (no in-panel password form in Phase 1); sessions last 7 days and are revoked on logout.
+- **Admin accounts & permissions** are CLI/DB-managed (no admin-management UI): `catalog admin create|permissions|list|reset-password`. Superadmin bypasses all checks; regular admins need explicit grants covering dashboard, products, categories, analytics/QR, import/export/history, and settings view + per-tab edit (`settings.toko|tampilan|hero|konten|seo.edit`). Every admin route is default-deny (Indonesian 403 + `authz.denied` audit), settings tab changes are gated per tab, and permission changes take effect on existing sessions immediately. **Admin password changes** are done with `catalog admin reset-password` (no in-panel password form in Phase 1); sessions last 7 days and are revoked on logout.
 - **Product specs** shown on the PDP are derived from real fields (SKU, category, prices, stock, variants, last updated); free-form details go in the description. Custom spec rows are not a separate table in Phase 1.
 - **View dedupe** uses an in-memory daily-salted hash map (resets on restart; acceptable for privacy-friendly counters). CTA click counts are unaffected by caching and ad-blockers because they go through `/go/*`.
 - **CSS/JS cache-busting** is content-hash based (`?v=<hash>`), so updates apply immediately with immutable caching.
