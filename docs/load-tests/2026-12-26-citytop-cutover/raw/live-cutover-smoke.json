@@ -1,0 +1,108 @@
+{
+  "startedAt": "2026-12-26T08:33:24.192Z",
+  "baseUrl": "https://citytopofficial.com",
+  "prefix": "P3SMOKE-my45wu00",
+  "rows": 2,
+  "checks": {
+    "previewAutoBatchNotice": true,
+    "previewNoManualSplit": true,
+    "previewBatchCountShown": true,
+    "importJobDone": true,
+    "importNoRowErrors": true,
+    "importCreatedAllRows": true,
+    "productsOk": true,
+    "pass": true
+  },
+  "products": [
+    {
+      "sku": "P3SMOKE-my45wu00-1",
+      "name": "P3 Smoke my45wu00 1",
+      "slug": "p3-smoke-my45wu00-1",
+      "pdpStatus": 200,
+      "checks": {
+        "pdpOk": true,
+        "twoImagesShown": true,
+        "bothMainWebpOk": true,
+        "primaryOGOk": true,
+        "primaryOGCachedSecond": true,
+        "nonPrimaryOG404": true,
+        "primaryBase": "0/2bb733fb7c6d6ade",
+        "secondaryBase": "0/f0fdcb2411cb8ec4",
+        "nonPrimaryOGStill404": true,
+        "pass": true
+      },
+      "imageBases": [
+        "0/2bb733fb7c6d6ade",
+        "0/f0fdcb2411cb8ec4",
+        "0/19a9555649ad4998",
+        "2/0df6cda728847c64",
+        "0/c4c8ea1515c1d4a9"
+      ],
+      "primaryOG": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 89855,
+        "isJPEG": true,
+        "latencyMs": 3723.9
+      },
+      "nonPrimaryOG": {
+        "status": 404,
+        "bytes": 24
+      }
+    },
+    {
+      "sku": "P3SMOKE-my45wu00-2",
+      "name": "P3 Smoke my45wu00 2",
+      "slug": "p3-smoke-my45wu00-2",
+      "pdpStatus": 200,
+      "checks": {
+        "pdpOk": true,
+        "twoImagesShown": true,
+        "bothMainWebpOk": true,
+        "primaryOGOk": true,
+        "primaryOGCachedSecond": true,
+        "nonPrimaryOG404": true,
+        "primaryBase": "0/19a9555649ad4998",
+        "secondaryBase": "0/8e3c625dad7fa584",
+        "nonPrimaryOGStill404": true,
+        "pass": true
+      },
+      "imageBases": [
+        "0/19a9555649ad4998",
+        "0/8e3c625dad7fa584",
+        "0/2bb733fb7c6d6ade",
+        "2/0df6cda728847c64",
+        "0/c4c8ea1515c1d4a9"
+      ],
+      "primaryOG": {
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 89855,
+        "isJPEG": true,
+        "latencyMs": 2863.1
+      },
+      "nonPrimaryOG": {
+        "status": 404,
+        "bytes": 24
+      }
+    }
+  ],
+  "previewBatchCount": 1,
+  "jobID": 89,
+  "applyToDoneMs": 1634,
+  "batchProgressObserved": [
+    {
+      "batch": "1/1",
+      "firstSeenMs": 161
+    }
+  ],
+  "errorCount": 0,
+  "createdCount": 2,
+  "finishedAt": "2026-12-26T08:33:34.356Z",
+  "status": "PASS",
+  "cleanup": {
+    "foundProducts": 2,
+    "deletedProducts": 2,
+    "remainingProducts": 0
+  }
+}

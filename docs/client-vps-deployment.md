@@ -11,11 +11,13 @@ Reference for how the catalog is deployed to a client VPS, how the current demo 
 | :--- | :--- |
 | VPS / SSH | `80.43.2.76`, root via `~/.ssh/id_ed25519_vps_citytop` |
 | OS hostname | `vps.citytopofficial.id` (changed 2026-12-26 from `vps.onlineshop.id`; backups `/root/hostname.bak.20261226`, `/root/hosts.bak.20261226` on VPS) |
-| Live demo domain | `https://demo-catalog.boardwallfloor.cloud` (Cloudflare-proxied, `catalog_demo_noindex: true`) |
-| Planned client domain | `citytopofficial.com` — **not final yet**; still served by the same VPS/demo app until approved |
+| Live domain | `https://citytopofficial.com` (Cloudflare-proxied; migrated 2026-12-26; `catalog_demo_noindex: false`, indexable) |
+| Legacy demo domain | `https://demo-catalog.boardwallfloor.cloud` → 301 redirect to `https://citytopofficial.com` (Origin CA cert includes old demo SAN) |
+| `www` | `https://www.citytopofficial.com` → 301 redirect to apex |
+| Cloudflare zone | `citytopofficial.com` id `fd2d3cb79c94d97549795612414fd67a` (active 2026-12-26), cache rules + zone-scoped purge token |
 | Live binary | `catalog 1650b54-phase3-20261224` (commit `1650b54`), `webp=native`, SQLite migrations `0001`–`0004` |
 | Ansible profile | `ansible/inventory/hosts.yml` (`demo_vps`) + `ansible/inventory/group_vars/all.yml` |
-| Data | 19 products / 4 categories / 77 images / 71 settings (demo seed) |
+| Data | live client content (21 products / 5 categories / 85 images / 71 settings as of 2026-12-26) |
 | Backups | B2 bucket `citytop-test-bucket`, prefixes `catalog-db/demo` + `catalog-media/demo` |
 
 The OS hostname is informational for the app/Caddy/Cloudflare; changing it does not change DNS, TLS
@@ -79,6 +81,14 @@ or the live URL. `vps.citytopofficial.id` still needs its own DNS record if it s
    - `scripts/admin-settings-restore.mjs` after destructive admin benchmarks
 
 ## 3. Demo → client handoff on the same VPS
+
+**Completed 2026-12-26:** `citytopofficial.com` is live on the same VPS (see
+[`load-tests/2026-12-26-citytop-cutover/README.md`](load-tests/2026-12-26-citytop-cutover/README.md)):
+Cloudflare zone created + NS delegated via Rumahweb, proxied A records for apex/www, zone settings
+(Full strict SSL, Always Use HTTPS, min TLS 1.2, browser TTL 0) + cache rules mirrored, new multi-SAN
+Origin CA cert (`citytopofficial.com`, `www.citytopofficial.com`, `demo-catalog.boardwallfloor.cloud`),
+new zone-scoped Cache Purge token, `ansible` group vars updated, deployed and verified (security check
+108/108, live smoke PASS, old demo/www redirects 301, cache purge hook works on new zone).
 
 When the demo is approved, no reinstall/rebuild is required; the same binary/DB/media stay:
 
