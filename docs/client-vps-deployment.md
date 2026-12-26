@@ -84,6 +84,9 @@ or the live URL. `vps.citytopofficial.id` still needs its own DNS record if it s
 
 **Completed 2026-12-26:** `citytopofficial.com` is live on the same VPS (see
 [`load-tests/2026-12-26-citytop-cutover/README.md`](load-tests/2026-12-26-citytop-cutover/README.md)):
+follow the step-by-step [`client-domain-cutover-book.md`](client-domain-cutover-book.md) when the
+user asks for another client domain cutover (exact-UA Rumahweb API, Origin CA multi-SAN/cache
+rules/purge token, one-pass deploy, verification, troubleshooting).
 Cloudflare zone created + NS delegated via Rumahweb, proxied A records for apex/www, zone settings
 (Full strict SSL, Always Use HTTPS, min TLS 1.2, browser TTL 0) + cache rules mirrored, new multi-SAN
 Origin CA cert (`citytopofficial.com`, `www.citytopofficial.com`, `demo-catalog.boardwallfloor.cloud`),
