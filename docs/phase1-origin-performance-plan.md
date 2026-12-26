@@ -28,7 +28,7 @@
 ### Validation plan
 
 - `go test ./...` (new tests: pagecache bounds/TTL/bypass/no-store, app cache HIT/MISS/invalidate/theme CSS, store settings cache/batch loaders).
-- `scripts/e2e.sh` full browser suite.
+- `online-catalog-template/scripts/e2e.sh` full browser suite.
 - Local microbenchmarks: compare cached hit, uncached render, admin handlers, settings read.
 - Merge + deploy to live VPS (`ansible-playbook playbooks/site.yml -e catalog_rebuild=true -e catalog_version=<new>`).
 - Re-run live VPS tests:

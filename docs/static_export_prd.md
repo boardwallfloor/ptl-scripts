@@ -112,7 +112,7 @@ On completion, print a concise summary to stdout:
 ## 4. Non-Functional Requirements
 
 - **Deterministic & fast:** Exporting the 20-product demo catalog should complete in **< 2 seconds** on a standard laptop.
-- **Zero regressions:** `go test ./...` and `scripts/e2e.sh` (all 266 dynamic-server checks) must continue passing unchanged.
+- **Zero regressions:** `go test ./...` and `online-catalog-template/scripts/e2e.sh` (all 266 dynamic-server checks) must continue passing unchanged.
 - **Safe failure:** If rendering any page returns a non-`200` status (other than intentional `404.html`), abort with a non-zero exit code and English error message naming the failing route.
 - **No PII / secrets leaked:** Never export SQLite DB files, `.env` values, admin emails, session hashes, or analytics events into `dist/`.
 

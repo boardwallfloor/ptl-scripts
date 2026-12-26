@@ -1,10 +1,16 @@
-# Generated static export (catalog export-static)
-/catalog-template-static/
-/hungry-tiger-static/
-/aesop-static/
+# Nested independent repositories (each has its own .git/history/remote)
+/online-catalog-template/
+/news-digest/
+/blog-poc/
+/observability/
+/invcli/
 
 # Local secret store artifact (never commit)
 /secrets/
 
-# Dependency installs / symlinks
-node_modules
+# Dependency installs
+node_modules/
+
+# Python cache from scripts
+__pycache__/
+*.pyc

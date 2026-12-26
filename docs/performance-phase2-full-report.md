@@ -1,7 +1,7 @@
 # Phase 2 Performance Report — Full Single-File Context + Raw Data
 
 **Date:** 2026-12-24 (WIB)  
-**Scope:** `catalog-template/` only (per repo convention)  
+**Scope:** `online-catalog-template/catalog-template/` only (per repo convention)  
 **Code commit:** `a5a3b3f` — *perf: phase 2 async activity logs, SQLite WAL pool, native WebP media pipeline, scale and Lighthouse tooling*  
 **Live deployed binary:** `catalog a5a3b3f-phase2-20261224` (VPS `80.43.2.76`)  
 **Live URL:** https://demo-catalog.boardwallfloor.cloud/ (demo, noindex)  
@@ -27,7 +27,7 @@ A detailed criterion-by-criterion “is it good enough?” table is in **§5**.
 
 ## 1. Context — what existed before Phase 2
 
-The project is a single-binary Go catalog system (`catalog-template/`, module `citytop`, binary `catalog`) with a public Indonesian storefront and an authenticated admin back office, SQLite (WAL), strict CSP, Cloudflare CDN proxy, and self-hosted fonts/assets.
+The project is a single-binary Go catalog system (`online-catalog-template/catalog-template/`, module `citytop`, binary `catalog`) with a public Indonesian storefront and an authenticated admin back office, SQLite (WAL), strict CSP, Cloudflare CDN proxy, and self-hosted fonts/assets.
 
 **Deployment topology:**
 
@@ -67,7 +67,7 @@ Plan document: `docs/performance-phase2-plan.md`. Workstreams:
 3. Implemented configurable SQLite pool and ran A/B at 1/2/4/8 connections **after** activity batching, isolating the pool effect.
 4. Implemented media pipeline optimizations (thumb/OG derivation, no-op resize skip, native libwebp loading with pure-Go fallback); ran pure-Go and native microbenchmarks + local fixture tests.
 5. Added/ran scale + large-import validation and Lighthouse scripts.
-6. Ran full test gates: `go test ./...` (pure-Go fallback and native WebP), `go test -race` on touched packages, `./scripts/e2e.sh` full browser suite (371 checks).
+6. Ran full test gates: `go test ./...` (pure-Go fallback and native WebP), `go test -race` on touched packages, `./online-catalog-template/scripts/e2e.sh` full browser suite (371 checks).
 7. Committed to `main` (`a5a3b3f`), deployed via Ansible production playbook (`catalog_rebuild=true`, version `a5a3b3f-phase2-20261224`).
 8. Verified live: startup log `webp=native`, env values, services active; ran live production admin CRUD benchmark, then restored settings/branding and verified DB counts.
 9. Ran final faris→Cloudflare 60 s edge load test + VPS monitor; ran final Lighthouse on the same five templates/presets.
@@ -85,7 +85,7 @@ Plan document: `docs/performance-phase2-plan.md`. Workstreams:
 ## 3. What changed in Phase 2
 
 ### 3.1 Async/batched activity logs + retention
-- New package `catalog-template/internal/activitylog/activitylog.go`:
+- New package `online-catalog-template/catalog-template/internal/activitylog/activitylog.go`:
   - buffered queue (4096 rows), batch up to 100 rows, flush every 500 ms, one SQLite transaction per batch via `Store.InsertActivityBatch`;
   - `Record` never blocks the request; full queue drops row and counts/logs periodically;
   - `Flush()` barrier for tests/diagnostics; `Wait()` + app `Close()` drain/flush gracefully;
@@ -103,15 +103,15 @@ Plan document: `docs/performance-phase2-plan.md`. Workstreams:
   - OG JPEG (`-og.jpg` 1200×630) reuses main image when it already covers 1200×630 (landscape/square uploads), otherwise source;
   - `fitNoUpscale`/`fillExact` skip cloning/resizing when image already fits/exact size; brand logo/hero/icon use the same helpers;
   - `WebPBackend()` exported and startup log includes `webp=native` or `webp=pure-go`.
-- **Native WebP:** production build no longer passes `-tags nodynamic`. `gen2brain/webp` tries to dynamically load `libwebp.so` + `libwebpdemux.so` via purego; falls back to its built-in pure-Go WASM codec if missing. Ansible base role (when `catalog_webp_native: true`, default for demo) installs `libwebp7` + `libwebpdemux2` and creates `/usr/lib/x86_64-linux-gnu/libwebp.so -> libwebp.so.7` and `libwebpdemux.so -> libwebpdemux.so.2`. Static `-tags nodynamic` build remains supported (validated by `scripts/e2e.sh`).
+- **Native WebP:** production build no longer passes `-tags nodynamic`. `gen2brain/webp` tries to dynamically load `libwebp.so` + `libwebpdemux.so` via purego; falls back to its built-in pure-Go WASM codec if missing. Ansible base role (when `catalog_webp_native: true`, default for demo) installs `libwebp7` + `libwebpdemux2` and creates `/usr/lib/x86_64-linux-gnu/libwebp.so -> libwebp.so.7` and `libwebpdemux.so -> libwebpdemux.so.2`. Static `-tags nodynamic` build remains supported (validated by `online-catalog-template/scripts/e2e.sh`).
 - Evaluation notes: tested `github.com/deepteams/webp` and rejected it (slower here than gen2brain in our benchmark); WebP `Method` zero is already fastest (default `DefaultMethod=4` is slower when explicitly passed); quality q50–q85 changed encode time only ~10% so quality 80 was kept.
 
 ### 3.4 Tooling and docs
 - New reusable scripts (executable, registered in `scripts/README.md` + `AGENTS.md`):
-  - `scripts/concurrency-bench.mjs` — temp seeded DB/server, weighted admin read mix at multiple concurrency levels, `activity_logs` delta matching, SQLite pool env option, JSON output.
-  - `scripts/scale-bench.mjs` — bulk scale seeding via Node 22 `node:sqlite`, uncached public/admin/export timings, DB/RSS stats.
-  - `scripts/lighthouse-audit.mjs` — npx-pinned Lighthouse 12.6.1 Chrome audit across paths/presets, raw JSON + summary.
-- Docs updated: `docs/performance-phase2-plan.md`, `docs/load-tests/2026-12-24-phase2/README.md`, `docs/load-tests/2026-12-24-phase2-edge60/README.md`, `docs/lighthouse/README.md`, `docs/README.md`, `catalog-template/deploy/RUNBOOK.md`, `ansible/README.md`, `docs/history/2026-12-24.md`, `docs/LESSONS.md`.
+  - `online-catalog-template/scripts/concurrency-bench.mjs` — temp seeded DB/server, weighted admin read mix at multiple concurrency levels, `activity_logs` delta matching, SQLite pool env option, JSON output.
+  - `online-catalog-template/scripts/scale-bench.mjs` — bulk scale seeding via Node 22 `node:sqlite`, uncached public/admin/export timings, DB/RSS stats.
+  - `online-catalog-template/scripts/lighthouse-audit.mjs` — npx-pinned Lighthouse 12.6.1 Chrome audit across paths/presets, raw JSON + summary.
+- Docs updated: `docs/performance-phase2-plan.md`, `docs/load-tests/2026-12-24-phase2/README.md`, `docs/load-tests/2026-12-24-phase2-edge60/README.md`, `docs/lighthouse/README.md`, `docs/README.md`, `online-catalog-template/catalog-template/deploy/RUNBOOK.md`, `online-catalog-template/ansible/README.md`, `docs/history/2026-12-24.md`, `docs/LESSONS.md`.
 
 ### 3.5 Deploy and cleanup
 - `ansible-playbook playbooks/site.yml -e catalog_rebuild=true -e catalog_version=a5a3b3f-phase2-20261224` → **PASS** `demo_vps ok=42 changed=8 failed=0`, post-deploy security verification OK; `catalog`, `caddy`, `litestream` active.
@@ -124,7 +124,7 @@ Plan document: `docs/performance-phase2-plan.md`. Workstreams:
 
 ### 4.1 Admin concurrency / activity logs / SQLite pool A/B (local loopback)
 
-Command shape: `node scripts/concurrency-bench.mjs --binary <temp binary> [--db-max-open-conns N] --stages 5,10,25 --duration 5 --warmup 2 --out ...`; weighted admin GET mix `/admin/`=40, `/admin/produk`=30, `/admin/pengaturan`=20, `/admin/analitik`=10; seeded demo temp DB; all `200`, 0 errors, 0 server warnings; activity row delta exactly equaled admin requests in every run.
+Command shape: `node online-catalog-template/scripts/concurrency-bench.mjs --binary <temp binary> [--db-max-open-conns N] --stages 5,10,25 --duration 5 --warmup 2 --out ...`; weighted admin GET mix `/admin/`=40, `/admin/produk`=30, `/admin/pengaturan`=20, `/admin/analitik`=10; seeded demo temp DB; all `200`, 0 errors, 0 server warnings; activity row delta exactly equaled admin requests in every run.
 
 | Run | c=5 rps / p50 | c=10 rps / p50 | c=25 rps / p50 |
 | :--- | ---: | ---: | ---: |
@@ -155,7 +155,7 @@ Local microbenchmarks (`go test ./internal/media -bench ... -benchmem -benchtime
 | OG JPEG encode 1200×630 q82 | 31.2 ms | 29.7 ms | **29.1 ms** |
 | PNG 1600×1200 allocations | 86.5 MB / 770k | 79.0 MB / 770k | **46.2 MB / 770k** |
 
-Live production admin bench (`scripts/admin-bench.mjs --external-base-url https://demo-catalog.boardwallfloor.cloud --cleanup --qr-slug tumbler-kopi-380-ml`; 59 scenarios, 402 requests, 0 errors; live binary `a5a3b3f-phase2-20261224`):
+Live production admin bench (`online-catalog-template/scripts/admin-bench.mjs --external-base-url https://demo-catalog.boardwallfloor.cloud --cleanup --qr-slug tumbler-kopi-380-ml`; 59 scenarios, 402 requests, 0 errors; live binary `a5a3b3f-phase2-20261224`):
 
 | Scenario | Phase 0 live p50 | Phase 1 live p50 | Phase 2 live p50 |
 | :--- | ---: | ---: | ---: |
@@ -172,7 +172,7 @@ Conclusion on media: local CPU processing improved ~2.06× (fixture pair 187.4 m
 
 ### 4.3 Scale validation
 
-`scripts/scale-bench.mjs --sizes 500,1000,5000 --iterations 5`; each run seeds a fresh temp demo DB, inserts synthetic published products with 2 variants and 2 image rows each, logs in as admin, then measures cookie-bypassed uncached renders and admin pages/exports. All three runs PASS, 0 errors/warnings.
+`online-catalog-template/scripts/scale-bench.mjs --sizes 500,1000,5000 --iterations 5`; each run seeds a fresh temp demo DB, inserts synthetic published products with 2 variants and 2 image rows each, logs in as admin, then measures cookie-bypassed uncached renders and admin pages/exports. All three runs PASS, 0 errors/warnings.
 
 | Added / total products | Insert ms | DB MiB | Peak RSS MiB | Home p50 | `/produk` p50 | Category p50 | PDP p50 | Admin dashboard / products / search / analytics p50 | CSV / XLSX export p50 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
@@ -229,7 +229,7 @@ Notes: TBT 0 ms in all runs; SEO 58–69 is due to intentional `X-Robots-Tag: no
 
 - `go test ./...` — **PASS** all packages (default pure-Go fallback; also tested with native libwebp via `LD_LIBRARY_PATH`).
 - `go test -race ./internal/activitylog ./internal/store ./internal/admin ./internal/app ./internal/media` — **PASS**.
-- `./scripts/e2e.sh` — **371 passed, 0 failed** (`==> E2E STATUS: PASS`; static `-tags nodynamic` pure-Go fallback build; one expected server WARN about derived variant stock in a negative test).
+- `./online-catalog-template/scripts/e2e.sh` — **371 passed, 0 failed** (`==> E2E STATUS: PASS`; static `-tags nodynamic` pure-Go fallback build; one expected server WARN about derived variant stock in a negative test).
 - Ansible deploy — **PASS** `demo_vps ok=42 changed=8 failed=0`, post-deploy security verification OK, all three services active, version `a5a3b3f-phase2-20261224`, `webp=native`.
 - Live production admin CRUD benchmark — **PASS** 59 scenarios / 402 requests / 0 errors; cleanup restored **19 products / 4 categories / 77 images / 71 settings**; settings diff only logo/hero hash URL after restored upload (HTTP 200).
 - Cloudflare cache/purge — verified purge on category create/delete + `HIT` / `age: 12` after 12 s under 60 s TTL.
@@ -269,27 +269,27 @@ Notes: TBT 0 ms in all runs; SEO 58–69 is due to intentional `X-Robots-Tag: no
 
 ```bash
 # from repo root (catalog-template scope)
-cd catalog-template && go test ./... && go test -race ./internal/activitylog ./internal/store ./internal/admin ./internal/app ./internal/media
-cd .. && ./scripts/e2e.sh
+cd online-catalog-template/catalog-template && go test ./... && go test -race ./internal/activitylog ./internal/store ./internal/admin ./internal/app ./internal/media
+cd .. && ./online-catalog-template/scripts/e2e.sh
 
 # local concurrency A/B (temp DB)
-node scripts/concurrency-bench.mjs --binary /path/to/catalog --stages 5,10,25 --duration 5 --warmup 2
-node scripts/concurrency-bench.mjs --binary /path/to/catalog --db-max-open-conns 4 --stages 5,10,25 --duration 5 --warmup 2
+node online-catalog-template/scripts/concurrency-bench.mjs --binary /path/to/catalog --stages 5,10,25 --duration 5 --warmup 2
+node online-catalog-template/scripts/concurrency-bench.mjs --binary /path/to/catalog --db-max-open-conns 4 --stages 5,10,25 --duration 5 --warmup 2
 
 # media microbenchmarks (pure Go; native via LD_LIBRARY_PATH with libwebp.so + libwebpdemux.so symlinks)
-cd catalog-template && go test ./internal/media -run '^$' -bench 'Benchmark(SaveProductImage|SaveBrandUploads|FixtureSave|MediaStages)$' -benchmem -benchtime=5x
+cd online-catalog-template/catalog-template && go test ./internal/media -run '^$' -bench 'Benchmark(SaveProductImage|SaveBrandUploads|FixtureSave|MediaStages)$' -benchmem -benchtime=5x
 
 # scale validation
-node scripts/scale-bench.mjs --sizes 500,1000,5000 --out /tmp/scale.json
+node online-catalog-template/scripts/scale-bench.mjs --sizes 500,1000,5000 --out /tmp/scale.json
 
 # Lighthouse baseline/final (needs Chrome + npx)
-node scripts/lighthouse-audit.mjs --base-url https://demo-catalog.boardwallfloor.cloud --out-dir /tmp/lighthouse --paths "/,/produk,/p/botol-ester,/c/alat-dapur,/admin/masuk" --presets mobile,desktop
+node online-catalog-template/scripts/lighthouse-audit.mjs --base-url https://demo-catalog.boardwallfloor.cloud --out-dir /tmp/lighthouse --paths "/,/produk,/p/botol-ester,/c/alat-dapur,/admin/masuk" --presets mobile,desktop
 
 # deploy
-cd ansible && ansible-playbook playbooks/site.yml -e catalog_rebuild=true -e catalog_version=<version>
+cd online-catalog-template/ansible && ansible-playbook playbooks/site.yml -e catalog_rebuild=true -e catalog_version=<version>
 ```
 
-Live admin benchmark uses credentials from `~/.config/catalog/secrets/DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` via env and `--external-base-url ... --cleanup --qr-slug ...`; back up settings/brand assets first and restore with `scripts/admin-settings-restore.mjs` afterward.
+Live admin benchmark uses credentials from `~/.config/catalog/secrets/DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` via env and `--external-base-url ... --cleanup --qr-slug ...`; back up settings/brand assets first and restore with `online-catalog-template/scripts/admin-settings-restore.mjs` afterward.
 
 ---
 

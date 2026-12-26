@@ -9,8 +9,8 @@ The look & feel adapts the layout and visual language of Cat.com's product pages
 ## Quick start (local)
 
 ```bash
-# 0) The Go project lives in catalog-template/
-cd catalog-template
+# 0) The Go project lives in online-catalog-template/catalog-template/
+cd online-catalog-template/catalog-template
 
 # 1) Build the binary (Go >= 1.26; static build, no cgo)
 CGO_ENABLED=0 go build -tags nodynamic -trimpath -o bin/catalog ./cmd/catalog
@@ -25,7 +25,7 @@ CGO_ENABLED=0 go build -tags nodynamic -trimpath -o bin/catalog ./cmd/catalog
 APP_BASE_URL=http://localhost:8080 APP_ADDR=127.0.0.1:8080 ./bin/catalog serve
 ```
 
-Open **http://localhost:8080** for the storefront and **http://localhost:8080/admin** for the admin panel (redirects to the Indonesian login route `/admin/masuk`; logout posts to `/admin/keluar`). Data lives in `data/catalog.db` and `data/media/` under `catalog-template/` by default.
+Open **http://localhost:8080** for the storefront and **http://localhost:8080/admin** for the admin panel (redirects to the Indonesian login route `/admin/masuk`; logout posts to `/admin/keluar`). Data lives in `data/catalog.db` and `data/media/` under `online-catalog-template/catalog-template/` by default.
 
 > Without seeding, the storefront starts with an empty catalog ("Katalog sedang disiapkan") and `/admin` lets you create categories and products from scratch. Set `ADMIN_EMAIL` + `ADMIN_PASSWORD` on first boot to bootstrap the first admin automatically.
 
@@ -137,7 +137,7 @@ catalog version
 ### Static export (Cloudflare Pages)
 
 ```bash
-# from catalog-template/ — build a demo deployment (noindex + client-side search/filter, no server required)
+# from online-catalog-template/catalog-template/ — build a demo deployment (noindex + client-side search/filter, no server required)
 catalog export-static -out ../catalog-template-static -base-url https://katalog-demo.pages.dev -noindex
 npx wrangler pages dev ../catalog-template-static
 npx wrangler pages deploy ../catalog-template-static --project-name katalog-demo
@@ -153,32 +153,36 @@ go test ./...
 
 # End-to-end browser suite (266 checks): builds the binary, seeds a fresh DB, starts a server on :8091,
 # drives Chrome via playwright-core through the storefront, redirects/beacons and the whole admin panel.
-cd catalog-template/e2e && npm install
+cd online-catalog-template/catalog-template/e2e && npm install
 ../../scripts/e2e.sh
 ```
 
 Latest local results:
 
 - `go test ./...` — all packages pass (`internal/app`, `domain`, `media`, `secure`, `store`, `track`).
-- `scripts/e2e.sh` — **266 passed, 0 failed** (public pages/SEO, HTMX filtering/sorting/pagination/reset, mobile drawer/swipe/sticky bar, variant/price/stock/WA-link logic, `/go/*` redirects + WA message templates, beacon dedupe/bots, login/CSRF/rate limit, category & product CRUD, image upload/WebP/OG/delete/orphan handling, inline toggles, slug 301, duplicate/delete with shared files, CSV + XLSX export/import round-trip, settings validation, analytics + CSV, QR PNG/SVG, logout, CSP-clean page pass).
+- `online-catalog-template/scripts/e2e.sh` — **266 passed, 0 failed** (public pages/SEO, HTMX filtering/sorting/pagination/reset, mobile drawer/swipe/sticky bar, variant/price/stock/WA-link logic, `/go/*` redirects + WA message templates, beacon dedupe/bots, login/CSRF/rate limit, category & product CRUD, image upload/WebP/OG/delete/orphan handling, inline toggles, slug 301, duplicate/delete with shared files, CSV + XLSX export/import round-trip, settings validation, analytics + CSV, QR PNG/SVG, logout, CSP-clean page pass).
 - Steady-state memory: **≈ 25–40 MB RSS** for the Go process after 300 page views + 60 beacons (measured on this build), well inside the 512 MB VPS budget.
 - Static release build: `CGO_ENABLED=0 go build -tags nodynamic -trimpath -ldflags "-s -w"` → single ~20 MB static binary.
 
 ## Production deployment
 
-Everything for the 1 vCPU / 512 MB VPS baseline lives in [`catalog-template/deploy/`](../catalog-template/deploy/):
+Everything for the 1 vCPU / 512 MB VPS baseline lives in [`online-catalog-template/catalog-template/deploy/`](../online-catalog-template/catalog-template/deploy/):
 
-- [`deploy/RUNBOOK.md`](../catalog-template/deploy/RUNBOOK.md) — provision VPS, build & deploy, Cloudflare settings/cache rules/rate limits, admin bootstrap, backups (Litestream → R2, rclone media sync), restore drill, maintenance timers, troubleshooting, go-live checklist.
+- [`deploy/RUNBOOK.md`](../online-catalog-template/catalog-template/deploy/RUNBOOK.md) — provision VPS, build & deploy, Cloudflare settings/cache rules/rate limits, admin bootstrap, backups (Litestream → R2, rclone media sync), restore drill, maintenance timers, troubleshooting, go-live checklist.
 - [`client-vps-deployment.md`](client-vps-deployment.md) — how the catalog is deployed to the citytop/client VPS via Ansible, how the demo becomes the client domain, and how to separate future clients into per-client profiles.
 - [`client-domain-cutover-book.md`](client-domain-cutover-book.md) — **step-by-step domain cutover book** to follow whenever the user asks to switch a client's domain: preflight, Cloudflare zone/NS/Rumahweb API exact-UA, Origin CA cert/cache rules/purge token, one-pass Ansible deploy, verification/smoke, cleanup, and troubleshooting.
-- [`deploy/Caddyfile`](../catalog-template/deploy/Caddyfile), [`deploy/catalog.service`](../catalog-template/deploy/catalog.service), [`deploy/catalog.env.example`](../catalog-template/deploy/catalog.env.example), [`deploy/litestream.yml`](../catalog-template/deploy/litestream.yml), systemd units/timers and helper scripts.
+- [`umami-central-analytics-plan.md`](umami-central-analytics-plan.md) — feasibility assessment + implementation plan for central self-hosted Umami on personal VPS `faris` tracking `citytopofficial.com` through a same-origin `/umami/*` Caddy proxy (strict CSP unchanged).
+- [`news-digest-faris-feasibility.md`](news-digest-faris-feasibility.md) — feasibility assessment (no implementation) for a twice-daily 07:00/17:00 WIB English news digest on `faris`: deterministic trusted **RSS feed allowlist + direct finance APIs** → Pi synthesis-only in Docker (no generic webfetch) → systemd timers, ntfy click-through, and mobile reading via static page + Atom feed or optional Miniflux + third-party apps; includes verified server baseline, finance/API caveats, security/cost notes, and open decisions. Companion review: [`news-digest-prd-review.md`](news-digest-prd-review.md) — review of `docs/news_digest_prd.md` updated with decisions: **07:00 + 17:00 WIB**, no trafilatura, min-5 target, conservative pre-deadline run, **OpenCode CLI one-shot (`--standalone`, no idle service)** replacing Pi, Exa optional trial (card-verification caveat + corrected pricing), finance labeling/schema/fail-closed fixes, and unchanged ntfy + HTTPS reader core flow.
+- **News digest service (implemented & deployed 2026-12-27, Go):** [`news-digest/README.md`](../news-digest/README.md) + [`news-digest/deploy/README.md`](../news-digest/deploy/README.md) — Go service at `/opt/news-digest` on `faris`, static reader/Atom at https://digest.boardwallfloor.cloud, ntfy `news-digest` topic, systemd generation 06:45/16:45 WIB + notify 07:00/17:00 WIB. The PRD draft (`docs/news_digest_prd.md`) remains the historical draft; the implemented design is documented in the review + README.
+- [`blog-static-site-poc-plan.md`](blog-static-site-poc-plan.md) — plan + working POC for a **writer-first WYSIWYG static blog** service (v0.2.0): single TipTap canvas (text, photo-only auto layout, mixed; no Markdown/blocks/tags/frontmatter), optional title, **Save = draft only**, explicit **Go Live** publishes + auto-builds/deploys an atomic VPS release (Caddy `current` symlink, systemd/Caddy examples in `blog-poc/deploy/`); Express 5 + SQLite, Sharp/WebP, Astro 6; English-only seed with 2 live main articles + 1 draft; deployment target VPS (no Cloudflare/CI). Code/runbook: [`blog-poc/README.md`](../blog-poc/README.md); verify with `cd blog-poc && npm test` (typecheck + 8 API tests + 75-check browser E2E).
+- [`deploy/Caddyfile`](../online-catalog-template/catalog-template/deploy/Caddyfile), [`deploy/catalog.service`](../online-catalog-template/catalog-template/deploy/catalog.service), [`deploy/catalog.env.example`](../online-catalog-template/catalog-template/deploy/catalog.env.example), [`deploy/litestream.yml`](../online-catalog-template/catalog-template/deploy/litestream.yml), systemd units/timers and helper scripts.
 
 Key production properties: strict CSP (no inline scripts/styles, self-hosted fonts, zero third-party requests), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, HSTS via Caddy, immutable caching for hashed assets/media, `no-store` on admin/redirect/partial responses, `Vary: HX-Request, HX-History-Restore-Request`, systemd `MemoryMax=220M` + `GOMEMLIMIT=160MiB` + 1 GB swap.
 
 ## Project structure
 
 ```
-catalog-template/           The Go project (module citytop)
+online-catalog-template/catalog-template/    The Go project (module citytop)
   cmd/catalog/              Go service entrypoint (serve, admin, seed-demo, cleanup, prune, export-static)
   embed.go                  //go:embed templates statics migrations
   migrations/               SQLite schema (0001_init.sql)
@@ -200,9 +204,10 @@ catalog-template/           The Go project (module citytop)
   statics/                  site.css, admin.css, site.js, admin.js, vendored htmx, fonts, favicon, defaults
   e2e/                      Playwright end-to-end suite (prod-test.mjs, fixtures)
   deploy/                   Caddyfile, systemd units/timers, Litestream config, Runbook
-catalog-template-static/    Generated static site (catalog export-static), ignored by git
-scripts/                    Shell helpers (e2e.sh, credentials.sh, catalog-maintenance.sh, catalog-media-backup.sh)
-docs/                       Project documentation
+online-catalog-template/catalog-template-static/  Generated static site (catalog export-static), ignored by git
+online-catalog-template/scripts/            Catalog helper scripts (e2e.sh, catalog-maintenance.sh, catalog-media-backup.sh, benches)
+online-catalog-template/ansible/            Catalog VPS Ansible deploy (base + catalog roles)
+docs/                       Shared workspace documentation
   README.md                 This file
   PLAN.md                   Reference analysis, design tokens, full implementation plan
   online_catalog_prd.md     Product requirements
@@ -214,12 +219,12 @@ docs/                       Project documentation
 
 Two independent services were built from this baseline with the same full backend, admin dashboard, analytics, import/export, QR and static export:
 
-- [`hungry-tiger/`](../hungry-tiger/) — **Tandoor Tiger**, warm rust/gold sauce concept (module `hungrytiger`).
-- [`aesop/`](../aesop/) — **Aurēlia**, cream/editorial formulations concept (module `aesop`).
+- [`online-catalog-template/hungry-tiger/`](../online-catalog-template/hungry-tiger/) — **Tandoor Tiger**, warm rust/gold sauce concept (module `hungrytiger`).
+- [`online-catalog-template/aesop/`](../online-catalog-template/aesop/) — **Aurēlia**, cream/editorial formulations concept (module `aesop`).
 
-Both include the admin-managed logo/icon/colour branding system described above, tailored demo datasets (4 categories × 20 products), themed public templates/fonts and contract tests. Static exports are generated in `hungry-tiger-static/` and `aesop-static/` (git-ignored, like `catalog-template-static/`). See [`two_service_implementation_plan.md`](two_service_implementation_plan.md) for the plan, architecture and verification log.
+Both include the admin-managed logo/icon/colour branding system described above, tailored demo datasets (4 categories × 20 products), themed public templates/fonts and contract tests. Static exports are generated in `online-catalog-template/hungry-tiger-static/` and `online-catalog-template/aesop-static/` (git-ignored, like `online-catalog-template/catalog-template-static/`). See [`two_service_implementation_plan.md`](two_service_implementation_plan.md) for the plan, architecture and verification log.
 
-**Live Cloudflare Pages demos:** https://demo-template-hungry-tiger.pages.dev/ and https://demo-template-aesop.pages.dev/ (see [`cloudflare-pages/README.md`](../cloudflare-pages/README.md)). Workers configs are prepared but not deployed (Wrangler not authenticated); see `cloudflare-workers/`.
+**Live Cloudflare Pages demos:** https://demo-template-hungry-tiger.pages.dev/ and https://demo-template-aesop.pages.dev/ (see [`online-catalog-template/cloudflare-pages/README.md`](../online-catalog-template/cloudflare-pages/README.md)). Workers configs are prepared but not deployed (Wrangler not authenticated); see `online-catalog-template/cloudflare-workers/`.
 
 ## Language convention
 

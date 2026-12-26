@@ -16,7 +16,7 @@ Reference for how the catalog is deployed to a client VPS, how the current demo 
 | `www` | `https://www.citytopofficial.com` → 301 redirect to apex |
 | Cloudflare zone | `citytopofficial.com` id `fd2d3cb79c94d97549795612414fd67a` (active 2026-12-26), cache rules + zone-scoped purge token |
 | Live binary | `catalog 1650b54-phase3-20261224` (commit `1650b54`), `webp=native`, SQLite migrations `0001`–`0004` |
-| Ansible profile | `ansible/inventory/hosts.yml` (`demo_vps`) + `ansible/inventory/group_vars/all.yml` |
+| Ansible profile | `online-catalog-template/ansible/inventory/hosts.yml` (`demo_vps`) + `online-catalog-template/ansible/inventory/group_vars/all.yml` |
 | Data | live client content (21 products / 5 categories / 85 images / 71 settings as of 2026-12-26) |
 | Backups | B2 bucket `citytop-test-bucket`, prefixes `catalog-db/demo` + `catalog-media/demo` |
 
@@ -27,18 +27,18 @@ or the live URL. `vps.citytopofficial.id` still needs its own DNS record if it s
 
 1. **Build + deploy from the controller** (`main` checkout at `/home/boardwallfloor/project/ptl`):
    ```bash
-   cd ansible
+   cd online-catalog-template/ansible
    ansible-playbook playbooks/site.yml \
      -e catalog_rebuild=true \
      -e catalog_version=<short-sha>-<tag>-<date>
    ```
-   `playbooks/site.yml` builds `catalog-template/dist/catalog` on the controller (native libwebp via
+   `playbooks/site.yml` builds `online-catalog-template/catalog-template/dist/catalog` on the controller (native libwebp via
    purego, pure-Go fallback), uploads it to `/usr/local/bin/catalog`, renders templates, restarts only
-   changed services, and runs `scripts/security-check.sh` as post-deploy verification.
+   changed services, and runs `online-catalog-template/scripts/security-check.sh` as post-deploy verification.
 
 2. **Tenant configuration** lives in Ansible, not in the VPS:
-   - `ansible/inventory/hosts.yml`: host/group and SSH address (`80.43.2.76`).
-   - `ansible/inventory/group_vars/all.yml`:
+   - `online-catalog-template/ansible/inventory/hosts.yml`: host/group and SSH address (`80.43.2.76`).
+   - `online-catalog-template/ansible/inventory/group_vars/all.yml`:
      - domain: `catalog_hostname`, `catalog_base_url`, `catalog_alias_hostnames`, `catalog_redirects`,
        `catalog_demo_noindex`
      - Cloudflare: `cloudflare_proxied`, `cloudflare_zone_id`, `cloudflare_trusted_proxies`,
@@ -59,7 +59,7 @@ or the live URL. `vps.citytopofficial.id` still needs its own DNS record if it s
    - `/var/lib/catalog/catalog.db` + `/var/lib/catalog/media/`
    - Caddy (`caddy.service`) on 443 using the Cloudflare Origin CA cert under `/etc/caddy/certs/`,
      Cloudflare trusted proxies and security headers; site/redirect blocks from
-     `ansible/roles/catalog/templates/Caddyfile.j2`
+     `online-catalog-template/ansible/roles/catalog/templates/Caddyfile.j2`
    - hardening from `roles/base`: UFW 22/80/443, fail2ban sshd, key-only SSH, swap, timezone, journald
    - Litestream service + rclone media backup timer + maintenance timer; B2 configs generated from secrets
    - fresh-install demo seed only when the DB does not exist (existing DB/data is never overwritten)
@@ -75,10 +75,10 @@ or the live URL. `vps.citytopofficial.id` still needs its own DNS record if it s
      in group vars; the token is tied to its zone and cannot purge a different zone
 
 6. **Verification tools** (run against the deployed URL; see `scripts/README.md`):
-   - automatic `scripts/security-check.sh` in the playbook post-tasks
-   - `scripts/live-phase3-smoke.mjs` (lazy primary OG + auto-batch import + cleanup)
-   - `scripts/admin-bench.mjs --external-base-url URL --cleanup --qr-slug ...`
-   - `scripts/admin-settings-restore.mjs` after destructive admin benchmarks
+   - automatic `online-catalog-template/scripts/security-check.sh` in the playbook post-tasks
+   - `online-catalog-template/scripts/live-phase3-smoke.mjs` (lazy primary OG + auto-batch import + cleanup)
+   - `online-catalog-template/scripts/admin-bench.mjs --external-base-url URL --cleanup --qr-slug ...`
+   - `online-catalog-template/scripts/admin-settings-restore.mjs` after destructive admin benchmarks
 
 ## 3. Demo → client handoff on the same VPS
 
@@ -124,7 +124,7 @@ current roles do not template.)
 Proposed reusable structure (to adopt when adding clients; no change to the live VPS required):
 
 ```text
-ansible/
+online-catalog-template/ansible/
   clients/
     citytop/
       inventory.yml        # host name, ansible_host = client VPS IP, ssh user/key

@@ -56,7 +56,7 @@ require_tools() {
 valid_key() {
   [ -n "${1:-}" ] || die "key name required"
   case "$1" in
-    *[!A-Za-z0-9_-]*|.*) die "invalid key name: $1 (use letters, digits, underscore, dash)" ;;
+    .*|*[!A-Za-z0-9._-]*) die "invalid key name: $1 (use letters, digits, underscore, dash, dot; no leading dot or slash)" ;;
   esac
 }
 

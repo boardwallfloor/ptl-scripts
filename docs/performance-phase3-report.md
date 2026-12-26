@@ -15,9 +15,9 @@ Plan: [`performance-phase3-plan.md`](performance-phase3-plan.md) · Raw + runboo
 
 | Area | Change | Where |
 | :--- | :--- | :--- |
-| Media pipeline | Upload/import writes only `-1200.webp` + `-400.webp`; primary `-og.jpg` (1200×630 JPEG) generated on demand by `EnsureOG`, serialized and atomic; non-primary never generated | `catalog-template/internal/media/media.go`, `remote.go` |
-| Serving | Missing `-og.jpg` is generated at request time only when the base path is the product's effective primary image; otherwise 404 | `catalog-template/internal/app/app.go`, `store/products.go` |
-| Export | Generates OG for each product's primary image; copies `-og.jpg` only for primary; non-primary OG absent | `catalog-template/internal/exporter/exporter.go` |
+| Media pipeline | Upload/import writes only `-1200.webp` + `-400.webp`; primary `-og.jpg` (1200×630 JPEG) generated on demand by `EnsureOG`, serialized and atomic; non-primary never generated | `online-catalog-template/catalog-template/internal/media/media.go`, `remote.go` |
+| Serving | Missing `-og.jpg` is generated at request time only when the base path is the product's effective primary image; otherwise 404 | `online-catalog-template/catalog-template/internal/app/app.go`, `store/products.go` |
+| Export | Generates OG for each product's primary image; copies `-og.jpg` only for primary; non-primary OG absent | `online-catalog-template/catalog-template/internal/exporter/exporter.go` |
 | Import batching | Single CSV/XLSX auto-planned into contiguous batches ≤300 remote photos and ≤500 rows; local `/media/...` refs not counted; old manual >300 rejection removed | `internal/admin/import_batches.go`, `io.go`, `import_photos.go`, `import_jobs.go` |
 | Progress UI/DB | `batch_total`/`batch_current` persisted (migration `0004_import_batches.sql`); preview shows automatic batch count/remote photos; job (1 s polling) + Riwayat (2 s polling) show `Batch X / Y`, rows, current row, counters; finished page notes batch count | `internal/store/transfers.go`, migrations, `templates/admin/import*.html` |
 | Reliability | SQLite DSN `_txlock=immediate` avoids `SQLITE_BUSY_SNAPSHOT` (517) under pooled concurrent writers; remote import photo fetch retries transient failures once (250 ms), never validation/http-format rejections | `internal/store/store.go`, `internal/media/remote.go` |
@@ -42,7 +42,7 @@ The main causal gain is removing the eager OG JPEG crop+encode from every upload
 `image.upload` p50 dropped ~190 ms end-to-end; primary OG now costs one lazy generation only when
 requested (or at export).
 
-### Live lazy OG + auto-batch smoke (`scripts/live-phase3-smoke.mjs`)
+### Live lazy OG + auto-batch smoke (`online-catalog-template/scripts/live-phase3-smoke.mjs`)
 
 - Preview showed automatic batch notice/count and no manual-split text; single Apply created job 66;
   live polling observed `Batch 1/1`; 2 rows created, 0 errors, apply-to-done 1.74 s.
@@ -65,7 +65,7 @@ URLs changed (both HTTP 200), hero video 200, home/`/produk`/PDP 200.
 ## 4. Correctness / regression validation
 
 - `go test ./...` PASS; `go test -race` on media/store/admin/app/exporter PASS.
-- `./scripts/e2e.sh` **371 passed / 0 failed**.
+- `./online-catalog-template/scripts/e2e.sh` **371 passed / 0 failed**.
 - New tests cover: lazy primary OG only (HTTP + export), non-primary OG 404, 1,400-photo batch plan
   (300/300/300/300/200), text-row batches (500/500/400), local refs not counted, batch persistence,
   effective-primary lookup, `_txlock=immediate` regression, remote retry/no-retry.

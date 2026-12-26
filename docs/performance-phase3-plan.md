@@ -1,7 +1,7 @@
 # Phase 3 plan — primary-only lazy OG + auto-batched import with progress
 
 Date: 2026-12-24 (WIB)  
-Scope: `catalog-template/` only (per repo convention).  
+Scope: `online-catalog-template/catalog-template/` only (per repo convention).  
 Baseline: Phase 2 live `catalog a5a3b3f-phase2-20261224` (main `27ed657`, code `a5a3b3f`).
 
 ## 1. Objectives
@@ -69,12 +69,12 @@ Baseline: Phase 2 live `catalog a5a3b3f-phase2-20261224` (main `27ed657`, code `
 
 ## 4. Code touchpoints
 
-- `catalog-template/internal/media/media.go`: `SaveDerivatives` (remove OG), `EnsureOG`, `ogMu`, `HasImage` in `remote.go`; docs/comments.
-- `catalog-template/internal/app/app.go`: `serveMedia` lazy OG generation gated by primary check.
-- `catalog-template/internal/store/products.go` or new store method: `IsPrimaryImageBasePath`; query matches `PrimaryImage()` effective primary.
-- `catalog-template/internal/exporter/exporter.go`: ensure/copy primary OG only; tests updated.
-- `catalog-template/internal/admin/import_photos.go` + new `import_batches.go`; `io.go` preview/apply; `import_jobs.go` run loop/progress/VM; templates `import.html`, `import_preview.html`, `import_job.html`, `import_history.html`.
-- `catalog-template/internal/store/transfers.go`, `migrations/0004_import_batches.sql`, tests.
+- `online-catalog-template/catalog-template/internal/media/media.go`: `SaveDerivatives` (remove OG), `EnsureOG`, `ogMu`, `HasImage` in `remote.go`; docs/comments.
+- `online-catalog-template/catalog-template/internal/app/app.go`: `serveMedia` lazy OG generation gated by primary check.
+- `online-catalog-template/catalog-template/internal/store/products.go` or new store method: `IsPrimaryImageBasePath`; query matches `PrimaryImage()` effective primary.
+- `online-catalog-template/catalog-template/internal/exporter/exporter.go`: ensure/copy primary OG only; tests updated.
+- `online-catalog-template/catalog-template/internal/admin/import_photos.go` + new `import_batches.go`; `io.go` preview/apply; `import_jobs.go` run loop/progress/VM; templates `import.html`, `import_preview.html`, `import_job.html`, `import_history.html`.
+- `online-catalog-template/catalog-template/internal/store/transfers.go`, `migrations/0004_import_batches.sql`, tests.
 - Docs: plan/history/LESSONS; runbook/image notes maybe.
 - Any copy update: Indonesian UI text per convention.
 
@@ -82,7 +82,7 @@ Baseline: Phase 2 live `catalog a5a3b3f-phase2-20261224` (main `27ed657`, code `
 
 1. **Unit/integration:** `go test ./...` (pure-Go fallback + native libwebp), `go test -race` on media/store/admin/app/exporter, new tests above.
 2. **Media microbench:** run `BenchmarkSaveProductImage`/`FixtureSave` before (Phase 2 native values) and after no-OG; verify `EnsureOG` benchmark/time separately; confirm primary OG 1200×630 JPEG and non-primary absent/404.
-3. **E2E:** `./scripts/e2e.sh` (expected 371+ checks; update/add checks for OG lazy if useful).
+3. **E2E:** `./online-catalog-template/scripts/e2e.sh` (expected 371+ checks; update/add checks for OG lazy if useful).
 4. **Local 1,400-row live-import benchmark:** build current binary (native libwebp); start temp server with seeded DB; generate CSV of 1,400 product rows (e.g. update existing or create new) each with one remote image URL pointing to the public demo image URL; upload/preview via real admin endpoints, assert preview shows auto-batch count and apply is accepted (no split error); apply; poll job detail page/API; verify 5 batches (batch_current reaches 5, batch_total 5), all row results, progress text includes `Batch X / 5`; measure total wall time and batch durations; confirm generated image files have no `-og.jpg`; request a primary `-og.jpg` URL → 200 JPEG 1200×630 generated; request an extra image’s OG → 404. Save raw results under `docs/load-tests/2026-12-24-phase3/` (or temp + report).
 5. **Commit + merge `main` + deploy via Ansible** (`catalog_rebuild=true`, new version `catalog <hash>-phase3-20261224`, startup log `webp=native`).
 6. **Live verification:** services active/env unchanged; live production admin bench (59 scenarios/402 requests, cleanup/restore as Phase 2) compare `image.upload` and `settings.save_with_uploads` vs Phase 2 (982 ms / 701 ms); small live lazy-OG test via temporary new product with a new remote image (or temporary import) and OG URL checks; cleanup/restore DB counts; optional purge smoke.
@@ -99,8 +99,8 @@ Baseline: Phase 2 live `catalog a5a3b3f-phase2-20261224` (main `27ed657`, code `
 
 Implemented and deployed as `catalog 1650b54-phase3-20261224` (commit `1650b54`; Ansible `ok=42 changed=4 failed=0`, security verification OK; startup `webp=native version=1650b54-phase3-20261224`, migration `0004_import_batches.sql` applied).
 
-- Primary-only lazy OG: `SaveDerivatives` writes `-1200.webp`/`-400.webp` only; `EnsureOG` generates the 1200×630 JPEG lazily on first primary request (`serveMedia` gated by `IsPrimaryImageBasePath`) or at export; non-primary OG is 404 and not generated; exporter copies primary OG only; `HasImage` requires main+thumb only. Verified live via `scripts/live-phase3-smoke.mjs`: primary OG 200 `image/jpeg` (~472–539 ms first request via edge), cached second 200, non-primary OG 404 on repeated requests.
+- Primary-only lazy OG: `SaveDerivatives` writes `-1200.webp`/`-400.webp` only; `EnsureOG` generates the 1200×630 JPEG lazily on first primary request (`serveMedia` gated by `IsPrimaryImageBasePath`) or at export; non-primary OG is 404 and not generated; exporter copies primary OG only; `HasImage` requires main+thumb only. Verified live via `online-catalog-template/scripts/live-phase3-smoke.mjs`: primary OG 200 `image/jpeg` (~472–539 ms first request via edge), cached second 200, non-primary OG 404 on repeated requests.
 - Auto-batching + progress: `planImportBatches` splits one file into sequential batches of ≤300 remote photos and ≤500 rows; `CreateImportJobWithBatches`/`UpdateImportBatchProgress` persist `batch_total`/`batch_current`; preview shows automatic batch count/remote photo total; job and history pages show `Batch X / Y` with existing 1 s/2 s polling. 1,400 rows with one new remote photo each planned 5 batches (300/300/300/300/200) and completed 1400/1400 rows with 0 errors, observed `Batch X/5` live, 0 eager OG files; single apply without manual split.
 - Additional reliability fixes discovered during the 1,400-row test: SQLite DSN `_txlock=immediate` (prevents `SQLITE_BUSY_SNAPSHOT` 517 during concurrent writes; regression test `txlock_test.go`) and one transient remote-photo retry in `SaveProductImageFromURL` (250 ms; no retry on unsupported/oversize/dimension/invalid URL).
-- Validation: `go test ./...` PASS, race tests PASS, `./scripts/e2e.sh` 371 passed / 0 failed; live `admin-bench` 59 scenarios / 401 requests / 0 errors. Live improvement vs Phase 2: `image.upload` p50 982.15 → **792.49 ms (-19.3%)**, `settings.save_with_uploads` p50 701.46 → **474.49 ms (-32.4%)**; `import.apply_total` (100 rows, single sample) 314.30 → 209.61 ms. See `docs/load-tests/2026-12-24-phase3/README.md` and raw data under `raw/`.
+- Validation: `go test ./...` PASS, race tests PASS, `./online-catalog-template/scripts/e2e.sh` 371 passed / 0 failed; live `admin-bench` 59 scenarios / 401 requests / 0 errors. Live improvement vs Phase 2: `image.upload` p50 982.15 → **792.49 ms (-19.3%)**, `settings.save_with_uploads` p50 701.46 → **474.49 ms (-32.4%)**; `import.apply_total` (100 rows, single sample) 314.30 → 209.61 ms. See `docs/load-tests/2026-12-24-phase3/README.md` and raw data under `raw/`.
 - Cleanup/restore verified live: 19 products / 4 categories / 77 images / 71 settings; all smoke products deleted; settings restored from backup with only logo/hero re-upload hashes changed (both HTTP 200); services active.

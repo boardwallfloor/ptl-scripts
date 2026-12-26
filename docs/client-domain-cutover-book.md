@@ -157,7 +157,7 @@ openssl req -new -key "$B/new-origin.key" -subj "/CN=<apex>" \
 ```
 
 ### 3.2 Update Ansible vars + check templates (repo edit, deploy later)
-In `ansible/inventory/group_vars/all.yml`:
+In `online-catalog-template/ansible/inventory/group_vars/all.yml`:
 ```yaml
 catalog_hostname: "<apex>"
 catalog_base_url: "https://{{ catalog_hostname }}"
@@ -176,9 +176,9 @@ catalog_demo_noindex: false        # true only for a test/demo-only site
 cloudflare_zone_id: "<new-zone-id>"
 catalog_version: "<current-live-version>"
 ```
-Confirm `ansible/roles/catalog/templates/Caddyfile.j2` supports `redirect.tls` (adds `tls` for
-Cloudflare-proxied redirect blocks) and aliases under proxy; `scripts/security-check.sh` supports
-`--noindex 0|1` and `ansible/playbooks/site.yml` passes `catalog_demo_noindex`.
+Confirm `online-catalog-template/ansible/roles/catalog/templates/Caddyfile.j2` supports `redirect.tls` (adds `tls` for
+Cloudflare-proxied redirect blocks) and aliases under proxy; `online-catalog-template/scripts/security-check.sh` supports
+`--noindex 0|1` and `online-catalog-template/ansible/playbooks/site.yml` passes `catalog_demo_noindex`.
 
 ### 3.3 Pre-check existing live data / smoke inputs
 - List live categories (`select name from categories`) and pick one for the smoke test; **never
@@ -250,7 +250,7 @@ The playbook renders `catalog.env.j2` (`APP_BASE_URL`, `CF_ZONE_ID`, `CF_API_TOK
 cert/key, renders Caddyfile, restarts `catalog`/`caddy`. Do **not** wipe DB/media or reseed.
 
 If post-check alone failed on public HTTPS/noindex: fix flags/resolver and run
-`scripts/security-check.sh --base-url https://<apex> --noindex 0` manually; do not rerun the whole
+`online-catalog-template/scripts/security-check.sh --base-url https://<apex> --noindex 0` manually; do not rerun the whole
 playbook unless a deployment task changed/failed.
 
 Populate old + new zone caches with `tools.cloudflare.cache_purge({body:{purge_everything:true}})` on
@@ -264,7 +264,7 @@ both zone ids.
    `1.1.1.1` `SERVFAIL/EDE22` until cache expires.
 2. **VPS**: `catalog`/`caddy`/`litestream` active; startup log
    `base_url=https://<apex>` + `webp=native` + version; `catalog.env` shows new base/zone/purge.
-3. **Security check**: `CURL_HOME=... ./scripts/security-check.sh --base-url https://<apex> --noindex 0`
+3. **Security check**: `CURL_HOME=... ./online-catalog-template/scripts/security-check.sh --base-url https://<apex> --noindex 0`
    → `SECURITY CHECK PASSED` (**108** checks at time of writing).
 4. **HTTP/SEO**:
    `curl --resolve <apex>:443:<edge-ip> https://<apex>/` → 200, canonical/og:url/og:image/sitemap use
@@ -275,7 +275,7 @@ both zone ids.
    NODE_OPTIONS='--require /tmp/opencode/node-dns-map.cjs' \
    BENCH_ADMIN_EMAIL="$(./scripts/credentials.sh get DEMO_ADMIN_EMAIL)" \
    BENCH_ADMIN_PASSWORD="$(./scripts/credentials.sh get DEMO_ADMIN_PASSWORD)" \
-   node scripts/live-phase3-smoke.mjs --base-url https://<apex> --category <existing-category> \
+   node online-catalog-template/scripts/live-phase3-smoke.mjs --base-url https://<apex> --category <existing-category> \
      --image-url https://<apex>/media/<existing-base>-1200.webp \
      --image-url2 https://<apex>/media/<another-base>-1200.webp \
      --out docs/load-tests/<date>-<client>-cutover/raw/live-cutover-smoke.json

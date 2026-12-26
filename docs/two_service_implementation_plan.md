@@ -5,13 +5,13 @@ Status: **completed** · Completed 2026-12-22 23:45 WIB
 ## Goal
 
 1. Add admin-managed **branding** (logo, favicon/icon, brand name display, colour palette)
-   to `catalog-template/`, wired through public pages, admin pages, login, favicon and static export.
-2. Create two independent Go services copied from the hardened `catalog-template/` baseline:
-   - `hungry-tiger/` — Tandoor Tiger, warm rust/gold bold sauce template.
-   - `aesop/` — Aurēlia, quiet cream/editorial formulations template.
+   to `online-catalog-template/catalog-template/`, wired through public pages, admin pages, login, favicon and static export.
+2. Create two independent Go services copied from the hardened `online-catalog-template/catalog-template/` baseline:
+   - `online-catalog-template/hungry-tiger/` — Tandoor Tiger, warm rust/gold bold sauce template.
+   - `online-catalog-template/aesop/` — Aurēlia, quiet cream/editorial formulations template.
    Each has the complete catalog backend, admin dashboard, media pipeline, analytics,
    import/export, QR, static export, tailored seed demo data, tests and docs.
-3. Keep `catalog-template/` visual defaults unchanged while making its look configurable.
+3. Keep `online-catalog-template/catalog-template/` visual defaults unchanged while making its look configurable.
 4. Produce static exports into the sibling `hungry-tiger-static/` and `aesop-static/` folders.
 
 ## Architecture
@@ -91,8 +91,8 @@ New settings (stored in existing `settings` key/value table — no migration nee
    - CSS: map core surfaces/accents/sidebar/buttons to theme tokens.
    - Exporter: copy brand files + emit `theme.css`.
    - Tests: `go test ./...`; admin/upload/theme HTTP tests.
-3. **Clone baseline** — copy catalog-template (minus runtime data) into `hungry-tiger/` and
-   `aesop/`; rename modules/imports/binaries/command docs. Gate: `go test ./...` in each.
+3. **Clone baseline** — copy catalog-template (minus runtime data) into `online-catalog-template/hungry-tiger/` and
+   `online-catalog-template/aesop/`; rename modules/imports/binaries/command docs. Gate: `go test ./...` in each.
 4. **Hungry Tiger service**
    - Rust/gold/dark theme defaults + presets, fonts (Archivo/Archivo Black), built-in tiger mark.
    - Service home template and CSS overrides matching the bold sauce concept.
@@ -114,7 +114,7 @@ New settings (stored in existing `settings` key/value table — no migration nee
 - [x] Admin on all three services can upload/remove logo & icon and change colours/presets without code changes.
 - [x] Saved colours are served via `/theme.css`, visible on public + admin pages, survive restart, and export into static builds.
 - [x] CSP stays strict (`style-src 'self'`, `script-src 'self'`); no inline style/script introduced.
-- [x] `go test ./...` passes in `catalog-template/`, `hungry-tiger/`, and `aesop/`.
+- [x] `go test ./...` passes in `online-catalog-template/catalog-template/`, `online-catalog-template/hungry-tiger/`, and `online-catalog-template/aesop/`.
 - [x] Each new service boots, seeds 20 tailored demo products, serves home/catalog/PDP/admin.
 - [x] `hungry-tiger-static/` and `aesop-static/` contain self-contained exports with zero broken assets.
 
@@ -122,16 +122,16 @@ New settings (stored in existing `settings` key/value table — no migration nee
 
 | Gate | Result |
 | :--- | :--- |
-| `catalog-template/` `go test ./...` | all packages pass (incl. new `branding`, app branding upload/remove/checkbox tests, exporter theme+brand assets) |
-| `hungry-tiger/` `go test ./...` | all packages pass |
-| `aesop/` `go test ./...` | all packages pass |
-| `catalog-template/` existing Playwright suite `./scripts/e2e.sh` | **266 passed, 0 failed** |
-| `catalog-template/` static binary build | `catalog build ok` |
-| `hungry-tiger/` static binary build | `hungry-tiger build ok` |
-| `aesop/` static binary build | `aesop build ok` |
+| `online-catalog-template/catalog-template/` `go test ./...` | all packages pass (incl. new `branding`, app branding upload/remove/checkbox tests, exporter theme+brand assets) |
+| `online-catalog-template/hungry-tiger/` `go test ./...` | all packages pass |
+| `online-catalog-template/aesop/` `go test ./...` | all packages pass |
+| `online-catalog-template/catalog-template/` existing Playwright suite `./online-catalog-template/scripts/e2e.sh` | **266 passed, 0 failed** |
+| `online-catalog-template/catalog-template/` static binary build | `catalog build ok` |
+| `online-catalog-template/hungry-tiger/` static binary build | `hungry-tiger build ok` |
+| `online-catalog-template/aesop/` static binary build | `aesop build ok` |
 | Combined branding browser flow on all three services (login, preset JS, custom colour, logo+icon upload, show-name toggle, `/theme.css`, `/favicon.ico`, admin/public/login, remove/revert) | **69 passed, 0 failed**, zero console/page errors |
-| `hungry-tiger/e2e` smoke (`BASE=http://127.0.0.1:8091 node smoke.mjs`) | **60 passed, 0 failed** |
-| `aesop/e2e` smoke (`BASE=http://127.0.0.1:8092 node smoke.mjs`) | **60 passed, 0 failed** |
+| `online-catalog-template/hungry-tiger/e2e` smoke (`BASE=http://127.0.0.1:8091 node smoke.mjs`) | **60 passed, 0 failed** |
+| `online-catalog-template/aesop/e2e` smoke (`BASE=http://127.0.0.1:8092 node smoke.mjs`) | **60 passed, 0 failed** |
 | `hungry-tiger` static export → `hungry-tiger-static/` | 27 pages · 20 products · 4 categories · 240 media files · 284 files · 5.32 MB |
 | `aesop` static export → `aesop-static/` | 27 pages · 20 products · 4 categories · 240 media files · 284 files · 5.56 MB |
 | Static exports served locally + Playwright check of home/catalog/category/PDP | 0 broken images, 0 console/4xx errors, theme CSS + custom fonts loaded |
@@ -139,7 +139,7 @@ New settings (stored in existing `settings` key/value table — no migration nee
 
 ### Delivered files (high level)
 
-- `catalog-template/`: `internal/branding/`, `internal/media` brand pipeline, `/theme.css` + dynamic `/favicon.ico` routes in `internal/app`, settings panel/templates/JS/CSS, exporter theme/brand copy, docs/tests.
-- `hungry-tiger/`: complete Go module (`hungrytiger`), Archivo theme, tiger mark/favicon/hero, custom home + CSS, 4 categories × 20 sauce demo products, tailored admin icons, docs/deploy/e2e.
-- `aesop/`: complete Go module (`aesop`), Cormorant/Marcellus/Inter theme, monogram favicon/editorial hero, custom home + CSS, 4 categories × 20 formulations demo products, tailored admin icons, docs/deploy/e2e.
+- `online-catalog-template/catalog-template/`: `internal/branding/`, `internal/media` brand pipeline, `/theme.css` + dynamic `/favicon.ico` routes in `internal/app`, settings panel/templates/JS/CSS, exporter theme/brand copy, docs/tests.
+- `online-catalog-template/hungry-tiger/`: complete Go module (`hungrytiger`), Archivo theme, tiger mark/favicon/hero, custom home + CSS, 4 categories × 20 sauce demo products, tailored admin icons, docs/deploy/e2e.
+- `online-catalog-template/aesop/`: complete Go module (`aesop`), Cormorant/Marcellus/Inter theme, monogram favicon/editorial hero, custom home + CSS, 4 categories × 20 formulations demo products, tailored admin icons, docs/deploy/e2e.
 - `hungry-tiger-static/`, `aesop-static/`: generated static exports (git-ignored alongside `catalog-template-static/`).

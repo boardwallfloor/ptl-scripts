@@ -8,7 +8,7 @@
 
 ## Implementation status (delivered)
 
-The full Phase 1 build described in this plan is implemented in this repository — see [`README.md`](README.md) for quick start, screenshots, PRD mapping and tests, and [`deploy/RUNBOOK.md`](../catalog-template/deploy/RUNBOOK.md) for production deployment.
+The full Phase 1 build described in this plan is implemented in this repository — see [`README.md`](README.md) for quick start, screenshots, PRD mapping and tests, and [`deploy/RUNBOOK.md`](../online-catalog-template/catalog-template/deploy/RUNBOOK.md) for production deployment.
 
 | Area | Delivered |
 | :--- | :--- |
@@ -16,7 +16,7 @@ The full Phase 1 build described in this plan is implemented in this repository 
 | Admin | argon2id login, hashed sessions, CSRF, rate limiting; dashboard; product CRUD + variants + duplicate + delete; inline HTMX stock/publish/featured toggles; image upload → WebP 1200/400 + OG JPEG with primary/reorder/alt/delete; categories; settings; CSV/XLSX export + dry-run import; QR PNG/SVG; caption copy; analytics page + CSV |
 | Tracking | `/go/wa/{slug}`, `/go/shopee/{slug}`, `/api/e` view beacon, buffered writes, `click_events` + `click_daily` rollups, source attribution, retention pruning |
 | Ops | Static single binary (`CGO_ENABLED=0 -tags nodynamic`), embedded templates/static/migrations, self-hosted fonts, strict CSP, security headers, Caddy/systemd units, Litestream→R2, rclone media backup, maintenance timers, runbook |
-| Verification | `go test ./...` passes; `scripts/e2e.sh` = **266 checks passed** (public, mobile, redirects/beacons, full admin flows, CSP-clean pass); steady-state RSS ≈ 25–40 MB; release binary ≈ 20 MB static |
+| Verification | `go test ./...` passes; `online-catalog-template/scripts/e2e.sh` = **266 checks passed** (public, mobile, redirects/beacons, full admin flows, CSP-clean pass); steady-state RSS ≈ 25–40 MB; release binary ≈ 20 MB static |
 
 ### Deltas from the original plan (decided during implementation)
 

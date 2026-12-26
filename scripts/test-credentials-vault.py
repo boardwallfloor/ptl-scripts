@@ -126,7 +126,7 @@ def main() -> int:
         check("get multiline exact", rc == 0 and out == "line1\nline2", repr(out) + err)
 
         with open(imp, "w") as fh:
-            fh.write("A=1\n# c\nB=hello=world\nBAD.NAME=x\n\n")
+            fh.write("A=1\n# c\nB=hello=world\nBAD NAME=x\n\n")
         rc, out, err = run(["import", imp], env)
         check("import ok", rc == 0 and "imported: 2" in out, out + err)
         rc, out, err = run(["get", "B"], env)
@@ -181,10 +181,11 @@ def main() -> int:
         env3["CREDENTIALS_DIR"] = tmp3
         open(os.path.join(tmp3, "ONE"), "w").write("val-one")
         open(os.path.join(tmp3, "TWO"), "w").write("val-two\n")
+        open(os.path.join(tmp3, "AUTHELIA_TOTP_QR.png"), "wb").write(b"\x89PNG\r\n\x1a\nlegacy-binary")
         open(os.path.join(tmp3, ".hidden"), "w").write("ignore")
         rc, out = run_pty(["migrate"], ["migratepass123", "migratepass123"], env3)
-        check("migrate rc=0", rc == 0 and "migrated 2 secrets" in out, out)
-        for name in ("ONE", "TWO"):
+        check("migrate rc=0", rc == 0 and "migrated 3 secrets" in out, out)
+        for name in ("ONE", "TWO", "AUTHELIA_TOTP_QR.png"):
             check(
                 f"migrate removed plaintext {name}",
                 not os.path.exists(os.path.join(tmp3, name))

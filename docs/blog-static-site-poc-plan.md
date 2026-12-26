@@ -1,8 +1,8 @@
 # Static Blog Service — Plan & Working POC
 
-**Date:** 2026-12-26
-**Status:** Plan + working proof of concept (`blog-poc/`)
-**Goal:** Plan a service that creates a static blog website with two main articles, supporting text articles, photo-only showcases, and combined text+photo articles, authored in a WYSIWYG editor (no Markdown), with a separate CMS side and public side.
+**Date:** 2026-12-26 (refined 2026-12-27 — see §1.1)
+**Status:** Plan + working proof of concept (`blog-poc/` v0.2.0, 2026-12-27): writer-first v2 implemented per §1.1 (English-only, Save = draft only, explicit Go Live = automatic build + atomic VPS release deploy)
+**Goal:** Plan a service that creates a static blog website with two main articles, supporting text articles, photo-only showcases, and combined text+photo articles, authored in a WYSIWYG editor (no Markdown), with a separate CMS side and public side — and, per the 2026-12-27 refinement, **zero-friction writer-first authoring with automatic static build + deploy on save**.
 
 ---
 
@@ -19,7 +19,7 @@ Build it as **two decoupled sides**:
    - No CMS, database, or server runtime is needed to serve the public site.
    - Works on any static host (Cloudflare Pages, S3/R2 + CDN, Nginx/Caddy, GitHub Pages).
 
-Both sides are joined by one read-only boundary: `GET /api/public/export` plus `/media/*`. Publishing is **draft → publish in CMS → rebuild static site → deploy `dist/`**.
+Both sides are joined by one read-only boundary: `GET /api/public/export` plus `/media/*`. Publishing is **draft → publish in CMS → rebuild static site → deploy `dist/`** — made automatic in the 2026-12-27 refinement (§1.1): **Save always writes a draft; an explicit Go Live publishes → build worker → atomic deploy → live**.
 
 A **working POC is implemented in `blog-poc/`** with:
 
@@ -31,6 +31,143 @@ A **working POC is implemented in `blog-poc/`** with:
 ### Why not just install an existing CMS?
 
 A ready-made platform (Payload, Strapi, Directus, WordPress headless) would give more features out of the box, but the POC question is narrower: *does WYSIWYG → structured content → static export work for text, photo-only, and mixed posts?* A thin TipTap + Astro POC answers that with very little operational surface, and the content model/export boundary remains portable if we later move to a full CMS. If the project becomes a multi-author production blog with revisions and workflows, **Payload CMS 3 is the strongest "buy" candidate** (see §3).
+
+---
+
+## 1.1 Writer-first refinement (2026-12-27)
+
+The owner clarified the real product: **a custom writer-first CMS whose main value is zero friction while writing** — not a generic CMS or block editor. The earlier platform alternatives (Payload, Keystatic, etc.) are not the default path any more: they would bring back blocks/taxonomies/Markdown files/frontmatter or extra admin fields. This refinement **supersedes the block-editor and manual publish/rebuild UX described in the rest of this document**, and is **implemented in `blog-poc/` v0.2.0 (2026-12-27)** — English-only writer UI/public copy, Save = draft only, explicit Go Live = automatic build + VPS atomic release deploy (see §1.1 implementation status below; the earlier v1 POC remains in commit `9c4b53a`).
+
+### Product principle
+
+Open the CMS URL → cursor is already in a blank writing canvas → write text, or drop a batch of photos for a showcase → **Save** writes the draft (nothing public, no build) → when ready, press the explicit **Go Live** action → the site rebuilds and deploys automatically → status shows **Live** in the same screen. No Markdown, no tags, no frontmatter, no required metadata forms, no manual build/deploy commands, no block cards. Save never publishes or deploys; Go Live is always a separate explicit action.
+
+### Writing experience (one canvas, not blocks)
+
+| Situation | What the author does | What the CMS does automatically |
+| :--- | :--- | :--- |
+| Text article | Types in one continuous TipTap WYSIWYG surface; optional bold/italic/headings/lists/links via a minimal toolbar or selection bubble | Stores one TipTap JSON document; derives title, slug, excerpt, reading time, publish date |
+| Text + photos | Keeps typing and pastes/drops photos anywhere in the text (or uses a small “+ Foto” action) | Uploads in the background (Sharp → WebP), inserts images inline, auto-sizes layout, derives cover from first image |
+| Photo-only showcase | Opens the blank canvas and drops/selects many images at once (or starts from a “Foto” tab/empty dropzone); optionally adds a one-line caption by clicking a photo | Creates an image-only document, uploads all photos, **auto-lays them out as justified mosaic rows** (edge-to-edge rows fitted to equal height; widths proportional to aspect ratio) by count/aspect ratio; no layout picker; no body text required |
+| Mixed article | Types text and drops photos wherever they belong | Same single document; auto-layout applies only to image groups, inline images stay in reading flow |
+
+- **No block editor and no image-group nodes:** remove the multiple `Teks`/`Galeri foto` cards, move up/down/delete-block chrome, per-block layout selects, and separate “add block” controls. There is one document with paragraphs, headings, marks, and plain inline `image` nodes. Photo-only and mixed are derived from what is in the document, not chosen from a template; when a document has photos and no text (`kind = photos`), the public renderer auto-lays out those image nodes as the showcase.
+- **No required form fields:** title is a borderless line at the top (autofocused, optional — fall back to the first heading/paragraph or `Catatan <tanggal>`); no visible slug/excerpt/cover/tag/category fields. Advanced overrides can exist behind a collapsed “Opsional” menu but must never block writing.
+- **Auto metadata (derived, never typed):**
+  - `title`: explicit title line if filled, otherwise first heading/first ~80 chars, otherwise date-based default
+  - `slug`: auto-slug from title, unique suffix on collision
+  - `excerpt`: first ~160 plain-text characters, or for photo-only `N foto · <formatted date>`; optional first-photo caption can win
+  - `cover`: first image in the document (or first image group); no cover picker
+  - `kind`: derived as `text` / `photos` / `mixed` / `empty` from the document
+  - `published_at`: set only when the explicit Go Live action publishes the draft; `updated_at` on every Save. Public export reads only the last published snapshot, never the current draft.
+  - **No tags, categories, frontmatter, SEO fields or reading lists to maintain** for the MVP. Organization comes from date/archive + automatic kind labels; search/RSS/sitemap can be generated from the same data later without author input.
+- **Captions/alt are optional, not chores:** captions and alt text live behind a subtle click-on-photo popover; defaults are empty alt (decorative) and no caption. Nothing in the main flow asks for them.
+- **Image upload ergonomics:** drag-and-drop, clipboard paste (screenshots/images), and file-picker multi-select all funnel into one uploader; optimistic local previews and background upload progress; failures stay inline and retryable; ordering follows drop/file order with drag reorder if needed. Uploads are deduplicated by content hash and normalized to WebP.
+
+### Auto layout for photo showcases
+
+No manual “grid / mosaic / stack” selector. Photo-only posts use a **justified-row mosaic** planner at Astro build time (like a photo gallery: rows packed edge-to-edge with 4px gutters, all photos in a row share the same height, widths proportional to aspect ratio; no client JS, no inline styles):
+
+- **Row planning:** dynamic programming partitions the ordered photos into rows (1–6 photos per row) minimizing `(rowHeight / 200px - 1)^2` for a 1560px-wide desktop canvas. All-landscape photos fit in one row (5 photos → one 5-across row; 8 photos → balanced 4+4 rows; 16 → 4 rows). `PhotoStory.astro` exposes `data-layout="justified"`, `data-photo-count`, `data-row-count`.
+- **Fitting without inline styles (strict CSP):** each photo gets an aspect bucket class `.photo-story__item--ar-{round(aspect*100)}` (generated `photo-ratios.css`, 381 rules, clamps 20–400) whose `flex-grow` is the aspect value; flex-basis 0 + 4px gap makes widths proportional to aspect so every image in a row naturally resolves to the same height with `height:auto`. Do **not** add a base `flex-grow: 1` on `.photo-story__item` — it has equal specificity and, being later, would override the aspect classes.
+- **Desktop canvas:** `.article--photos .article__body` breaks out to `min(1560px, calc(100vw - 2rem))` centered (header stays in the reading column), with a `#111` container + 4px padding/gap for tight dark gutters like a photo mosaic; 5 landscape photos fill a wide row, mixed portrait/landscape get width ratios 2:2:1 etc. while sharing row height.
+- **Mobile (`<= 900px`):** `.photo-story` switches to a 2-column grid (`.photo-story__row { display: contents }`, odd count's last photo spans both columns), preserving natural aspect ratios; no horizontal overflow at 390px.
+
+The layout is a pure presentation decision; the stored document only holds ordered image references. If the author reorders/removes images, the layout updates automatically.
+
+### Simplified data model
+
+```text
+posts
+  id, title, slug (unique; generated on first Go Live, frozen thereafter),
+  document_json (current draft, single TipTap doc),
+  draft_revision INTEGER NOT NULL, published_revision INTEGER NULL,
+  published_snapshot_json (last Go Live snapshot; NULL = never published),
+  published_at, created_at, updated_at
+
+media
+  id, filename (<hash>.webp), thumb_filename, original_name,
+  alt, caption, width, height, bytes, created_at
+
+deploy_runs
+  id, requested_at, started_at, finished_at, trigger ('go_live'|'manual'),
+  status ('queued'|'building'|'deploying'|'live'|'failed'|'superseded'),
+  release_dir, error, log_excerpt
+
+site_state
+  live_release_dir, previous_release_dir, last_deploy_id
+```
+
+- Replace `article_blocks` with one `document_json` on `posts`, containing only normal TipTap nodes: paragraphs, headings, lists, quotes, marks, links, and plain `image` nodes. No custom gallery/imageGroup node is needed — for `kind = photos` the exporter collects the image nodes in document order (`photos` array) and Astro's `PhotoStory` component auto-lays them out; for text/mixed posts the sanitized document HTML renders inline images where they were dropped.
+- **Draft vs published snapshot are separate.** Save only updates `document_json` / `title` and increments `draft_revision`; public export reads only `published_snapshot_json` (copied from the draft when Go Live runs). Editing and saving a live article therefore never changes the public site until Go Live is pressed again; UI status derives `Draft` (`published_snapshot_json IS NULL`), `Live` (`published_revision = draft_revision`), or `Changes not live yet` (`draft_revision > published_revision`).
+- `slug` is generated from the title on first Go Live and then frozen to avoid link rot; changing a live URL later would require an explicit redirect (post-MVP). `kind`, excerpt, cover, rendered HTML (`html`) and image list (`photos`) are derived and captured into the published snapshot at Go Live / export time. No tags/categories/frontmatter tables for the MVP. Public routes are English: `/`, `/articles/`, `/articles/<slug>/`.
+- Keep the existing TipTap JSON allowlist validation + `generateHTML` + `sanitize-html`, Sharp media pipeline, SQLite, and static export boundary unchanged.
+
+### Save (draft) vs Go Live (publish → auto build → auto deploy)
+
+**Save is always a draft. Go Live is a separate explicit action.** Saving never changes the public site and never queues a build. No Ctrl+S publish shortcut and no autosave-to-live; normal Save (button, and Ctrl/Cmd+S if wired as a convenience) only writes the draft. If a background crash-recovery autosave is added later, it is also draft-only. When the author is ready to publish, they press the explicit Go Live button.
+
+```text
+Writer presses Save
+  └─ PUT /api/posts/:id (or POST /api/posts for a new post)
+       → draft saved (draft_revision++, updated_at=now)
+       → no build, no public change, no deploy
+       → status: Draft (never published) / Live / Changes not live yet
+
+Writer presses Go Live (separate explicit primary action)
+  └─ POST /api/posts/:id/go-live
+       ├─ validate draft; copy published snapshot; published_revision=draft_revision;
+       │  published_at=now (first Go Live also freezes slug)
+       ├─ returns 202 immediately with { post, deploy }
+       └─ enqueue deploy job (single-flight, one queued follow-up max)
+            └─ build worker (same VPS / systemd service)
+                 1. snapshot GET /api/public/export + media (reads published snapshots only)
+                 2. Astro builds into project-local staging; copy to releases/<release-id>/
+                 3. atomic symlink switch: current → new release; update site_state
+                 4. mark deploy_runs live; keep previous release + last KEEP_RELEASES
+```
+
+- **Save = draft, always:** saving a new article leaves it visible only in the CMS (`Draft`, `published_snapshot_json` NULL). Saving edits to an already-live article keeps the previous published snapshot public (`Changes not live yet`) until Go Live is pressed again.
+- **Go Live = only publish/deploy trigger:** the explicit Go Live action persists the current draft first, validates it (must have text or photos), writes the published snapshot, then auto-builds and deploys. The editor shows `Draft → Building site… → Live` plus last published time/error; a failed build never replaces the live release and keeps the published snapshot safe for **Retry deploy**.
+- **Queue rules:** only one build runs at a time; multiple Go Live presses during a build coalesce into one queued follow-up build (latest published snapshot wins); the previous release is retained (no one-click UI rollback button yet — rollback is a manual symlink repoint on the VPS).
+- **No manual terminal commands** for normal use: no `npm run build:public`, no deploy script, no Git operation by the author. The CMS/worker owns the whole pipeline after Go Live.
+- **Build speed budget:** current Astro build is under ~1 s for the small site, so a same-host worker reaches **Live within a few seconds** of Go Live; `tsx`/Node start and Astro build dominate. The worker copies the staged build to the release dir to avoid Astro's cross-filesystem rename (`EXDEV`) failure when `/opt/blog-poc` and `/srv/blog` are different mounts.
+
+### Deployment options for auto-deploy
+
+**Chosen for v2 (2026-12-27): single VPS — CMS + build worker, Caddy serving atomic static releases. No Cloudflare/CI dependency.**
+
+| Option | How it works | Pros | Cons | Verdict |
+| :--- | :--- | :--- | :--- | :--- |
+| **CMS + build worker on one small VPS; Caddy serves static releases (self-hosted)** | Go Live enqueues a local worker; Astro builds into project-local staging, copies to `/srv/blog/releases/<id>/`; atomically repoint `/srv/blog/current` symlink; Caddy (`root * /srv/blog/current`) serves it | Fastest Go Live→live (seconds), no Cloudflare/CI/GitHub/token dance, fully self-hosted VPS, previous releases retained for symlink rollback, fits Caddy/systemd | CMS and public static share a host (acceptable for a personal blog; add a CDN in front only if needed later) | **Chosen and implemented** in `blog-poc/` v0.2.0 (`deploy/Caddyfile.example`, `deploy/blog-cms.service`) |
+| **CMS/worker on VPS → Cloudflare Pages Direct Upload** | Same worker runs Astro build after Go Live, then uploads `dist/` via Pages API/Wrangler with a scoped token | Global CDN, Pages deploy history/rollback, no static files on VPS | Extra deploy API/token + network latency; Pages upload bundle semantics; slightly more ops | Good if Cloudflare Pages hosting is required |
+| **Go Live calls GitHub Actions/Pages deploy hook** | Go Live triggers webhook; CI checks out/fetches export; builds and deploys | No worker on CMS host; CI history/audit | 30–90 s latency, CI/GitHub dependency, CMS export must be reachable from CI, more moving parts to debug | Not recommended for zero-friction personal blog |
+| **Git-based CMS (Keystatic/Decap) + host Git integration** | Editor commits files; host rebuilds | No CMS server/DB | Reintroduces Markdown-family files / Git workflow / frontmatter-ish config; not the chosen custom writer path | Rejected per 2026-12-27 direction |
+
+### What this changes in the current POC (`blog-poc/`)
+
+Keep:
+- TipTap 3 + shared schema + strict JSON validation/sanitization.
+- Express 5 + SQLite + session/CSRF auth (harden later).
+- Sharp media normalization + content-addressed files.
+- Astro 6 static public site + strict CSP + `GET /api/public/export` + `/media` boundary.
+- API/e2e test approach and seeded two-main-article demo content.
+
+**Implemented in POC v0.2.0 (2026-12-27, all English):**
+1. **Editor:** replaced the ordered block list with one continuous TipTap editor, a borderless autofocused optional title line, and a compact toolbar. No image-group node: plain TipTap `image` nodes; photo-only layout is decided at render time from content kind + image count/aspect. Removed layout selects/add-block buttons.
+2. **Upload:** drag-drop/paste/multi-select directly in the canvas (`Add photos` appends at the end; drop inserts at cursor coords; paste inserts at selection); uploads run in parallel with count/error status; Sharp → WebP; auto-layout rendering in Astro (`PhotoStory.astro`: justified mosaic rows via DP + aspect-ratio flex-grow classes in `photo-ratios.css`; mobile 2-col grid).
+3. **Metadata/UI:** removed required slug/excerpt/cover/tags/frontmatter UI; metadata derived; two explicit actions — **Save** (draft only) and **Go Live** (publish + auto-deploy) — plus status pill (`New draft` / `Unsaved draft` / `Draft` / `Changes not live yet` / `Building site…` / `Live` / `Deploy failed`). No Ctrl+S publish binding.
+4. **Save semantics:** `PUT /api/posts/:id` (or `POST /api/posts` for new) saves the draft only and never builds/deploys; `POST /api/posts/:id/go-live` copies the draft into `published_snapshot_json` and enqueues build+deploy; `/api/public/export` reads only published snapshots, so saved edits never leak before Go Live. Slug freezes after first Go Live.
+5. **Auto-deploy:** `deploy.ts` in-process single-flight worker + SQLite `deploy_runs`/`site_state`; builds into project-local staging then copies to `<releases>/<release-id>/`, atomically switches `<current>` symlink (Caddy root), keeps previous release + last `KEEP_RELEASES`; `/api/deploy/status` + `/api/deploy/retry`; UI shows building/live/failed + Retry deploy. Gitignore staging dir; `.build-staging/`.
+6. **Tests & deploy artifacts:** `tests/api.test.mjs` (8 tests) + `scripts/e2e.mjs` (75 checks) cover single-doc text/photo/mixed, justified-row geometry (5-photo row fills wide canvas at matching heights; mixed-aspect 3-photo row keeps height with 2:2:1 widths; mobile 2-column grid), auto metadata, photo upload/drop input, Save-writes-draft-no-build, live edits private until Go Live, Go Live-triggers-build+atomic release switch, failed build keeps previous live release semantics (retry path), and public CSP/mobile/images. `deploy/Caddyfile.example`, `deploy/blog-cms.service`, `deploy/blog-cms.env.example` added.
+
+### Decisions resolved for POC v2 (2026-12-27)
+
+1. **Deploy target:** **VPS with CMS + build worker and Caddy serving atomic static releases** (no Cloudflare/CI/GitHub dependency). Implemented in `blog-poc/deploy/`.
+2. **Save / Go Live semantics:** Save always writes a draft only (no public change, no build/deploy). Go Live is a separate explicit action that snapshots the draft, publishes, and triggers auto build/deploy. No Ctrl+S publish shortcut; no autosave-to-live.
+3. **Title behavior:** optional borderless title with fallback from first content/date (implemented). Captions/alt click popovers deferred; no required metadata fields.
+4. **Post organization:** no tags/frontmatter for now; kind + date only (implemented).
+5. **Access:** single owner account; no multi-author/RBAC in v2 (implemented as POC).
 
 ---
 
@@ -74,7 +211,7 @@ A ready-made platform (Payload, Strapi, Directus, WordPress headless) would give
 | Editor | TipTap 3 (headless, JSON) | True WYSIWYG, popular/open-source core, same schema can render HTML server-side, no Markdown in the authoring experience or storage |
 | CMS backend | Express 5 + SQLite | Small POC, synchronous simple data model, single file DB easy to back up; can swap for Postgres later |
 | Public generator | Astro 6 (`output: 'static'`) | Content-site-focused SSG, component model, plain JSON data import, no need for Markdown/MDX; static output is easy to host |
-| Content model | Article + ordered blocks (`richtext`, `gallery`) | Maps naturally to text-only, photo-only and mixed posts; kind is derived from content instead of hard-coded |
+| Content model | POC v1: ordered blocks (`richtext`, `gallery`); **v2 (§1.1): single TipTap document with plain image nodes; photo-only auto-layout derived from kind + count/aspect** | Maps naturally to text-only, photo-only and mixed posts; kind is derived from content instead of hard-coded |
 | Export | Published-only JSON + media copy | Clear boundary; public site has no runtime dependency on CMS; easy to preview, cache, and replace |
 | Images | Sharp → WebP (≤1600 px) + 480 px thumbnail | Consistency, size reduction, strips metadata, safe filename allowlist |
 | Styling | Plain CSS, no third-party fonts/scripts | Keeps strict CSP possible; POC deliberately does not focus on visual design |
@@ -271,14 +408,14 @@ Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; s
 ```bash
 cd blog-poc
 npm install
-npm run seed          # demo DB + 9 procedural photos + 3 articles (2 published, 1 draft)
+npm run seed          # demo DB + 9 procedural photos + 3 English posts (2 live, 1 draft)
 npm run build:admin
-npm run start:cms     # http://127.0.0.1:8787/admin/  (admin@contoh.id / admin12345)
-npm run build:public  # in another terminal, while CMS runs -> public-site/dist/
-npm run serve:public  # http://127.0.0.1:4321/
+npm run start:cms     # http://127.0.0.1:8787/admin/ (admin@contoh.id / admin12345)
+# Wait for "[deploy] live …" in the CMS log (bootstrap release, ~1–2s), then in another terminal:
+cd blog-poc && npm run serve:public   # serves data/current at http://127.0.0.1:4321/
 ```
 
-Full instructions, routes and env vars: `blog-poc/README.md`.
+No manual `build:public` step is needed: pressing **Go Live** in the writer runs the build worker and atomically switches `data/current` to the new release automatically. Full instructions, routes, env vars and VPS/Caddy/systemd deployment (`deploy/`): `blog-poc/README.md`.
 
 ### 7.2 Implemented POC checklist
 
@@ -306,7 +443,9 @@ Commands run from `blog-poc/`:
 | Browser E2E | `npm run test:e2e` | **PASS — 73 checks** (login, WYSIWYG edits, bold, inline photo, gallery upload, new mixed article, publish, logout, Astro rebuild from CMS, public desktop/mobile, strict CSP, image loads, no overflow, 404 for draft) |
 | Static build | `CMS_URL=… npm run build:public` | **PASS** — Astro 6 built pages `/`, `/artikel/`, both seeded articles (+ new article in E2E) into `public-site/dist/` |
 
-E2E run output ends with `BLOG_POC_E2E STATUS: PASS (73 checks)`. Screenshots from the run are preserved under [`docs/screenshots/blog-poc/`](screenshots/blog-poc/) (`cms-editor-mixed.png`, `cms-editor-photos.png`, `public-home.png`, `public-photo-article.png`, `public-mixed-article.png`); the full set (including mobile) is regenerated under `blog-poc/artifacts/screenshots/` on each E2E run.
+**POC v1 historical verification (2026-12-26):** E2E ended with `BLOG_POC_E2E STATUS: PASS (73 checks)` for the earlier block-based POC (`9c4b53a`).
+
+**POC v2 writer-first verification (2026-12-27, current):** final `cd blog-poc && npm test` **PASS** — typecheck 0 errors, API 8/8 tests, browser E2E `BLOG_POC_E2E STATUS: PASS (75 checks)` covering Save = draft only (no deploy), Go Live auto build + atomic release switch, live-edit privacy until Go Live, justified-row photo-only auto-layout (5-photo wide row, mixed-aspect 3-photo ratio, mobile 2-col grid), English writer/public copy, CSP/no-script public pages, mobile 390px overflow, and draft 404. Screenshots preserved under [`docs/screenshots/blog-poc/`](screenshots/blog-poc/) (`writer-blank.png`, `writer-photo-showcase.png`, `writer-changes-not-live.png`, `posts-list.png`, `public-home.png`, `public-mixed-seed.png`, `public-photo-seed.png`, `public-photo-new.png`); the full set including mobile is regenerated under `blog-poc/artifacts/screenshots/` on each E2E run.
 
 ---
 
@@ -344,18 +483,19 @@ The POC proves the workflow; it is **not production-ready** as-is. Before exposi
 | Phase | Scope | Effort (rough) | Exit criteria |
 | :--- | :--- | :--- | :--- |
 | **Phase 0 — POC (done)** | Custom CMS + TipTap WYSIWYG + media library + SQLite + Astro static export; 2 published main articles (mixed + photo-only) + 1 draft; API/E2E tests | Done | E2E + API + static build pass; author can create/edit/publish all three formats and rebuild public site |
-| **Phase 1 — Single-author production (1–3 days)** | Harden auth (Argon2id/OIDC/2FA, RBAC if needed), revisions/autosave, media delete/cleanup, responsive images, sitemap/RSS/SEO fields, CI build/deploy trigger, backups/restore, monitoring, real deployment on static host + small CMS VPS, final domain | 1–3 days | Backup/restore tested; publish triggers reliable rebuild; no default credentials; security checklist signed off |
+| **Phase 0.5 — Writer-first POC v2 (done 2026-12-27, §1.1)** | Collapsed blocks into one TipTap document with plain image nodes + kind-driven PhotoStory auto-layout; removed metadata/frontmatter/tags UI; optional borderless title; drag-drop/paste/multi-image upload; Save always writes draft (no build); explicit Go Live → queued build → atomic VPS release deploy + status/retry; English-only CMS/public copy; deploy examples; updated API/E2E (8 + 75 checks) | Done | Author writes/drops images, Save keeps draft private, explicit Go Live makes it live automatically with auto metadata/layout; previous release retained; tests pass |
+| **Phase 1 — Single-author production (1–3 days)** | Harden auth (Argon2id/passkey/OIDC/2FA if needed), backups/restore, media delete/cleanup, responsive images/srcset, sitemap/RSS/SEO auto-generated, monitoring, real deployment + domain + TLS, deploy worker service hardening/rollback drill | 1–3 days | Backup/restore + rollback tested; save-to-live reliable; no default credentials; security checklist signed off |
 | **Phase 2 — Editorial growth (3–5 days)** | Tags/categories, search, related posts, scheduled publishing, multi-author roles, preview links, embeds, analytics, newsletter/contact links, pagination | 3–5 days | Team can run the blog without developer involvement; publish-to-live under a few minutes |
 | **Phase 3 — Scale or buy decision** | Evaluate Payload CMS 3 / Strapi / Directus against hardened custom stack; if migrating, reuse export schema/static site; add build cache/incremental builds, object-storage media, CDN cache purge on deploy | 2–5 days (spike + decision) | Documented decision; migration path preserves URLs/content; operational cost understood |
 
 ### Open decisions for the next phase
 
-1. **Build vs buy:** keep the custom TipTap CMS and harden it, or adopt Payload CMS 3 (or another platform) for admin/auth/workflows? POC is intentionally easy to discard or migrate because content is structured JSON + media.
-2. **Hosting:** Cloudflare Pages vs object storage + CDN vs Caddy/nginx on a VPS; where does the CMS run (private VPS, container platform, serverless)?
-3. **Audience:** single author, small editorial team, or public multi-author? Determines auth/RBAC/review workflow priority.
-4. **Media storage:** local disk on CMS host vs S3/R2 at first; lifecycle and backup requirements.
-5. **Publishing trigger:** manual build button, webhook to CI, or scheduled builds; how fast must publish-to-live be?
-6. **Content extras:** do we need tags/search/RSS/newsletter/analytics before launch, or only the two-article showcase for now?
+1. **Writer-first custom CMS is chosen (2026-12-27):** keep and harden the custom TipTap writer rather than adopting Payload/Keystatic/Directus, because their block/taxonomy/Markdown file models conflict with the zero-friction goal. Revisit only if multi-author workflows become required.
+2. **Deploy target (resolved 2026-12-27):** VPS with CMS + build worker + Caddy serving atomic releases (`current` symlink) — implemented in `blog-poc/deploy/`; no Cloudflare/CI dependency. Cloudflare Pages remains an optional future target, not part of v2.
+3. **Save semantics (resolved 2026-12-27):** Save always writes a draft only — never publishes or builds/deploys. Go Live is a separate explicit action that snapshots the draft, publishes, and triggers auto build+deploy. Edited live posts keep their previous published snapshot public until Go Live is pressed again. Implemented and tested in v0.2.0.
+4. **Title/captions:** recommended optional borderless title with fallback from first line/date, captions/alt only on click; no required metadata fields. Alternative force a title field.
+5. **Audience:** single author initially (no RBAC/multi-author in v2); revisit if an editorial team appears.
+6. **Content extras deferred:** no tags/search/RSS/newsletter/analytics UI in v2; auto-generate sitemap/RSS/social metadata and keep organization by date + derived kind only.
 
 ---
 
